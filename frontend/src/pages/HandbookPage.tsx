@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   BookOpen,
   Search,
@@ -12,100 +12,115 @@ import {
   MessageSquare,
   Zap,
   HelpCircle,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { ScrollArea } from '@/components/ui/scroll-area';
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const sections = [
   {
-    id: 'getting-started',
-    title: 'Erste Schritte',
+    id: "getting-started",
+    title: "Erste Schritte",
     icon: Zap,
     articles: [
-      { id: '1', title: 'Was ist AI Arena?', readTime: '3 min' },
-      { id: '2', title: 'Deinen ersten Chat starten', readTime: '5 min' },
-      { id: '3', title: 'Die Oberfläche verstehen', readTime: '4 min' },
+      { id: "1", title: "Was ist AI Arena?", readTime: "3 min" },
+      { id: "2", title: "Deinen ersten Chat starten", readTime: "5 min" },
+      { id: "3", title: "Die Oberfläche verstehen", readTime: "4 min" },
     ],
   },
   {
-    id: 'arena-modes',
-    title: 'Arena-Modi',
+    id: "arena-modes",
+    title: "Arena-Modi",
     icon: Sparkles,
     articles: [
-      { id: '4', title: 'Auto-Select Modus', readTime: '4 min', icon: Sparkles },
-      { id: '5', title: 'Collaborative Modus', readTime: '6 min', icon: Users },
-      { id: '6', title: 'Divide & Conquer Modus', readTime: '5 min', icon: GitBranch },
-      { id: '7', title: 'Project Modus', readTime: '7 min', icon: FolderKanban },
-      { id: '8', title: 'Tester Modus', readTime: '5 min', icon: TestTube2 },
+      {
+        id: "4",
+        title: "Auto-Select Modus",
+        readTime: "4 min",
+        icon: Sparkles,
+      },
+      { id: "5", title: "Collaborative Modus", readTime: "6 min", icon: Users },
+      {
+        id: "6",
+        title: "Divide & Conquer Modus",
+        readTime: "5 min",
+        icon: GitBranch,
+      },
+      {
+        id: "7",
+        title: "Project Modus",
+        readTime: "7 min",
+        icon: FolderKanban,
+      },
+      { id: "8", title: "Tester Modus", readTime: "5 min", icon: TestTube2 },
     ],
   },
   {
-    id: 'memory',
-    title: 'Memory System',
+    id: "memory",
+    title: "Memory System",
     icon: Brain,
     articles: [
-      { id: '9', title: 'Wie funktioniert Memory?', readTime: '6 min' },
-      { id: '10', title: 'Memory-Einstellungen', readTime: '4 min' },
-      { id: '11', title: 'Datenschutz & Privatsphäre', readTime: '5 min' },
+      { id: "9", title: "Wie funktioniert Memory?", readTime: "6 min" },
+      { id: "10", title: "Memory-Einstellungen", readTime: "4 min" },
+      { id: "11", title: "Datenschutz & Privatsphäre", readTime: "5 min" },
     ],
   },
   {
-    id: 'knowledge-base',
-    title: 'Knowledge Base',
+    id: "knowledge-base",
+    title: "Knowledge Base",
     icon: BookOpen,
     articles: [
-      { id: '12', title: 'Wissen hinzufügen', readTime: '4 min' },
-      { id: '13', title: 'Verifiziertes vs. Beta Wissen', readTime: '3 min' },
-      { id: '14', title: 'Wissen in Chats nutzen', readTime: '5 min' },
+      { id: "12", title: "Wissen hinzufügen", readTime: "4 min" },
+      { id: "13", title: "Verifiziertes vs. Beta Wissen", readTime: "3 min" },
+      { id: "14", title: "Wissen in Chats nutzen", readTime: "5 min" },
     ],
   },
   {
-    id: 'teams',
-    title: 'Team-Funktionen',
+    id: "teams",
+    title: "Team-Funktionen",
     icon: Users,
     articles: [
-      { id: '15', title: 'Ein Team erstellen', readTime: '4 min' },
-      { id: '16', title: 'Mitglieder verwalten', readTime: '5 min' },
-      { id: '17', title: 'Geteilte Chats', readTime: '4 min' },
+      { id: "15", title: "Ein Team erstellen", readTime: "4 min" },
+      { id: "16", title: "Mitglieder verwalten", readTime: "5 min" },
+      { id: "17", title: "Geteilte Chats", readTime: "4 min" },
     ],
   },
   {
-    id: 'chat',
-    title: 'Chat-Funktionen',
+    id: "chat",
+    title: "Chat-Funktionen",
     icon: MessageSquare,
     articles: [
-      { id: '18', title: 'Nachrichten formatieren', readTime: '3 min' },
-      { id: '19', title: 'Code-Blöcke verwenden', readTime: '4 min' },
-      { id: '20', title: 'Dateien hochladen', readTime: '3 min' },
+      { id: "18", title: "Nachrichten formatieren", readTime: "3 min" },
+      { id: "19", title: "Code-Blöcke verwenden", readTime: "4 min" },
+      { id: "20", title: "Dateien hochladen", readTime: "3 min" },
     ],
   },
 ];
 
 const featuredGuides = [
   {
-    title: 'Schnellstart-Guide',
-    description: 'Lerne die Grundlagen in 5 Minuten',
+    title: "Schnellstart-Guide",
+    description: "Lerne die Grundlagen in 5 Minuten",
     icon: Zap,
-    gradient: 'from-cyan-500 to-blue-500',
+    gradient: "from-cyan-500 to-blue-500",
   },
   {
-    title: 'Arena-Modi meistern',
-    description: 'Wähle den richtigen Modus für jede Aufgabe',
+    title: "Arena-Modi meistern",
+    description: "Wähle den richtigen Modus für jede Aufgabe",
     icon: Sparkles,
-    gradient: 'from-amber-500 to-orange-500',
+    gradient: "from-amber-500 to-orange-500",
   },
   {
-    title: 'Memory optimal nutzen',
-    description: 'Personalisiere deine AI-Erfahrung',
+    title: "Memory optimal nutzen",
+    description: "Personalisiere deine AI-Erfahrung",
     icon: Brain,
-    gradient: 'from-purple-500 to-pink-500',
+    gradient: "from-purple-500 to-pink-500",
   },
 ];
 
 export function HandbookPage() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedSection, setSelectedSection] = useState<string | null>(null);
 
   const filteredSections = sections.filter((section) => {
@@ -114,7 +129,7 @@ export function HandbookPage() {
     return (
       section.title.toLowerCase().includes(query) ||
       section.articles.some((article) =>
-        article.title.toLowerCase().includes(query)
+        article.title.toLowerCase().includes(query),
       )
     );
   });
@@ -187,13 +202,13 @@ export function HandbookPage() {
                       key={section.id}
                       onClick={() =>
                         setSelectedSection(
-                          selectedSection === section.id ? null : section.id
+                          selectedSection === section.id ? null : section.id,
                         )
                       }
                       className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                         selectedSection === section.id
-                          ? 'bg-slate-800 text-white'
-                          : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                          ? "bg-slate-800 text-white"
+                          : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
                       }`}
                     >
                       <span className="flex items-center gap-2">
@@ -202,7 +217,7 @@ export function HandbookPage() {
                       </span>
                       <ChevronRight
                         className={`h-4 w-4 transition-transform ${
-                          selectedSection === section.id ? 'rotate-90' : ''
+                          selectedSection === section.id ? "rotate-90" : ""
                         }`}
                       />
                     </button>

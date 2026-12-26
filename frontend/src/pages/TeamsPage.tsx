@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Users,
   Plus,
@@ -9,19 +9,19 @@ import {
   Mail,
   Crown,
   Shield,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -30,33 +30,63 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 
 // Mock data
 const teams = [
   {
-    id: '1',
-    name: 'Entwicklung',
-    description: 'Frontend & Backend Team',
+    id: "1",
+    name: "Entwicklung",
+    description: "Frontend & Backend Team",
     members: [
-      { id: '1', name: 'Max Müller', email: 'max@example.com', role: 'owner', avatar: null },
-      { id: '2', name: 'Anna Schmidt', email: 'anna@example.com', role: 'admin', avatar: null },
-      { id: '3', name: 'Tom Weber', email: 'tom@example.com', role: 'member', avatar: null },
+      {
+        id: "1",
+        name: "Max Müller",
+        email: "max@example.com",
+        role: "owner",
+        avatar: null,
+      },
+      {
+        id: "2",
+        name: "Anna Schmidt",
+        email: "anna@example.com",
+        role: "admin",
+        avatar: null,
+      },
+      {
+        id: "3",
+        name: "Tom Weber",
+        email: "tom@example.com",
+        role: "member",
+        avatar: null,
+      },
     ],
     chatsCount: 45,
-    createdAt: '2024-01-15',
+    createdAt: "2024-01-15",
   },
   {
-    id: '2',
-    name: 'Marketing',
-    description: 'Content & Social Media',
+    id: "2",
+    name: "Marketing",
+    description: "Content & Social Media",
     members: [
-      { id: '4', name: 'Lisa Klein', email: 'lisa@example.com', role: 'owner', avatar: null },
-      { id: '5', name: 'Jan Bauer', email: 'jan@example.com', role: 'member', avatar: null },
+      {
+        id: "4",
+        name: "Lisa Klein",
+        email: "lisa@example.com",
+        role: "owner",
+        avatar: null,
+      },
+      {
+        id: "5",
+        name: "Jan Bauer",
+        email: "jan@example.com",
+        role: "member",
+        avatar: null,
+      },
     ],
     chatsCount: 23,
-    createdAt: '2024-02-20',
+    createdAt: "2024-02-20",
   },
 ];
 
@@ -67,29 +97,32 @@ const roleIcons = {
 };
 
 const roleBadges = {
-  owner: 'warning',
-  admin: 'primary',
-  member: 'default',
+  owner: "warning",
+  admin: "primary",
+  member: "default",
 } as const;
 
 export function TeamsPage() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
-  const [newTeamName, setNewTeamName] = useState('');
-  const [newTeamDescription, setNewTeamDescription] = useState('');
+  const [newTeamName, setNewTeamName] = useState("");
+  const [newTeamDescription, setNewTeamDescription] = useState("");
 
   const filteredTeams = teams.filter(
     (team) =>
       team.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      team.description.toLowerCase().includes(searchQuery.toLowerCase())
+      team.description.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const handleCreateTeam = () => {
     // TODO: API call
-    console.log('Creating team:', { name: newTeamName, description: newTeamDescription });
+    console.log("Creating team:", {
+      name: newTeamName,
+      description: newTeamDescription,
+    });
     setIsCreateDialogOpen(false);
-    setNewTeamName('');
-    setNewTeamDescription('');
+    setNewTeamName("");
+    setNewTeamDescription("");
   };
 
   return (
@@ -105,9 +138,7 @@ export function TeamsPage() {
 
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
-            <Button leftIcon={<Plus className="h-4 w-4" />}>
-              Neues Team
-            </Button>
+            <Button leftIcon={<Plus className="h-4 w-4" />}>Neues Team</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -137,7 +168,10 @@ export function TeamsPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
+              <Button
+                variant="outline"
+                onClick={() => setIsCreateDialogOpen(false)}
+              >
                 Abbrechen
               </Button>
               <Button onClick={handleCreateTeam} disabled={!newTeamName.trim()}>
@@ -171,7 +205,9 @@ export function TeamsPage() {
                   </div>
                   {team.name}
                 </CardTitle>
-                <p className="mt-1 text-sm text-slate-400">{team.description}</p>
+                <p className="mt-1 text-sm text-slate-400">
+                  {team.description}
+                </p>
               </div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -199,10 +235,12 @@ export function TeamsPage() {
               {/* Stats */}
               <div className="mb-4 flex items-center gap-4 text-sm">
                 <span className="text-slate-400">
-                  <strong className="text-white">{team.members.length}</strong> Mitglieder
+                  <strong className="text-white">{team.members.length}</strong>{" "}
+                  Mitglieder
                 </span>
                 <span className="text-slate-400">
-                  <strong className="text-white">{team.chatsCount}</strong> Chats
+                  <strong className="text-white">{team.chatsCount}</strong>{" "}
+                  Chats
                 </span>
               </div>
 
@@ -212,7 +250,8 @@ export function TeamsPage() {
                   Mitglieder
                 </p>
                 {team.members.map((member) => {
-                  const RoleIcon = roleIcons[member.role as keyof typeof roleIcons];
+                  const RoleIcon =
+                    roleIcons[member.role as keyof typeof roleIcons];
                   return (
                     <div
                       key={member.id}
@@ -222,17 +261,26 @@ export function TeamsPage() {
                         <Avatar size="sm">
                           <AvatarImage src={member.avatar || undefined} />
                           <AvatarFallback>
-                            {member.name.split(' ').map((n) => n[0]).join('')}
+                            {member.name
+                              .split(" ")
+                              .map((n) => n[0])
+                              .join("")}
                           </AvatarFallback>
                         </Avatar>
                         <div>
                           <p className="text-sm font-medium text-white">
                             {member.name}
                           </p>
-                          <p className="text-xs text-slate-500">{member.email}</p>
+                          <p className="text-xs text-slate-500">
+                            {member.email}
+                          </p>
                         </div>
                       </div>
-                      <Badge variant={roleBadges[member.role as keyof typeof roleBadges]}>
+                      <Badge
+                        variant={
+                          roleBadges[member.role as keyof typeof roleBadges]
+                        }
+                      >
                         <RoleIcon className="mr-1 h-3 w-3" />
                         {member.role}
                       </Badge>
@@ -261,8 +309,8 @@ export function TeamsPage() {
             </h3>
             <p className="mt-2 text-slate-400">
               {searchQuery
-                ? 'Versuche einen anderen Suchbegriff.'
-                : 'Erstelle dein erstes Team um loszulegen.'}
+                ? "Versuche einen anderen Suchbegriff."
+                : "Erstelle dein erstes Team um loszulegen."}
             </p>
             {!searchQuery && (
               <Button

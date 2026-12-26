@@ -1,6 +1,6 @@
-import Redis from 'ioredis';
-import { config } from '../config/index.js';
-import { logger } from './logger.js';
+import Redis from "ioredis";
+import { config } from "../config/index.js";
+import { logger } from "./logger.js";
 
 // ════════════════════════════════════════════════════════════════════════════
 // REDIS CLIENT
@@ -21,12 +21,12 @@ export function getRedis(): Redis {
       maxRetriesPerRequest: 3,
     });
 
-    redis.on('connect', () => {
-      logger.info('✅ Redis connected');
+    redis.on("connect", () => {
+      logger.info("✅ Redis connected");
     });
 
-    redis.on('error', (err) => {
-      logger.error('Redis error:', err);
+    redis.on("error", (err) => {
+      logger.error("Redis error:", err);
     });
   }
 
@@ -43,7 +43,11 @@ export async function cacheGet<T>(key: string): Promise<T | null> {
   return data ? JSON.parse(data) : null;
 }
 
-export async function cacheSet(key: string, value: any, ttlSeconds: number = 3600): Promise<void> {
+export async function cacheSet(
+  key: string,
+  value: any,
+  ttlSeconds: number = 3600,
+): Promise<void> {
   const redis = getRedis();
   await redis.setex(key, ttlSeconds, JSON.stringify(value));
 }

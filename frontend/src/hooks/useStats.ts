@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import api from '@/utils/api';
+import { useQuery } from "@tanstack/react-query";
+import api from "@/utils/api";
 
 interface UserStats {
   totalChats: number;
@@ -28,9 +28,9 @@ export function useStats() {
     isLoading: isLoadingArenaStats,
     error: arenaError,
   } = useQuery({
-    queryKey: ['arenaStats'],
+    queryKey: ["arenaStats"],
     queryFn: async () => {
-      const response = await api.get('/arena/stats');
+      const response = await api.get("/arena/stats");
       return response.data.stats as UserStats;
     },
     staleTime: 1000 * 60, // Cache for 1 minute
@@ -43,9 +43,9 @@ export function useStats() {
     isLoading: isLoadingKnowledgeStats,
     error: knowledgeError,
   } = useQuery({
-    queryKey: ['knowledgeStats'],
+    queryKey: ["knowledgeStats"],
     queryFn: async () => {
-      const response = await api.get('/knowledge/stats/overview');
+      const response = await api.get("/knowledge/stats/overview");
       return response.data.stats as KnowledgeStats;
     },
     staleTime: 1000 * 60, // Cache for 1 minute
@@ -57,9 +57,9 @@ export function useStats() {
     isLoading: isLoadingMemoryStats,
     error: memoryError,
   } = useQuery({
-    queryKey: ['memoryStats'],
+    queryKey: ["memoryStats"],
     queryFn: async () => {
-      const response = await api.get('/memory/stats');
+      const response = await api.get("/memory/stats");
       return response.data.stats as MemoryStats;
     },
     staleTime: 1000 * 60, // Cache for 1 minute
@@ -71,7 +71,7 @@ export function useStats() {
       totalChats: 0,
       totalMessages: 0,
       totalTokens: 0,
-      estimatedCost: '0.00',
+      estimatedCost: "0.00",
     },
     isLoadingArenaStats,
     arenaError,
@@ -96,6 +96,7 @@ export function useStats() {
     memoryError,
 
     // Combined loading state
-    isLoading: isLoadingArenaStats || isLoadingKnowledgeStats || isLoadingMemoryStats,
+    isLoading:
+      isLoadingArenaStats || isLoadingKnowledgeStats || isLoadingMemoryStats,
   };
 }

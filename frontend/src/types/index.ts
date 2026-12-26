@@ -7,8 +7,8 @@ export interface User {
   email: string;
   name: string;
   avatar?: string;
-  role: 'user' | 'admin';
-  plan: 'free' | 'pro' | 'enterprise';
+  role: "user" | "admin";
+  plan: "free" | "pro" | "enterprise";
   createdAt: string;
   updatedAt: string;
 }
@@ -26,7 +26,7 @@ export interface AuthState {
 export interface Message {
   id: string;
   chatId: string;
-  role: 'user' | 'assistant' | 'system';
+  role: "user" | "assistant" | "system";
   content: string;
   modelId?: string;
   modelName?: string;
@@ -64,12 +64,8 @@ export interface ChatMetadata {
 // ARENA
 // ═══════════════════════════════════════════════════════════════════════════════
 
-export type ArenaMode = 
-  | 'auto-select'
-  | 'collaborative'
-  | 'divide-conquer'
-  | 'project'
-  | 'tester';
+export type ArenaMode =
+  "auto-select" | "collaborative" | "divide-conquer" | "project" | "tester";
 
 export interface ArenaModeConfig {
   id: ArenaMode;
@@ -91,12 +87,8 @@ export interface Model {
   isAvailable: boolean;
 }
 
-export type ModelCapability = 
-  | 'text'
-  | 'code'
-  | 'vision'
-  | 'function-calling'
-  | 'json-mode';
+export type ModelCapability =
+  "text" | "code" | "vision" | "function-calling" | "json-mode";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // KNOWLEDGE BASE
@@ -117,16 +109,9 @@ export interface KnowledgeEntry {
   updatedAt: string;
 }
 
-export type KnowledgeCategory = 
-  | 'fact'
-  | 'procedure'
-  | 'concept'
-  | 'reference';
+export type KnowledgeCategory = "fact" | "procedure" | "concept" | "reference";
 
-export type KnowledgeStatus = 
-  | 'pending'
-  | 'beta'
-  | 'verified';
+export type KnowledgeStatus = "pending" | "beta" | "verified";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // TEAM
@@ -147,7 +132,7 @@ export interface TeamMember {
   id: string;
   userId: string;
   user: User;
-  role: 'owner' | 'admin' | 'member';
+  role: "owner" | "admin" | "member";
   joinedAt: string;
 }
 
@@ -190,11 +175,7 @@ export interface Memory {
   createdAt: string;
 }
 
-export type MemoryType = 
-  | 'short_term'
-  | 'long_term'
-  | 'semantic'
-  | 'episodic';
+export type MemoryType = "short_term" | "long_term" | "semantic" | "episodic";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // API RESPONSES
@@ -224,15 +205,15 @@ export interface PaginatedResponse<T> {
 // WEBSOCKET
 // ═══════════════════════════════════════════════════════════════════════════════
 
-export type WebSocketEvent = 
-  | { type: 'connected' }
-  | { type: 'disconnected' }
-  | { type: 'message:new'; payload: Message }
-  | { type: 'message:update'; payload: Partial<Message> & { id: string } }
-  | { type: 'chat:updated'; payload: Partial<Chat> & { id: string } }
-  | { type: 'typing:start'; payload: { chatId: string; modelId: string } }
-  | { type: 'typing:stop'; payload: { chatId: string; modelId: string } }
-  | { type: 'error'; payload: ApiError };
+export type WebSocketEvent =
+  | { type: "connected" }
+  | { type: "disconnected" }
+  | { type: "message:new"; payload: Message }
+  | { type: "message:update"; payload: Partial<Message> & { id: string } }
+  | { type: "chat:updated"; payload: Partial<Chat> & { id: string } }
+  | { type: "typing:start"; payload: { chatId: string; modelId: string } }
+  | { type: "typing:stop"; payload: { chatId: string; modelId: string } }
+  | { type: "error"; payload: ApiError };
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // UI HELPERS

@@ -1,5 +1,5 @@
-import * as React from 'react';
-import { cn } from '@/lib/utils';
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
@@ -26,11 +26,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
              focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50
              transition-colors duration-200`,
             error
-              ? 'border-red-500 focus-visible:ring-red-500'
-              : 'border-slate-700 focus-visible:border-cyan-500',
-            leftIcon && 'pl-10',
-            rightIcon && 'pr-10',
-            className
+              ? "border-red-500 focus-visible:ring-red-500"
+              : "border-slate-700 focus-visible:border-cyan-500",
+            leftIcon && "pl-10",
+            rightIcon && "pr-10",
+            className,
           )}
           ref={ref}
           {...props}
@@ -40,13 +40,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {rightIcon}
           </div>
         )}
-        {error && (
-          <p className="mt-1.5 text-sm text-red-400">{error}</p>
-        )}
+        {error && <p className="mt-1.5 text-sm text-red-400">{error}</p>}
       </div>
     );
-  }
+  },
 );
-Input.displayName = 'Input';
+Input.displayName = "Input";
 
 export { Input };

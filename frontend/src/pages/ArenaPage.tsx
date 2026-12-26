@@ -1,24 +1,35 @@
 // AI Arena - New Arena Page with v0 Design Components
-import { useState } from "react"
-import { MessageBubble } from "@/components/arena/message-bubble"
-import { ModelBadge } from "@/components/arena/model-badge"
-import { ThinkingIndicator } from "@/components/arena/thinking-indicator"
-import { ArenaModeSelector, type ArenaMode } from "@/components/arena/arena-mode-selector"
-import { ChatInput } from "@/components/arena/chat-input"
-import { Settings2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { MessageBubble } from "@/components/arena/message-bubble";
+import { ModelBadge } from "@/components/arena/model-badge";
+import { ThinkingIndicator } from "@/components/arena/thinking-indicator";
+import {
+  ArenaModeSelector,
+  type ArenaMode,
+} from "@/components/arena/arena-mode-selector";
+import { ChatInput } from "@/components/arena/chat-input";
+import { Settings2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Message {
-  role: "user" | "assistant"
-  content: string
-  modelId?: "gpt-4" | "gpt-4-turbo" | "claude-3" | "claude-3-opus" | "gemini-pro" | "gemini-ultra" | "llama-3" | "mistral"
-  timestamp: Date
+  role: "user" | "assistant";
+  content: string;
+  modelId?:
+    | "gpt-4"
+    | "gpt-4-turbo"
+    | "claude-3"
+    | "claude-3-opus"
+    | "gemini-pro"
+    | "gemini-ultra"
+    | "llama-3"
+    | "mistral";
+  timestamp: Date;
 }
 
 export function ArenaPage() {
-  const [selectedMode, setSelectedMode] = useState<ArenaMode>("auto-select")
-  const [messages, setMessages] = useState<Message[]>([])
-  const [isThinking, setIsThinking] = useState(false)
+  const [selectedMode, setSelectedMode] = useState<ArenaMode>("auto-select");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isThinking, setIsThinking] = useState(false);
 
   const handleSend = async (content: string) => {
     // Add user message
@@ -26,14 +37,14 @@ export function ArenaPage() {
       role: "user",
       content,
       timestamp: new Date(),
-    }
-    setMessages(prev => [...prev, userMessage])
+    };
+    setMessages((prev) => [...prev, userMessage]);
 
     // Simulate AI thinking
-    setIsThinking(true)
+    setIsThinking(true);
 
     // Simulate response delay
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Add AI response
     const aiMessage: Message = {
@@ -41,10 +52,10 @@ export function ArenaPage() {
       content: `Das ist eine Demo-Antwort auf: "${content}"`,
       modelId: "claude-3",
       timestamp: new Date(),
-    }
-    setMessages(prev => [...prev, aiMessage])
-    setIsThinking(false)
-  }
+    };
+    setMessages((prev) => [...prev, aiMessage]);
+    setIsThinking(false);
+  };
 
   return (
     <div className="flex flex-col h-screen bg-zinc-950">
@@ -58,7 +69,11 @@ export function ArenaPage() {
           <ModelBadge modelId="gpt-4" size="sm" />
           <ModelBadge modelId="claude-3" size="sm" />
           <ModelBadge modelId="gemini-pro" size="sm" />
-          <Button variant="ghost" size="icon" className="text-zinc-400 hover:text-zinc-200">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-zinc-400 hover:text-zinc-200"
+          >
             <Settings2 className="w-5 h-5" />
           </Button>
         </div>
@@ -69,9 +84,12 @@ export function ArenaPage() {
         <div className="space-y-6 px-4">
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-20">
-              <h2 className="text-2xl font-bold text-zinc-100 mb-2">Willkommen bei ArenaPro+</h2>
+              <h2 className="text-2xl font-bold text-zinc-100 mb-2">
+                Willkommen bei ArenaPro+
+              </h2>
               <p className="text-zinc-400 max-w-md">
-                Wähle einen Modus und starte eine Konversation mit mehreren KI-Modellen gleichzeitig.
+                Wähle einen Modus und starte eine Konversation mit mehreren
+                KI-Modellen gleichzeitig.
               </p>
             </div>
           ) : (
@@ -104,7 +122,7 @@ export function ArenaPage() {
         />
       </footer>
     </div>
-  )
+  );
 }
 
-export default ArenaPage
+export default ArenaPage;

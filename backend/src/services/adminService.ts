@@ -3,9 +3,9 @@
 // Modell-Freigabe, User-Management, System-Konfiguration
 // ════════════════════════════════════════════════════════════════════════════
 
-import prisma from '../utils/prisma.js';
-import { logger } from '../utils/logger.js';
-import { cacheDelete } from '../utils/redis.js';
+import prisma from "../utils/prisma.js";
+import { logger } from "../utils/logger.js";
+import { cacheDelete } from "../utils/redis.js";
 
 // ════════════════════════════════════════════════════════════════════════════
 // ALL AVAILABLE MODELS
@@ -16,27 +16,35 @@ export const ALL_MODELS = [
   // FREE TIER - Claude Haiku als Standard (verifiziert funktionsfähig)
   // ══════════════════════════════════════════════════════════════════════════
   {
-    id: 'anthropic/claude-3-haiku',
-    name: 'Claude 3 Haiku',
-    provider: 'Anthropic',
-    description: 'Schnell und günstig für alle Aufgaben',
-    capabilities: ['chat', 'summarization', 'reasoning', 'coding', 'analysis', 'creative', 'general'],
+    id: "anthropic/claude-3-haiku",
+    name: "Claude 3 Haiku",
+    provider: "Anthropic",
+    description: "Schnell und günstig für alle Aufgaben",
+    capabilities: [
+      "chat",
+      "summarization",
+      "reasoning",
+      "coding",
+      "analysis",
+      "creative",
+      "general",
+    ],
     contextWindow: 200000,
     costPerInputToken: 0.00000025,
     costPerOutputToken: 0.00000125,
-    tier: 'FREE',
+    tier: "FREE",
     isDefault: true,
   },
   {
-    id: 'openai/gpt-4o-mini',
-    name: 'GPT-4o Mini',
-    provider: 'OpenAI',
-    description: 'Schnelles und günstiges GPT-4-Modell',
-    capabilities: ['reasoning', 'coding', 'vision'],
+    id: "openai/gpt-4o-mini",
+    name: "GPT-4o Mini",
+    provider: "OpenAI",
+    description: "Schnelles und günstiges GPT-4-Modell",
+    capabilities: ["reasoning", "coding", "vision"],
     contextWindow: 128000,
     costPerInputToken: 0.00000015,
     costPerOutputToken: 0.0000006,
-    tier: 'FREE',
+    tier: "FREE",
     isDefault: false,
   },
 
@@ -44,51 +52,51 @@ export const ALL_MODELS = [
   // STANDARD TIER - Muss vom Admin freigeschaltet werden
   // ══════════════════════════════════════════════════════════════════════════
   {
-    id: 'anthropic/claude-3.5-sonnet',
-    name: 'Claude 3.5 Sonnet',
-    provider: 'Anthropic',
-    description: 'Bestes Preis-Leistungs-Verhältnis von Anthropic',
-    capabilities: ['reasoning', 'coding', 'analysis'],
+    id: "anthropic/claude-3.5-sonnet",
+    name: "Claude 3.5 Sonnet",
+    provider: "Anthropic",
+    description: "Bestes Preis-Leistungs-Verhältnis von Anthropic",
+    capabilities: ["reasoning", "coding", "analysis"],
     contextWindow: 200000,
     costPerInputToken: 0.000003,
     costPerOutputToken: 0.000015,
-    tier: 'STANDARD',
+    tier: "STANDARD",
     isDefault: false,
   },
   {
-    id: 'openai/gpt-4o-mini',
-    name: 'GPT-4o Mini',
-    provider: 'OpenAI',
-    description: 'Schnelles und günstiges GPT-4-Modell',
-    capabilities: ['reasoning', 'coding', 'vision'],
+    id: "openai/gpt-4o-mini",
+    name: "GPT-4o Mini",
+    provider: "OpenAI",
+    description: "Schnelles und günstiges GPT-4-Modell",
+    capabilities: ["reasoning", "coding", "vision"],
     contextWindow: 128000,
     costPerInputToken: 0.00000015,
     costPerOutputToken: 0.0000006,
-    tier: 'STANDARD',
+    tier: "STANDARD",
     isDefault: false,
   },
   {
-    id: 'meta-llama/llama-3.1-70b-instruct',
-    name: 'Llama 3.1 70B',
-    provider: 'Meta',
-    description: 'Starkes Open-Source Modell',
-    capabilities: ['reasoning', 'coding'],
+    id: "meta-llama/llama-3.1-70b-instruct",
+    name: "Llama 3.1 70B",
+    provider: "Meta",
+    description: "Starkes Open-Source Modell",
+    capabilities: ["reasoning", "coding"],
     contextWindow: 131072,
     costPerInputToken: 0.00000052,
     costPerOutputToken: 0.00000075,
-    tier: 'STANDARD',
+    tier: "STANDARD",
     isDefault: false,
   },
   {
-    id: 'mistralai/mistral-large',
-    name: 'Mistral Large',
-    provider: 'Mistral',
-    description: 'Europäisches Frontier-Modell',
-    capabilities: ['reasoning', 'multilingual'],
+    id: "mistralai/mistral-large",
+    name: "Mistral Large",
+    provider: "Mistral",
+    description: "Europäisches Frontier-Modell",
+    capabilities: ["reasoning", "multilingual"],
     contextWindow: 128000,
     costPerInputToken: 0.000002,
     costPerOutputToken: 0.000006,
-    tier: 'STANDARD',
+    tier: "STANDARD",
     isDefault: false,
   },
 
@@ -96,51 +104,51 @@ export const ALL_MODELS = [
   // PREMIUM TIER - Nur für Premium-User nach Admin-Freigabe
   // ══════════════════════════════════════════════════════════════════════════
   {
-    id: 'anthropic/claude-3-opus',
-    name: 'Claude 3 Opus',
-    provider: 'Anthropic',
-    description: 'Leistungsstärkstes Claude-Modell',
-    capabilities: ['reasoning', 'coding', 'analysis', 'creative'],
+    id: "anthropic/claude-3-opus",
+    name: "Claude 3 Opus",
+    provider: "Anthropic",
+    description: "Leistungsstärkstes Claude-Modell",
+    capabilities: ["reasoning", "coding", "analysis", "creative"],
     contextWindow: 200000,
     costPerInputToken: 0.000015,
     costPerOutputToken: 0.000075,
-    tier: 'PREMIUM',
+    tier: "PREMIUM",
     isDefault: false,
   },
   {
-    id: 'openai/gpt-4o',
-    name: 'GPT-4o',
-    provider: 'OpenAI',
-    description: 'Leistungsstarkes OpenAI-Modell',
-    capabilities: ['reasoning', 'coding', 'vision', 'analysis'],
+    id: "openai/gpt-4o",
+    name: "GPT-4o",
+    provider: "OpenAI",
+    description: "Leistungsstarkes OpenAI-Modell",
+    capabilities: ["reasoning", "coding", "vision", "analysis"],
     contextWindow: 128000,
     costPerInputToken: 0.0000025,
     costPerOutputToken: 0.00001,
-    tier: 'PREMIUM',
+    tier: "PREMIUM",
     isDefault: false,
   },
   {
-    id: 'meta-llama/llama-3.1-405b-instruct',
-    name: 'Llama 3.1 405B',
-    provider: 'Meta',
-    description: 'Größtes Open-Source Modell',
-    capabilities: ['reasoning', 'coding', 'analysis'],
+    id: "meta-llama/llama-3.1-405b-instruct",
+    name: "Llama 3.1 405B",
+    provider: "Meta",
+    description: "Größtes Open-Source Modell",
+    capabilities: ["reasoning", "coding", "analysis"],
     contextWindow: 131072,
     costPerInputToken: 0.0000027,
     costPerOutputToken: 0.0000027,
-    tier: 'PREMIUM',
+    tier: "PREMIUM",
     isDefault: false,
   },
   {
-    id: 'google/gemini-pro-1.5',
-    name: 'Gemini 1.5 Pro',
-    provider: 'Google',
-    description: 'Großes Kontextfenster, multimodal',
-    capabilities: ['reasoning', 'analysis', 'long-context'],
+    id: "google/gemini-pro-1.5",
+    name: "Gemini 1.5 Pro",
+    provider: "Google",
+    description: "Großes Kontextfenster, multimodal",
+    capabilities: ["reasoning", "analysis", "long-context"],
     contextWindow: 2000000,
     costPerInputToken: 0.00000125,
     costPerOutputToken: 0.000005,
-    tier: 'PREMIUM',
+    tier: "PREMIUM",
     isDefault: false,
   },
 ];
@@ -154,7 +162,9 @@ export class AdminService {
   // GET AVAILABLE MODELS FOR USER
   // ══════════════════════════════════════════════════════════════════════════
 
-  static async getAvailableModelsForUser(userId: string): Promise<typeof ALL_MODELS> {
+  static async getAvailableModelsForUser(
+    userId: string,
+  ): Promise<typeof ALL_MODELS> {
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: {
@@ -164,29 +174,29 @@ export class AdminService {
 
     if (!user) {
       // Nur Free-Tier Modelle
-      return ALL_MODELS.filter(m => m.tier === 'FREE');
+      return ALL_MODELS.filter((m) => m.tier === "FREE");
     }
 
     // Admin hat Zugriff auf alle Modelle
-    if (user.role === 'ADMIN') {
+    if (user.role === "ADMIN") {
       return ALL_MODELS;
     }
 
     // Freigegebene Modell-IDs
     const allowedModelIds = user.modelAccess?.allowedModels || [];
-    const userTier = user.modelAccess?.tier || 'FREE';
+    const userTier = user.modelAccess?.tier || "FREE";
 
-    return ALL_MODELS.filter(model => {
+    return ALL_MODELS.filter((model) => {
       // Free-Tier immer verfügbar
-      if (model.tier === 'FREE') return true;
-      
+      if (model.tier === "FREE") return true;
+
       // Explizit freigegebene Modelle
       if (allowedModelIds.includes(model.id)) return true;
-      
+
       // Tier-basierte Freigabe
-      if (userTier === 'PREMIUM') return true;
-      if (userTier === 'STANDARD' && model.tier !== 'PREMIUM') return true;
-      
+      if (userTier === "PREMIUM") return true;
+      if (userTier === "STANDARD" && model.tier !== "PREMIUM") return true;
+
       return false;
     });
   }
@@ -198,15 +208,15 @@ export class AdminService {
   static async grantModelAccess(
     adminId: string,
     targetUserId: string,
-    modelIds: string[]
+    modelIds: string[],
   ): Promise<void> {
     // Verify admin
     const admin = await prisma.user.findUnique({
       where: { id: adminId },
     });
 
-    if (admin?.role !== 'ADMIN') {
-      throw new Error('Nur Admins können Modelle freigeben');
+    if (admin?.role !== "ADMIN") {
+      throw new Error("Nur Admins können Modelle freigeben");
     }
 
     // Update oder erstelle ModelAccess
@@ -225,7 +235,9 @@ export class AdminService {
       },
     });
 
-    logger.info(`Admin ${adminId} granted model access to user ${targetUserId}: ${modelIds.join(', ')}`);
+    logger.info(
+      `Admin ${adminId} granted model access to user ${targetUserId}: ${modelIds.join(", ")}`,
+    );
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -235,14 +247,14 @@ export class AdminService {
   static async setUserTier(
     adminId: string,
     targetUserId: string,
-    tier: 'FREE' | 'STANDARD' | 'PREMIUM'
+    tier: "FREE" | "STANDARD" | "PREMIUM",
   ): Promise<void> {
     const admin = await prisma.user.findUnique({
       where: { id: adminId },
     });
 
-    if (admin?.role !== 'ADMIN') {
-      throw new Error('Nur Admins können Tiers setzen');
+    if (admin?.role !== "ADMIN") {
+      throw new Error("Nur Admins können Tiers setzen");
     }
 
     await prisma.modelAccess.upsert({
@@ -270,14 +282,14 @@ export class AdminService {
   static async revokeModelAccess(
     adminId: string,
     targetUserId: string,
-    modelIds: string[]
+    modelIds: string[],
   ): Promise<void> {
     const admin = await prisma.user.findUnique({
       where: { id: adminId },
     });
 
-    if (admin?.role !== 'ADMIN') {
-      throw new Error('Nur Admins können Modell-Zugriff entziehen');
+    if (admin?.role !== "ADMIN") {
+      throw new Error("Nur Admins können Modell-Zugriff entziehen");
     }
 
     const access = await prisma.modelAccess.findUnique({
@@ -286,7 +298,7 @@ export class AdminService {
 
     if (access) {
       const newAllowedModels = (access.allowedModels as string[]).filter(
-        id => !modelIds.includes(id)
+        (id) => !modelIds.includes(id),
       );
 
       await prisma.modelAccess.update({
@@ -297,7 +309,9 @@ export class AdminService {
       });
     }
 
-    logger.info(`Admin ${adminId} revoked model access from user ${targetUserId}: ${modelIds.join(', ')}`);
+    logger.info(
+      `Admin ${adminId} revoked model access from user ${targetUserId}: ${modelIds.join(", ")}`,
+    );
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -308,9 +322,9 @@ export class AdminService {
     email: string,
     password: string,
     name: string,
-    createdByAdminId?: string
+    createdByAdminId?: string,
   ): Promise<{ id: string; email: string }> {
-    const bcrypt = await import('bcryptjs');
+    const bcrypt = await import("bcryptjs");
     const hashedPassword = await bcrypt.hash(password, 12);
 
     const admin = await prisma.user.create({
@@ -318,7 +332,7 @@ export class AdminService {
         email,
         password: hashedPassword,
         name,
-        role: 'ADMIN',
+        role: "ADMIN",
       },
     });
 
@@ -326,8 +340,8 @@ export class AdminService {
     await prisma.modelAccess.create({
       data: {
         userId: admin.id,
-        tier: 'PREMIUM',
-        allowedModels: ALL_MODELS.map(m => m.id),
+        tier: "PREMIUM",
+        allowedModels: ALL_MODELS.map((m) => m.id),
         grantedBy: createdByAdminId || admin.id,
         grantedAt: new Date(),
       },
@@ -344,19 +358,19 @@ export class AdminService {
 
   static async promoteToAdmin(
     adminId: string,
-    targetUserId: string
+    targetUserId: string,
   ): Promise<void> {
     const admin = await prisma.user.findUnique({
       where: { id: adminId },
     });
 
-    if (admin?.role !== 'ADMIN') {
-      throw new Error('Nur Admins können andere User befördern');
+    if (admin?.role !== "ADMIN") {
+      throw new Error("Nur Admins können andere User befördern");
     }
 
     await prisma.user.update({
       where: { id: targetUserId },
-      data: { role: 'ADMIN' },
+      data: { role: "ADMIN" },
     });
 
     // Volle Modell-Rechte
@@ -364,14 +378,14 @@ export class AdminService {
       where: { userId: targetUserId },
       create: {
         userId: targetUserId,
-        tier: 'PREMIUM',
-        allowedModels: ALL_MODELS.map(m => m.id),
+        tier: "PREMIUM",
+        allowedModels: ALL_MODELS.map((m) => m.id),
         grantedBy: adminId,
         grantedAt: new Date(),
       },
       update: {
-        tier: 'PREMIUM',
-        allowedModels: ALL_MODELS.map(m => m.id),
+        tier: "PREMIUM",
+        allowedModels: ALL_MODELS.map((m) => m.id),
         grantedBy: adminId,
         grantedAt: new Date(),
       },
@@ -395,15 +409,15 @@ export class AdminService {
           },
         },
       },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
     });
 
-    return users.map(user => ({
+    return users.map((user) => ({
       id: user.id,
       email: user.email,
       name: user.name,
       role: user.role,
-      tier: user.modelAccess?.tier || 'FREE',
+      tier: user.modelAccess?.tier || "FREE",
       allowedModels: user.modelAccess?.allowedModels || [],
       chatCount: user._count.chats,
       messageCount: user._count.messages,
@@ -415,16 +429,13 @@ export class AdminService {
   // APPROVE PROPOSED RULE
   // ══════════════════════════════════════════════════════════════════════════
 
-  static async approveRule(
-    adminId: string,
-    ruleId: string
-  ): Promise<void> {
+  static async approveRule(adminId: string, ruleId: string): Promise<void> {
     const admin = await prisma.user.findUnique({
       where: { id: adminId },
     });
 
-    if (admin?.role !== 'ADMIN') {
-      throw new Error('Nur Admins können Regeln genehmigen');
+    if (admin?.role !== "ADMIN") {
+      throw new Error("Nur Admins können Regeln genehmigen");
     }
 
     const proposedRule = await prisma.proposedRule.findUnique({
@@ -432,7 +443,7 @@ export class AdminService {
     });
 
     if (!proposedRule) {
-      throw new Error('Regel nicht gefunden');
+      throw new Error("Regel nicht gefunden");
     }
 
     // Erstelle aktive Regel
@@ -452,11 +463,11 @@ export class AdminService {
     // Update Status
     await prisma.proposedRule.update({
       where: { id: ruleId },
-      data: { status: 'APPROVED' },
+      data: { status: "APPROVED" },
     });
 
     // Invalidiere Cache
-    await cacheDelete('active_rules_prompt');
+    await cacheDelete("active_rules_prompt");
 
     logger.info(`Rule ${ruleId} approved by admin ${adminId}`);
   }
@@ -468,20 +479,20 @@ export class AdminService {
   static async rejectRule(
     adminId: string,
     ruleId: string,
-    reason: string
+    reason: string,
   ): Promise<void> {
     const admin = await prisma.user.findUnique({
       where: { id: adminId },
     });
 
-    if (admin?.role !== 'ADMIN') {
-      throw new Error('Nur Admins können Regeln ablehnen');
+    if (admin?.role !== "ADMIN") {
+      throw new Error("Nur Admins können Regeln ablehnen");
     }
 
     await prisma.proposedRule.update({
       where: { id: ruleId },
       data: {
-        status: 'REJECTED',
+        status: "REJECTED",
         rejectionReason: reason,
       },
     });
@@ -514,20 +525,20 @@ export class AdminService {
       usersByTier,
     ] = await Promise.all([
       prisma.user.count(),
-      prisma.user.count({ where: { role: 'ADMIN' } }),
+      prisma.user.count({ where: { role: "ADMIN" } }),
       prisma.chat.count(),
       prisma.message.count(),
       prisma.activeRule.count({ where: { isActive: true } }),
-      prisma.proposedRule.count({ where: { status: 'PENDING' } }),
+      prisma.proposedRule.count({ where: { status: "PENDING" } }),
       prisma.message.groupBy({
-        by: ['modelId'],
+        by: ["modelId"],
         _count: true,
         where: { modelId: { not: null } },
-        orderBy: { _count: { modelId: 'desc' } },
+        orderBy: { _count: { modelId: "desc" } },
         take: 10,
       }),
       prisma.modelAccess.groupBy({
-        by: ['tier'],
+        by: ["tier"],
         _count: true,
       }),
     ]);
@@ -539,11 +550,11 @@ export class AdminService {
       totalMessages,
       activeRules,
       pendingRules,
-      modelUsage: modelUsage.map(m => ({
-        modelId: m.modelId || 'unknown',
+      modelUsage: modelUsage.map((m) => ({
+        modelId: m.modelId || "unknown",
         count: m._count,
       })),
-      usersByTier: usersByTier.map(t => ({
+      usersByTier: usersByTier.map((t) => ({
         tier: t.tier,
         count: t._count,
       })),

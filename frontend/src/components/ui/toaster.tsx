@@ -1,8 +1,8 @@
-import * as React from 'react';
-import * as ToastPrimitive from '@radix-ui/react-toast';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { X } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import * as React from "react";
+import * as ToastPrimitive from "@radix-ui/react-toast";
+import { cva, type VariantProps } from "class-variance-authority";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const ToastProvider = ToastPrimitive.Provider;
 
@@ -15,7 +15,7 @@ const ToastViewport = React.forwardRef<
     className={cn(
       `fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 
        sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]`,
-      className
+      className,
     )}
     {...props}
   />
@@ -33,15 +33,15 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-slate-800 bg-slate-900 text-white',
-        destructive: 'border-red-500/20 bg-red-500/10 text-red-400',
-        success: 'border-green-500/20 bg-green-500/10 text-green-400',
+        default: "border-slate-800 bg-slate-900 text-white",
+        destructive: "border-red-500/20 bg-red-500/10 text-red-400",
+        success: "border-green-500/20 bg-green-500/10 text-green-400",
       },
     },
     defaultVariants: {
-      variant: 'default',
+      variant: "default",
     },
-  }
+  },
 );
 
 const Toast = React.forwardRef<
@@ -71,7 +71,7 @@ const ToastAction = React.forwardRef<
        hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 
        focus:ring-offset-2 focus:ring-offset-slate-900 
        disabled:pointer-events-none disabled:opacity-50`,
-      className
+      className,
     )}
     {...props}
   />
@@ -88,7 +88,7 @@ const ToastClose = React.forwardRef<
       `absolute right-2 top-2 rounded-md p-1 text-slate-400 opacity-0 
        transition-opacity hover:text-white focus:opacity-100 focus:outline-none 
        focus:ring-2 focus:ring-cyan-500 group-hover:opacity-100`,
-      className
+      className,
     )}
     toast-close=""
     {...props}
@@ -104,7 +104,7 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Title
     ref={ref}
-    className={cn('text-sm font-semibold', className)}
+    className={cn("text-sm font-semibold", className)}
     {...props}
   />
 ));
@@ -116,7 +116,7 @@ const ToastDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Description
     ref={ref}
-    className={cn('text-sm opacity-90', className)}
+    className={cn("text-sm opacity-90", className)}
     {...props}
   />
 ));

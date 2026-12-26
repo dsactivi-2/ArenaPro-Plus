@@ -1,6 +1,6 @@
-import { FastifyInstance } from 'fastify';
-import { WebSocket } from 'ws';
-import { logger } from '../utils/logger.js';
+import { FastifyInstance } from "fastify";
+import { WebSocket } from "ws";
+import { logger } from "../utils/logger.js";
 
 // ════════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -31,7 +31,10 @@ class WebSocketManager {
 
   sendToUser(userId: string, message: any) {
     this.clients.forEach((client, id) => {
-      if (client.userId === userId && client.socket.readyState === WebSocket.OPEN) {
+      if (
+        client.userId === userId &&
+        client.socket.readyState === WebSocket.OPEN
+      ) {
         client.socket.send(JSON.stringify(message));
       }
     });
@@ -39,7 +42,10 @@ class WebSocketManager {
 
   sendToChat(chatId: string, message: any) {
     this.clients.forEach((client, id) => {
-      if (client.chatId === chatId && client.socket.readyState === WebSocket.OPEN) {
+      if (
+        client.chatId === chatId &&
+        client.socket.readyState === WebSocket.OPEN
+      ) {
         client.socket.send(JSON.stringify(message));
       }
     });
@@ -61,115 +67,129 @@ export const wsManager = new WebSocketManager();
 // ════════════════════════════════════════════════════════════════════════════
 
 export async function setupWebSocket(app: FastifyInstance) {
-  app.get('/ws', { websocket: true }, (connection, request) => {
+  app.get("/ws", { websocket: true }, (connection, request) => {
     const clientId = `client_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    
+
     // Add client (userId will be set after authentication)
     wsManager.addClient(clientId, {
       socket: connection.socket,
-      userId: 'anonymous',
+      userId: "anonymous",
     });
 
     // Handle messages
-    connection.socket.on('message', async (rawMessage) => {
+    connection.socket.on("message", async (rawMessage) => {
       try {
         const message = JSON.parse(rawMessage.toString());
 
         switch (message.type) {
-          case 'auth':
+          case "auth":
             // Authenticate and update userId
             if (message.token) {
               try {
-                const decoded = app.jwt.verify(message.token) as { userId: string };
+                const decoded = app.jwt.verify(message.token) as {
+                  userId: string;
+                };
                 wsManager.addClient(clientId, {
                   socket: connection.socket,
                   userId: decoded.userId,
                   chatId: message.chatId,
                 });
-                connection.socket.send(JSON.stringify({
-                  type: 'auth:success',
-                  userId: decoded.userId,
-                }));
+                connection.socket.send(
+                  JSON.stringify({
+                    type: "auth:success",
+                    userId: decoded.userId,
+                  }),
+                );
               } catch (err) {
-                connection.socket.send(JSON.stringify({
-                  type: 'auth:error',
-                  error: 'Invalid token',
-                }));
+                connection.socket.send(
+                  JSON.stringify({
+                    type: "auth:error",
+                    error: "Invalid token",
+                  }),
+                );
               }
             }
             break;
 
-          case 'join:chat':
+          case "join:chat":
             // Join a specific chat room
-            const client = wsManager['clients'].get(clientId);
+            const client = wsManager["clients"].get(clientId);
             if (client) {
               client.chatId = message.chatId;
-              connection.socket.send(JSON.stringify({
-                type: 'joined:chat',
-                chatId: message.chatId,
-              }));
+              connection.socket.send(
+                JSON.stringify({
+                  type: "joined:chat",
+                  chatId: message.chatId,
+                }),
+              );
             }
             break;
 
-          case 'leave:chat':
-            const clientToLeave = wsManager['clients'].get(clientId);
+          case "leave:chat":
+            const clientToLeave = wsManager["clients"].get(clientId);
             if (clientToLeave) {
               clientToLeave.chatId = undefined;
-              connection.socket.send(JSON.stringify({
-                type: 'left:chat',
-              }));
+              connection.socket.send(
+                JSON.stringify({
+                  type: "left:chat",
+                }),
+              );
             }
             break;
 
-          case 'typing:start':
+          case "typing:start":
             wsManager.sendToChat(message.chatId, {
-              type: 'typing:start',
+              type: "typing:start",
               userId: message.userId,
               chatId: message.chatId,
             });
             break;
 
-          case 'typing:stop':
+          case "typing:stop":
             wsManager.sendToChat(message.chatId, {
-              type: 'typing:stop',
+              type: "typing:stop",
               userId: message.userId,
               chatId: message.chatId,
             });
             break;
 
-          case 'ping':
-            connection.socket.send(JSON.stringify({ type: 'pong' }));
+          case "ping":
+            connection.socket.send(JSON.stringify({ type: "pong" }));
             break;
 
           default:
             logger.warn(`Unknown WebSocket message type: ${message.type}`);
         }
       } catch (err) {
-        logger.error('WebSocket message error:', err);
-        connection.socket.send(JSON.stringify({
-          type: 'error',
-          error: 'Invalid message format',
-        }));
+        logger.error("WebSocket message error:", err);
+        connection.socket.send(
+          JSON.stringify({
+            type: "error",
+            error: "Invalid message format",
+          }),
+        );
       }
     });
 
     // Handle disconnect
-    connection.socket.on('close', () => {
+    connection.socket.on("close", () => {
       wsManager.removeClient(clientId);
     });
 
     // Handle errors
-    connection.socket.on('error', (err) => {
-      logger.error('WebSocket error:', err);
+    connection.socket.on("error", (err) => {
+      logger.error("WebSocket error:", err);
       wsManager.removeClient(clientId);
     });
 
     // Send welcome message
-    connection.socket.send(JSON.stringify({
-      type: 'connected',
-      clientId,
-      message: 'Welcome to AI Arena WebSocket',
-    }));
+    connection.socket.send(
+      JSON.stringify({
+        type: "connected",
+        clientId,
+        message: "Welcome to AI Arena WebSocket",
+      }),
+    );
   });
 }
 
@@ -179,23 +199,31 @@ export async function setupWebSocket(app: FastifyInstance) {
 
 export function notifyNewMessage(chatId: string, message: any) {
   wsManager.sendToChat(chatId, {
-    type: 'message:new',
+    type: "message:new",
     chatId,
     message,
   });
 }
 
-export function notifyTyping(chatId: string, modelId: string, isTyping: boolean) {
+export function notifyTyping(
+  chatId: string,
+  modelId: string,
+  isTyping: boolean,
+) {
   wsManager.sendToChat(chatId, {
-    type: isTyping ? 'typing:start' : 'typing:stop',
+    type: isTyping ? "typing:start" : "typing:stop",
     chatId,
     modelId,
   });
 }
 
-export function notifyProgress(chatId: string, progress: number, status: string) {
+export function notifyProgress(
+  chatId: string,
+  progress: number,
+  status: string,
+) {
   wsManager.sendToChat(chatId, {
-    type: 'progress:update',
+    type: "progress:update",
     chatId,
     progress,
     status,
@@ -204,7 +232,7 @@ export function notifyProgress(chatId: string, progress: number, status: string)
 
 export function notifyRuleProposed(userId: string, rule: any) {
   wsManager.sendToUser(userId, {
-    type: 'rule:proposed',
+    type: "rule:proposed",
     rule,
   });
 }

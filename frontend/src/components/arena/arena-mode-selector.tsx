@@ -1,8 +1,21 @@
-import { useState } from "react"
-import { cn } from "@/lib/utils"
-import { Sparkles, Users, GitBranch, FolderKanban, FlaskConical, ChevronDown, Check } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import {
+  Sparkles,
+  Users,
+  GitBranch,
+  FolderKanban,
+  FlaskConical,
+  ChevronDown,
+  Check,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 const ARENA_MODES = [
   {
@@ -40,20 +53,25 @@ const ARENA_MODES = [
     icon: FlaskConical,
     color: "text-zinc-400",
   },
-] as const
+] as const;
 
-export type ArenaMode = (typeof ARENA_MODES)[number]["id"]
+export type ArenaMode = (typeof ARENA_MODES)[number]["id"];
 
 interface ArenaModesSelectorProps {
-  value?: ArenaMode
-  onChange?: (mode: ArenaMode) => void
-  className?: string
+  value?: ArenaMode;
+  onChange?: (mode: ArenaMode) => void;
+  className?: string;
 }
 
-export function ArenaModeSelector({ value = "auto-select", onChange, className }: ArenaModesSelectorProps) {
-  const [open, setOpen] = useState(false)
-  const selectedMode = ARENA_MODES.find((m) => m.id === value) || ARENA_MODES[0]
-  const Icon = selectedMode.icon
+export function ArenaModeSelector({
+  value = "auto-select",
+  onChange,
+  className,
+}: ArenaModesSelectorProps) {
+  const [open, setOpen] = useState(false);
+  const selectedMode =
+    ARENA_MODES.find((m) => m.id === value) || ARENA_MODES[0];
+  const Icon = selectedMode.icon;
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -72,17 +90,20 @@ export function ArenaModeSelector({ value = "auto-select", onChange, className }
           <ChevronDown className="w-4 h-4 text-zinc-500" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-[280px] bg-zinc-900 border-zinc-700">
+      <DropdownMenuContent
+        align="start"
+        className="w-[280px] bg-zinc-900 border-zinc-700"
+      >
         {ARENA_MODES.map((mode) => {
-          const ModeIcon = mode.icon
-          const isSelected = mode.id === value
+          const ModeIcon = mode.icon;
+          const isSelected = mode.id === value;
 
           return (
             <DropdownMenuItem
               key={mode.id}
               onClick={() => {
-                onChange?.(mode.id)
-                setOpen(false)
+                onChange?.(mode.id);
+                setOpen(false);
               }}
               className="flex items-start gap-3 p-3 cursor-pointer hover:bg-zinc-800 focus:bg-zinc-800"
             >
@@ -92,12 +113,14 @@ export function ArenaModeSelector({ value = "auto-select", onChange, className }
                   <span className="font-medium text-zinc-200">{mode.name}</span>
                   {isSelected && <Check className="w-4 h-4 text-primary" />}
                 </div>
-                <p className="text-xs text-zinc-500 mt-0.5">{mode.description}</p>
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  {mode.description}
+                </p>
               </div>
             </DropdownMenuItem>
-          )
+          );
         })}
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }

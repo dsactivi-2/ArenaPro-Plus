@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   BookOpen,
   Plus,
@@ -12,75 +12,78 @@ import {
   Clock,
   Tag,
   FileText,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { formatRelativeTime } from '@/lib/utils';
+} from "@/components/ui/dropdown-menu";
+import { formatRelativeTime } from "@/lib/utils";
 
 // Mock data
 const entries = [
   {
-    id: '1',
-    title: 'React Best Practices 2024',
-    content: 'Eine Sammlung der besten Praktiken für moderne React-Entwicklung...',
-    tags: ['react', 'frontend', 'best-practices'],
-    status: 'verified',
-    source: 'manual',
-    createdAt: '2024-11-15T10:30:00Z',
-    updatedAt: '2024-12-01T14:20:00Z',
+    id: "1",
+    title: "React Best Practices 2024",
+    content:
+      "Eine Sammlung der besten Praktiken für moderne React-Entwicklung...",
+    tags: ["react", "frontend", "best-practices"],
+    status: "verified",
+    source: "manual",
+    createdAt: "2024-11-15T10:30:00Z",
+    updatedAt: "2024-12-01T14:20:00Z",
   },
   {
-    id: '2',
-    title: 'TypeScript Generics Erklärung',
-    content: 'Generics ermöglichen wiederverwendbare Komponenten die mit verschiedenen Typen arbeiten...',
-    tags: ['typescript', 'generics'],
-    status: 'beta',
-    source: 'ai-extracted',
-    createdAt: '2024-11-20T09:15:00Z',
-    updatedAt: '2024-11-20T09:15:00Z',
+    id: "2",
+    title: "TypeScript Generics Erklärung",
+    content:
+      "Generics ermöglichen wiederverwendbare Komponenten die mit verschiedenen Typen arbeiten...",
+    tags: ["typescript", "generics"],
+    status: "beta",
+    source: "ai-extracted",
+    createdAt: "2024-11-20T09:15:00Z",
+    updatedAt: "2024-11-20T09:15:00Z",
   },
   {
-    id: '3',
-    title: 'API Design Patterns',
-    content: 'RESTful API Design Patterns und Best Practices für skalierbare Backends...',
-    tags: ['api', 'backend', 'design-patterns'],
-    status: 'pending',
-    source: 'imported',
-    createdAt: '2024-12-10T16:45:00Z',
-    updatedAt: '2024-12-10T16:45:00Z',
+    id: "3",
+    title: "API Design Patterns",
+    content:
+      "RESTful API Design Patterns und Best Practices für skalierbare Backends...",
+    tags: ["api", "backend", "design-patterns"],
+    status: "pending",
+    source: "imported",
+    createdAt: "2024-12-10T16:45:00Z",
+    updatedAt: "2024-12-10T16:45:00Z",
   },
 ];
 
 const statusConfig = {
   verified: {
-    label: 'Verifiziert',
+    label: "Verifiziert",
     icon: CheckCircle,
-    variant: 'success' as const,
+    variant: "success" as const,
   },
   beta: {
-    label: 'Beta',
+    label: "Beta",
     icon: AlertCircle,
-    variant: 'warning' as const,
+    variant: "warning" as const,
   },
   pending: {
-    label: 'Ausstehend',
+    label: "Ausstehend",
     icon: Clock,
-    variant: 'default' as const,
+    variant: "default" as const,
   },
 };
 
 export function KnowledgeBasePage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   // Get all unique tags
@@ -92,8 +95,7 @@ export function KnowledgeBasePage() {
       entry.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entry.content.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesTab =
-      activeTab === 'all' || entry.status === activeTab;
+    const matchesTab = activeTab === "all" || entry.status === activeTab;
 
     const matchesTags =
       selectedTags.length === 0 ||
@@ -104,7 +106,7 @@ export function KnowledgeBasePage() {
 
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   };
 
@@ -122,9 +124,7 @@ export function KnowledgeBasePage() {
           </p>
         </div>
 
-        <Button leftIcon={<Plus className="h-4 w-4" />}>
-          Neuer Eintrag
-        </Button>
+        <Button leftIcon={<Plus className="h-4 w-4" />}>Neuer Eintrag</Button>
       </div>
 
       {/* Search & Filter */}
@@ -189,17 +189,16 @@ export function KnowledgeBasePage() {
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="mb-6">
-          <TabsTrigger value="all">
-            Alle ({entries.length})
-          </TabsTrigger>
+          <TabsTrigger value="all">Alle ({entries.length})</TabsTrigger>
           <TabsTrigger value="verified">
-            Verifiziert ({entries.filter((e) => e.status === 'verified').length})
+            Verifiziert ({entries.filter((e) => e.status === "verified").length}
+            )
           </TabsTrigger>
           <TabsTrigger value="beta">
-            Beta ({entries.filter((e) => e.status === 'beta').length})
+            Beta ({entries.filter((e) => e.status === "beta").length})
           </TabsTrigger>
           <TabsTrigger value="pending">
-            Ausstehend ({entries.filter((e) => e.status === 'pending').length})
+            Ausstehend ({entries.filter((e) => e.status === "pending").length})
           </TabsTrigger>
         </TabsList>
 
@@ -207,7 +206,8 @@ export function KnowledgeBasePage() {
           {/* Entries List */}
           <div className="space-y-4">
             {filteredEntries.map((entry) => {
-              const status = statusConfig[entry.status as keyof typeof statusConfig];
+              const status =
+                statusConfig[entry.status as keyof typeof statusConfig];
               const StatusIcon = status.icon;
 
               return (
@@ -258,7 +258,7 @@ export function KnowledgeBasePage() {
                             <Edit className="mr-2 h-4 w-4" />
                             Bearbeiten
                           </DropdownMenuItem>
-                          {entry.status !== 'verified' && (
+                          {entry.status !== "verified" && (
                             <DropdownMenuItem>
                               <CheckCircle className="mr-2 h-4 w-4" />
                               Als verifiziert markieren
@@ -287,8 +287,8 @@ export function KnowledgeBasePage() {
                 </h3>
                 <p className="mt-2 text-slate-400">
                   {searchQuery || selectedTags.length > 0
-                    ? 'Versuche andere Suchbegriffe oder Filter.'
-                    : 'Füge deinen ersten Wissenseintrag hinzu.'}
+                    ? "Versuche andere Suchbegriffe oder Filter."
+                    : "Füge deinen ersten Wissenseintrag hinzu."}
                 </p>
                 {!searchQuery && selectedTags.length === 0 && (
                   <Button className="mt-4">

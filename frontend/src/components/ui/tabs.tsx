@@ -1,6 +1,6 @@
-import * as React from 'react';
-import * as TabsPrimitive from '@radix-ui/react-tabs';
-import { cn } from '@/lib/utils';
+import * as React from "react";
+import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { cn } from "@/lib/utils";
 
 const Tabs = TabsPrimitive.Root;
 
@@ -13,7 +13,7 @@ const TabsList = React.forwardRef<
     className={cn(
       `inline-flex h-10 items-center justify-center rounded-md 
        bg-slate-800 p-1 text-slate-400`,
-      className
+      className,
     )}
     {...props}
   />
@@ -33,7 +33,7 @@ const TabsTrigger = React.forwardRef<
        focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 
        data-[state=active]:bg-slate-900 data-[state=active]:text-white 
        data-[state=active]:shadow-sm`,
-      className
+      className,
     )}
     {...props}
   />
@@ -49,7 +49,7 @@ const TabsContent = React.forwardRef<
     className={cn(
       `mt-2 ring-offset-slate-900 focus-visible:outline-none 
        focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2`,
-      className
+      className,
     )}
     {...props}
   />

@@ -1,14 +1,14 @@
-import type React from "react"
-import { useState } from "react"
-import { cn } from "@/lib/utils"
-import { ArrowUp, Paperclip } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import type React from "react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { ArrowUp, Paperclip } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ChatInputProps {
-  onSend?: (message: string) => void
-  placeholder?: string
-  disabled?: boolean
-  className?: string
+  onSend?: (message: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
 }
 
 export function ChatInput({
@@ -17,21 +17,21 @@ export function ChatInput({
   disabled = false,
   className,
 }: ChatInputProps) {
-  const [message, setMessage] = useState("")
+  const [message, setMessage] = useState("");
 
   const handleSubmit = () => {
     if (message.trim() && onSend) {
-      onSend(message.trim())
-      setMessage("")
+      onSend(message.trim());
+      setMessage("");
     }
-  }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleSubmit()
+      e.preventDefault();
+      handleSubmit();
     }
-  }
+  };
 
   return (
     <div className={cn("w-full max-w-3xl mx-auto", className)}>
@@ -57,9 +57,9 @@ export function ChatInput({
             overflowY: message.split("\n").length > 5 ? "auto" : "hidden",
           }}
           onInput={(e) => {
-            const target = e.target as HTMLTextAreaElement
-            target.style.height = "auto"
-            target.style.height = Math.min(target.scrollHeight, 192) + "px"
+            const target = e.target as HTMLTextAreaElement;
+            target.style.height = "auto";
+            target.style.height = Math.min(target.scrollHeight, 192) + "px";
           }}
         />
 
@@ -81,5 +81,5 @@ export function ChatInput({
         AI Arena can make mistakes. Consider checking important information.
       </p>
     </div>
-  )
+  );
 }

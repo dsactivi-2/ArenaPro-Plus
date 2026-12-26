@@ -1,5 +1,12 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import api, { authApi } from '../utils/api';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  ReactNode,
+} from "react";
+import api, { authApi } from "../utils/api";
 
 // ════════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -51,8 +58,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   useEffect(() => {
     const checkAuth = async () => {
-      const token = localStorage.getItem('token');
-      
+      const token = localStorage.getItem("token");
+
       if (!token) {
         setIsLoading(false);
         return;
@@ -63,8 +70,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setUser(response.user as User);
       } catch (error) {
         // Token ungültig - entfernen
-        localStorage.removeItem('token');
-        localStorage.removeItem('refreshToken');
+        localStorage.removeItem("token");
+        localStorage.removeItem("refreshToken");
       } finally {
         setIsLoading(false);
       }
@@ -79,13 +86,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const login = useCallback(async (email: string, password: string) => {
     setIsLoading(true);
-    
+
     try {
       const response = await authApi.login(email, password);
-      
-      localStorage.setItem('token', response.token);
-      localStorage.setItem('refreshToken', response.refreshToken);
-      
+
+      localStorage.setItem("token", response.token);
+      localStorage.setItem("refreshToken", response.refreshToken);
+
       setUser(response.user as User);
     } finally {
       setIsLoading(false);
@@ -96,20 +103,23 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Register
   // ══════════════════════════════════════════════════════════════════════════
 
-  const register = useCallback(async (email: string, password: string, name: string) => {
-    setIsLoading(true);
-    
-    try {
-      const response = await authApi.register(email, password, name);
-      
-      localStorage.setItem('token', response.token);
-      localStorage.setItem('refreshToken', response.refreshToken);
-      
-      setUser(response.user as User);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  const register = useCallback(
+    async (email: string, password: string, name: string) => {
+      setIsLoading(true);
+
+      try {
+        const response = await authApi.register(email, password, name);
+
+        localStorage.setItem("token", response.token);
+        localStorage.setItem("refreshToken", response.refreshToken);
+
+        setUser(response.user as User);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [],
+  );
 
   // ══════════════════════════════════════════════════════════════════════════
   // OAuth Login - Google
@@ -117,7 +127,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const loginWithGoogle = useCallback(async () => {
     // Redirect to backend OAuth endpoint
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
     window.location.href = `${apiUrl}/auth/google`;
   }, []);
 
@@ -127,7 +137,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const loginWithGithub = useCallback(async () => {
     // Redirect to backend OAuth endpoint
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
     window.location.href = `${apiUrl}/auth/github`;
   }, []);
 
@@ -136,10 +146,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // ══════════════════════════════════════════════════════════════════════════
 
   const logout = useCallback(() => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('refreshToken');
+    localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     setUser(null);
-    
+
     // Optional: Backend informieren
     authApi.logout().catch(() => {
       // Ignorieren - wir sind bereits ausgeloggt
@@ -152,8 +162,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const updateProfile = useCallback(async (updates: Partial<User>) => {
     try {
-      const response = await api.put('/auth/profile', updates);
-      setUser(prev => prev ? { ...prev, ...response.data.user } : null);
+      const response = await api.put("/auth/profile", updates);
+      setUser((prev) => (prev ? { ...prev, ...response.data.user } : null));
     } catch (error) {
       throw error;
     }
@@ -175,11 +185,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     updateProfile,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -188,11 +194,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
 export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
-  
+
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
-  
+
   return context;
 }
 

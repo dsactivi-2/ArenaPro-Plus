@@ -25,15 +25,16 @@
 
 AI Arena ist eine Multi-Model KI-Chat-Plattform, die mehrere KI-Modelle (Claude, GPT-4, Gemini, etc.) orchestriert. Der User kann zwischen 5 Arena-Modi wählen:
 
-| Modus | Beschreibung | Icon | Farbe |
-|-------|--------------|------|-------|
-| **Auto-Select** | Arena wählt das beste Modell | 🎯 | Orange→Red Gradient |
-| **Collaborative** | Modelle arbeiten zusammen | 🤝 | Blue→Cyan Gradient |
-| **Divide & Conquer** | Aufgabe wird aufgeteilt | ✂️ | Purple→Pink Gradient |
-| **Project** | Kollaborative Projektarbeit | 📋 | Green Gradient |
-| **Tester** | Automatisierte Tests | 🧪 | Red Gradient |
+| Modus                | Beschreibung                 | Icon | Farbe                |
+| -------------------- | ---------------------------- | ---- | -------------------- |
+| **Auto-Select**      | Arena wählt das beste Modell | 🎯   | Orange→Red Gradient  |
+| **Collaborative**    | Modelle arbeiten zusammen    | 🤝   | Blue→Cyan Gradient   |
+| **Divide & Conquer** | Aufgabe wird aufgeteilt      | ✂️   | Purple→Pink Gradient |
+| **Project**          | Kollaborative Projektarbeit  | 📋   | Green Gradient       |
+| **Tester**           | Automatisierte Tests         | 🧪   | Red Gradient         |
 
 ### Zielgruppe
+
 - Entwickler und Tech-Teams
 - Power-User die KI produktiv nutzen
 - Unternehmen mit Kollaborationsbedarf
@@ -47,6 +48,7 @@ AI Arena ist eine Multi-Model KI-Chat-Plattform, die mehrere KI-Modelle (Claude,
 ```
 
 **Kernprinzipien:**
+
 1. **Clarity First** - Jedes Element hat einen klaren Zweck
 2. **Instant Feedback** - Sofortige visuelle Rückmeldung
 3. **Cognitive Load Reduction** - Komplexität verstecken
@@ -183,61 +185,61 @@ frontend/src/
 const colors = {
   // PRIMARY - Cyan
   cyan: {
-    50: '#ecfeff',
-    100: '#cffafe',
-    200: '#a5f3fc',
-    300: '#67e8f9',
-    400: '#22d3ee',
-    500: '#06b6d4',  // ← Primary
-    600: '#0891b2',
-    700: '#0e7490',
-    800: '#155e75',
-    900: '#164e63',
-    950: '#083344',
+    50: "#ecfeff",
+    100: "#cffafe",
+    200: "#a5f3fc",
+    300: "#67e8f9",
+    400: "#22d3ee",
+    500: "#06b6d4", // ← Primary
+    600: "#0891b2",
+    700: "#0e7490",
+    800: "#155e75",
+    900: "#164e63",
+    950: "#083344",
   },
-  
+
   // SECONDARY - Blue
   blue: {
-    50: '#eff6ff',
-    100: '#dbeafe',
-    200: '#bfdbfe',
-    300: '#93c5fd',
-    400: '#60a5fa',
-    500: '#3b82f6',  // ← Secondary
-    600: '#2563eb',
-    700: '#1d4ed8',
-    800: '#1e40af',
-    900: '#1e3a8a',
+    50: "#eff6ff",
+    100: "#dbeafe",
+    200: "#bfdbfe",
+    300: "#93c5fd",
+    400: "#60a5fa",
+    500: "#3b82f6", // ← Secondary
+    600: "#2563eb",
+    700: "#1d4ed8",
+    800: "#1e40af",
+    900: "#1e3a8a",
   },
-  
+
   // NEUTRAL - Slate (Dark Theme Base)
   slate: {
-    50: '#f8fafc',
-    100: '#f1f5f9',
-    200: '#e2e8f0',
-    300: '#cbd5e1',
-    400: '#94a3b8',
-    500: '#64748b',
-    600: '#475569',
-    700: '#334155',
-    800: '#1e293b',  // ← Card Background
-    900: '#0f172a',  // ← App Background
-    950: '#020617',  // ← Darkest
+    50: "#f8fafc",
+    100: "#f1f5f9",
+    200: "#e2e8f0",
+    300: "#cbd5e1",
+    400: "#94a3b8",
+    500: "#64748b",
+    600: "#475569",
+    700: "#334155",
+    800: "#1e293b", // ← Card Background
+    900: "#0f172a", // ← App Background
+    950: "#020617", // ← Darkest
   },
-  
+
   // SEMANTIC
-  success: '#22c55e',
-  warning: '#f59e0b',
-  error: '#ef4444',
+  success: "#22c55e",
+  warning: "#f59e0b",
+  error: "#ef4444",
 };
 
 // ARENA MODE COLORS (als Gradients)
 const arenaModes = {
-  'auto-select': 'linear-gradient(135deg, #f59e0b, #ea580c)',
-  'collaborative': 'linear-gradient(135deg, #3b82f6, #06b6d4)',
-  'divide-conquer': 'linear-gradient(135deg, #a855f7, #ec4899)',
-  'project': 'linear-gradient(135deg, #22c55e, #10b981)',
-  'tester': 'linear-gradient(135deg, #ef4444, #f43f5e)',
+  "auto-select": "linear-gradient(135deg, #f59e0b, #ea580c)",
+  collaborative: "linear-gradient(135deg, #3b82f6, #06b6d4)",
+  "divide-conquer": "linear-gradient(135deg, #a855f7, #ec4899)",
+  project: "linear-gradient(135deg, #22c55e, #10b981)",
+  tester: "linear-gradient(135deg, #ef4444, #f43f5e)",
 };
 ```
 
@@ -245,26 +247,26 @@ const arenaModes = {
 
 ```css
 /* Fonts laden in index.html oder globals.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
 ```
 
 ```typescript
 // Typography Scale
 const typography = {
   fontFamily: {
-    sans: ['Inter', 'system-ui', 'sans-serif'],
-    mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+    sans: ["Inter", "system-ui", "sans-serif"],
+    mono: ["JetBrains Mono", "Consolas", "monospace"],
   },
   fontSize: {
-    xs: ['0.75rem', { lineHeight: '1rem' }],      // 12px
-    sm: ['0.875rem', { lineHeight: '1.25rem' }],  // 14px
-    base: ['1rem', { lineHeight: '1.5rem' }],     // 16px
-    lg: ['1.125rem', { lineHeight: '1.75rem' }],  // 18px
-    xl: ['1.25rem', { lineHeight: '1.75rem' }],   // 20px
-    '2xl': ['1.5rem', { lineHeight: '2rem' }],    // 24px
-    '3xl': ['1.875rem', { lineHeight: '2.25rem' }], // 30px
-    '4xl': ['2.25rem', { lineHeight: '2.5rem' }], // 36px
+    xs: ["0.75rem", { lineHeight: "1rem" }], // 12px
+    sm: ["0.875rem", { lineHeight: "1.25rem" }], // 14px
+    base: ["1rem", { lineHeight: "1.5rem" }], // 16px
+    lg: ["1.125rem", { lineHeight: "1.75rem" }], // 18px
+    xl: ["1.25rem", { lineHeight: "1.75rem" }], // 20px
+    "2xl": ["1.5rem", { lineHeight: "2rem" }], // 24px
+    "3xl": ["1.875rem", { lineHeight: "2.25rem" }], // 30px
+    "4xl": ["2.25rem", { lineHeight: "2.5rem" }], // 36px
   },
 };
 
@@ -283,23 +285,23 @@ const typography = {
 ```typescript
 // 4px Grid System
 const spacing = {
-  px: '1px',
-  0: '0',
-  0.5: '0.125rem',  // 2px
-  1: '0.25rem',     // 4px
-  1.5: '0.375rem',  // 6px
-  2: '0.5rem',      // 8px
-  2.5: '0.625rem',  // 10px
-  3: '0.75rem',     // 12px
-  4: '1rem',        // 16px
-  5: '1.25rem',     // 20px
-  6: '1.5rem',      // 24px
-  8: '2rem',        // 32px
-  10: '2.5rem',     // 40px
-  12: '3rem',       // 48px
-  16: '4rem',       // 64px
-  20: '5rem',       // 80px
-  24: '6rem',       // 96px
+  px: "1px",
+  0: "0",
+  0.5: "0.125rem", // 2px
+  1: "0.25rem", // 4px
+  1.5: "0.375rem", // 6px
+  2: "0.5rem", // 8px
+  2.5: "0.625rem", // 10px
+  3: "0.75rem", // 12px
+  4: "1rem", // 16px
+  5: "1.25rem", // 20px
+  6: "1.5rem", // 24px
+  8: "2rem", // 32px
+  10: "2.5rem", // 40px
+  12: "3rem", // 48px
+  16: "4rem", // 64px
+  20: "5rem", // 80px
+  24: "6rem", // 96px
 };
 
 // Semantic Spacing:
@@ -315,15 +317,15 @@ const spacing = {
 
 ```typescript
 const borderRadius = {
-  none: '0',
-  sm: '0.25rem',    // 4px - Small elements
-  DEFAULT: '0.375rem', // 6px - Buttons, Inputs
-  md: '0.375rem',   // 6px
-  lg: '0.5rem',     // 8px - Cards
-  xl: '0.75rem',    // 12px - Large cards
-  '2xl': '1rem',    // 16px - Modals
-  '3xl': '1.5rem',  // 24px - Hero elements
-  full: '9999px',   // Pills, Avatars
+  none: "0",
+  sm: "0.25rem", // 4px - Small elements
+  DEFAULT: "0.375rem", // 6px - Buttons, Inputs
+  md: "0.375rem", // 6px
+  lg: "0.5rem", // 8px - Cards
+  xl: "0.75rem", // 12px - Large cards
+  "2xl": "1rem", // 16px - Modals
+  "3xl": "1.5rem", // 24px - Hero elements
+  full: "9999px", // Pills, Avatars
 };
 
 // Usage:
@@ -339,16 +341,16 @@ const borderRadius = {
 
 ```typescript
 const boxShadow = {
-  sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-  DEFAULT: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
-  md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-  lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
-  xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-  '2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-  
+  sm: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+  DEFAULT: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)",
+  md: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)",
+  lg: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)",
+  xl: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+  "2xl": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+
   // Glow Effects (für Dark Mode)
-  'glow-cyan': '0 0 20px rgba(6, 182, 212, 0.3)',
-  'glow-blue': '0 0 20px rgba(59, 130, 246, 0.3)',
+  "glow-cyan": "0 0 20px rgba(6, 182, 212, 0.3)",
+  "glow-blue": "0 0 20px rgba(59, 130, 246, 0.3)",
 };
 ```
 
@@ -361,38 +363,42 @@ const boxShadow = {
 ```tsx
 // components/ui/Button.tsx
 
-import { cva, type VariantProps } from 'class-variance-authority';
-import { Loader2 } from 'lucide-react';
-import { forwardRef } from 'react';
-import { cn } from '@/lib/utils';
+import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
+import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   // Base styles
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:pointer-events-none disabled:opacity-50',
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:opacity-90 active:scale-[0.98] shadow-lg shadow-cyan-500/25',
-        secondary: 'border border-slate-700 bg-transparent text-slate-300 hover:border-cyan-500 hover:text-white',
-        ghost: 'bg-transparent text-slate-400 hover:bg-slate-800 hover:text-white',
-        destructive: 'bg-red-600 text-white hover:bg-red-700',
+        primary:
+          "bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:opacity-90 active:scale-[0.98] shadow-lg shadow-cyan-500/25",
+        secondary:
+          "border border-slate-700 bg-transparent text-slate-300 hover:border-cyan-500 hover:text-white",
+        ghost:
+          "bg-transparent text-slate-400 hover:bg-slate-800 hover:text-white",
+        destructive: "bg-red-600 text-white hover:bg-red-700",
       },
       size: {
-        sm: 'h-8 px-3 text-sm',
-        md: 'h-10 px-4 text-base',
-        lg: 'h-12 px-6 text-lg',
-        icon: 'h-10 w-10',
+        sm: "h-8 px-3 text-sm",
+        md: "h-10 px-4 text-base",
+        lg: "h-12 px-6 text-lg",
+        icon: "h-10 w-10",
       },
     },
     defaultVariants: {
-      variant: 'primary',
-      size: 'md',
+      variant: "primary",
+      size: "md",
     },
-  }
+  },
 );
 
 interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
@@ -400,7 +406,20 @@ interface ButtonProps
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, isLoading, leftIcon, rightIcon, children, disabled, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      isLoading,
+      leftIcon,
+      rightIcon,
+      children,
+      disabled,
+      ...props
+    },
+    ref,
+  ) => {
     return (
       <button
         className={cn(buttonVariants({ variant, size, className }))}
@@ -408,19 +427,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || isLoading}
         {...props}
       >
-        {isLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          leftIcon
-        )}
+        {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : leftIcon}
         {children}
         {!isLoading && rightIcon}
       </button>
     );
-  }
+  },
 );
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 ```
 
 ### 5.2 Input Component
@@ -428,8 +443,8 @@ Button.displayName = 'Button';
 ```tsx
 // components/ui/Input.tsx
 
-import { forwardRef } from 'react';
-import { cn } from '@/lib/utils';
+import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -455,15 +470,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
           <input
             className={cn(
-              'w-full rounded-md border bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500',
-              'transition-colors duration-200',
-              'focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20',
+              "w-full rounded-md border bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500",
+              "transition-colors duration-200",
+              "focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20",
               error
-                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-                : 'border-slate-700',
-              leftIcon && 'pl-10',
-              rightIcon && 'pr-10',
-              className
+                ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                : "border-slate-700",
+              leftIcon && "pl-10",
+              rightIcon && "pr-10",
+              className,
             )}
             ref={ref}
             {...props}
@@ -481,10 +496,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
-Input.displayName = 'Input';
+Input.displayName = "Input";
 ```
 
 ### 5.3 Card Component
@@ -492,21 +507,28 @@ Input.displayName = 'Input';
 ```tsx
 // components/ui/Card.tsx
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'interactive' | 'gradient';
+  variant?: "default" | "interactive" | "gradient";
 }
 
-export function Card({ className, variant = 'default', children, ...props }: CardProps) {
+export function Card({
+  className,
+  variant = "default",
+  children,
+  ...props
+}: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-lg border bg-slate-900 p-4',
-        variant === 'default' && 'border-slate-800',
-        variant === 'interactive' && 'border-slate-800 cursor-pointer transition-all duration-200 hover:border-slate-700 hover:-translate-y-0.5 hover:shadow-lg',
-        variant === 'gradient' && 'border-transparent bg-gradient-to-r from-cyan-500/10 to-blue-500/10 ring-1 ring-inset ring-white/10',
-        className
+        "rounded-lg border bg-slate-900 p-4",
+        variant === "default" && "border-slate-800",
+        variant === "interactive" &&
+          "border-slate-800 cursor-pointer transition-all duration-200 hover:border-slate-700 hover:-translate-y-0.5 hover:shadow-lg",
+        variant === "gradient" &&
+          "border-transparent bg-gradient-to-r from-cyan-500/10 to-blue-500/10 ring-1 ring-inset ring-white/10",
+        className,
       )}
       {...props}
     >
@@ -515,20 +537,39 @@ export function Card({ className, variant = 'default', children, ...props }: Car
   );
 }
 
-export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('mb-4', className)} {...props} />;
+export function CardHeader({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("mb-4", className)} {...props} />;
 }
 
-export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('text-lg font-semibold text-white', className)} {...props} />;
+export function CardTitle({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement>) {
+  return (
+    <h3
+      className={cn("text-lg font-semibold text-white", className)}
+      {...props}
+    />
+  );
 }
 
-export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('text-slate-300', className)} {...props} />;
+export function CardContent({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("text-slate-300", className)} {...props} />;
 }
 
-export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('mt-4 flex items-center gap-2', className)} {...props} />;
+export function CardFooter({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className={cn("mt-4 flex items-center gap-2", className)} {...props} />
+  );
 }
 ```
 
@@ -537,19 +578,19 @@ export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDiv
 ```tsx
 // components/chat/MessageBubble.tsx
 
-import { memo } from 'react';
-import ReactMarkdown from 'react-markdown';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Copy, ThumbsUp, ThumbsDown, RotateCcw, Check } from 'lucide-react';
-import { useState } from 'react';
-import { cn } from '@/lib/utils';
-import { Avatar } from '../ui/Avatar';
-import { ModelBadge } from '../arena/ModelBadge';
+import { memo } from "react";
+import ReactMarkdown from "react-markdown";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { Copy, ThumbsUp, ThumbsDown, RotateCcw, Check } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { Avatar } from "../ui/Avatar";
+import { ModelBadge } from "../arena/ModelBadge";
 
 interface Message {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   content: string;
   modelId?: string;
   modelName?: string;
@@ -561,145 +602,152 @@ interface Message {
 interface MessageBubbleProps {
   message: Message;
   onRegenerate?: () => void;
-  onFeedback?: (type: 'up' | 'down') => void;
+  onFeedback?: (type: "up" | "down") => void;
 }
 
-export const MessageBubble = memo<MessageBubbleProps>(({
-  message,
-  onRegenerate,
-  onFeedback,
-}) => {
-  const [copied, setCopied] = useState(false);
-  const isUser = message.role === 'user';
+export const MessageBubble = memo<MessageBubbleProps>(
+  ({ message, onRegenerate, onFeedback }) => {
+    const [copied, setCopied] = useState(false);
+    const isUser = message.role === "user";
 
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(message.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+    const handleCopy = async () => {
+      await navigator.clipboard.writeText(message.content);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
 
-  return (
-    <div
-      className={cn(
-        'flex gap-3 px-4 py-2',
-        isUser ? 'flex-row-reverse' : 'flex-row'
-      )}
-    >
-      {/* Avatar */}
-      <Avatar
-        src={isUser ? undefined : `/models/${message.modelId}.svg`}
-        fallback={isUser ? 'U' : message.modelName?.[0] || 'A'}
-        className="h-8 w-8 flex-shrink-0"
-      />
-
-      {/* Bubble */}
+    return (
       <div
         className={cn(
-          'max-w-[80%] rounded-2xl px-4 py-3',
-          isUser
-            ? 'bg-cyan-600 text-white rounded-br-sm'
-            : 'bg-slate-800 border border-slate-700 rounded-bl-sm'
+          "flex gap-3 px-4 py-2",
+          isUser ? "flex-row-reverse" : "flex-row",
         )}
       >
-        {/* Header (nur für AI) */}
-        {!isUser && message.modelName && (
-          <div className="mb-2 flex items-center gap-2">
-            <span className="text-sm font-semibold text-cyan-400">
-              {message.modelName}
-            </span>
-            {message.mode && <ModelBadge mode={message.mode} size="sm" />}
-          </div>
-        )}
+        {/* Avatar */}
+        <Avatar
+          src={isUser ? undefined : `/models/${message.modelId}.svg`}
+          fallback={isUser ? "U" : message.modelName?.[0] || "A"}
+          className="h-8 w-8 flex-shrink-0"
+        />
 
-        {/* Content */}
-        {isUser ? (
-          <p className="whitespace-pre-wrap">{message.content}</p>
-        ) : (
-          <div className="prose prose-invert prose-sm max-w-none">
-            <ReactMarkdown
-              components={{
-                code({ node, inline, className, children, ...props }) {
-                  const match = /language-(\w+)/.exec(className || '');
-                  return !inline && match ? (
-                    <div className="relative group">
-                      <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span className="text-xs text-slate-500">{match[1]}</span>
-                        <button
-                          onClick={handleCopy}
-                          className="p-1 rounded hover:bg-slate-700"
+        {/* Bubble */}
+        <div
+          className={cn(
+            "max-w-[80%] rounded-2xl px-4 py-3",
+            isUser
+              ? "bg-cyan-600 text-white rounded-br-sm"
+              : "bg-slate-800 border border-slate-700 rounded-bl-sm",
+          )}
+        >
+          {/* Header (nur für AI) */}
+          {!isUser && message.modelName && (
+            <div className="mb-2 flex items-center gap-2">
+              <span className="text-sm font-semibold text-cyan-400">
+                {message.modelName}
+              </span>
+              {message.mode && <ModelBadge mode={message.mode} size="sm" />}
+            </div>
+          )}
+
+          {/* Content */}
+          {isUser ? (
+            <p className="whitespace-pre-wrap">{message.content}</p>
+          ) : (
+            <div className="prose prose-invert prose-sm max-w-none">
+              <ReactMarkdown
+                components={{
+                  code({ node, inline, className, children, ...props }) {
+                    const match = /language-(\w+)/.exec(className || "");
+                    return !inline && match ? (
+                      <div className="relative group">
+                        <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="text-xs text-slate-500">
+                            {match[1]}
+                          </span>
+                          <button
+                            onClick={handleCopy}
+                            className="p-1 rounded hover:bg-slate-700"
+                          >
+                            {copied ? (
+                              <Check className="h-3 w-3 text-green-400" />
+                            ) : (
+                              <Copy className="h-3 w-3 text-slate-400" />
+                            )}
+                          </button>
+                        </div>
+                        <SyntaxHighlighter
+                          style={oneDark}
+                          language={match[1]}
+                          PreTag="div"
+                          className="rounded-lg !bg-slate-900 !mt-0"
+                          {...props}
                         >
-                          {copied ? (
-                            <Check className="h-3 w-3 text-green-400" />
-                          ) : (
-                            <Copy className="h-3 w-3 text-slate-400" />
-                          )}
-                        </button>
+                          {String(children).replace(/\n$/, "")}
+                        </SyntaxHighlighter>
                       </div>
-                      <SyntaxHighlighter
-                        style={oneDark}
-                        language={match[1]}
-                        PreTag="div"
-                        className="rounded-lg !bg-slate-900 !mt-0"
+                    ) : (
+                      <code
+                        className="bg-slate-700 px-1.5 py-0.5 rounded text-cyan-400"
                         {...props}
                       >
-                        {String(children).replace(/\n$/, '')}
-                      </SyntaxHighlighter>
-                    </div>
-                  ) : (
-                    <code className="bg-slate-700 px-1.5 py-0.5 rounded text-cyan-400" {...props}>
-                      {children}
-                    </code>
-                  );
-                },
-              }}
-            >
-              {message.content}
-            </ReactMarkdown>
-          </div>
-        )}
+                        {children}
+                      </code>
+                    );
+                  },
+                }}
+              >
+                {message.content}
+              </ReactMarkdown>
+            </div>
+          )}
 
-        {/* Actions (nur für AI) */}
-        {!isUser && (
-          <div className="mt-3 flex items-center gap-3 border-t border-slate-700 pt-3">
-            <button
-              onClick={handleCopy}
-              className="flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
-            >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Kopiert!' : 'Kopieren'}
-            </button>
-            <button
-              onClick={() => onFeedback?.('up')}
-              className="p-1 text-slate-400 hover:text-green-400 transition-colors"
-            >
-              <ThumbsUp className="h-3.5 w-3.5" />
-            </button>
-            <button
-              onClick={() => onFeedback?.('down')}
-              className="p-1 text-slate-400 hover:text-red-400 transition-colors"
-            >
-              <ThumbsDown className="h-3.5 w-3.5" />
-            </button>
-            <button
-              onClick={onRegenerate}
-              className="flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Neu generieren
-            </button>
-            {message.processingTime && (
-              <span className="ml-auto text-xs text-slate-500">
-                {(message.processingTime / 1000).toFixed(1)}s
-              </span>
-            )}
-          </div>
-        )}
+          {/* Actions (nur für AI) */}
+          {!isUser && (
+            <div className="mt-3 flex items-center gap-3 border-t border-slate-700 pt-3">
+              <button
+                onClick={handleCopy}
+                className="flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
+              >
+                {copied ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+                {copied ? "Kopiert!" : "Kopieren"}
+              </button>
+              <button
+                onClick={() => onFeedback?.("up")}
+                className="p-1 text-slate-400 hover:text-green-400 transition-colors"
+              >
+                <ThumbsUp className="h-3.5 w-3.5" />
+              </button>
+              <button
+                onClick={() => onFeedback?.("down")}
+                className="p-1 text-slate-400 hover:text-red-400 transition-colors"
+              >
+                <ThumbsDown className="h-3.5 w-3.5" />
+              </button>
+              <button
+                onClick={onRegenerate}
+                className="flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Neu generieren
+              </button>
+              {message.processingTime && (
+                <span className="ml-auto text-xs text-slate-500">
+                  {(message.processingTime / 1000).toFixed(1)}s
+                </span>
+              )}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  );
-});
+    );
+  },
+);
 
-MessageBubble.displayName = 'MessageBubble';
+MessageBubble.displayName = "MessageBubble";
 ```
 
 ### 5.5 Arena Mode Selector
@@ -707,54 +755,54 @@ MessageBubble.displayName = 'MessageBubble';
 ```tsx
 // components/arena/ModeSelector.tsx
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Sparkles, 
-  Users, 
-  GitBranch, 
-  FolderKanban, 
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Sparkles,
+  Users,
+  GitBranch,
+  FolderKanban,
   TestTube2,
   Check,
-  ChevronDown
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+  ChevronDown,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const modes = [
   {
-    id: 'auto-select',
-    name: 'Auto-Select',
-    description: 'Arena wählt das beste Modell für deine Aufgabe',
+    id: "auto-select",
+    name: "Auto-Select",
+    description: "Arena wählt das beste Modell für deine Aufgabe",
     icon: Sparkles,
-    gradient: 'from-amber-500 to-orange-600',
+    gradient: "from-amber-500 to-orange-600",
   },
   {
-    id: 'collaborative',
-    name: 'Collaborative',
-    description: 'Mehrere Modelle arbeiten zusammen und synthetisieren',
+    id: "collaborative",
+    name: "Collaborative",
+    description: "Mehrere Modelle arbeiten zusammen und synthetisieren",
     icon: Users,
-    gradient: 'from-blue-500 to-cyan-500',
+    gradient: "from-blue-500 to-cyan-500",
   },
   {
-    id: 'divide-conquer',
-    name: 'Divide & Conquer',
-    description: 'Aufgabe wird aufgeteilt und von Spezialisten bearbeitet',
+    id: "divide-conquer",
+    name: "Divide & Conquer",
+    description: "Aufgabe wird aufgeteilt und von Spezialisten bearbeitet",
     icon: GitBranch,
-    gradient: 'from-purple-500 to-pink-500',
+    gradient: "from-purple-500 to-pink-500",
   },
   {
-    id: 'project',
-    name: 'Project Mode',
-    description: 'Kollaborative Planung, Ausführung und Review',
+    id: "project",
+    name: "Project Mode",
+    description: "Kollaborative Planung, Ausführung und Review",
     icon: FolderKanban,
-    gradient: 'from-green-500 to-emerald-500',
+    gradient: "from-green-500 to-emerald-500",
   },
   {
-    id: 'tester',
-    name: 'Tester Mode',
-    description: 'Automatisierte Tests mit Cross-Verification',
+    id: "tester",
+    name: "Tester Mode",
+    description: "Automatisierte Tests mit Cross-Verification",
     icon: TestTube2,
-    gradient: 'from-red-500 to-rose-500',
+    gradient: "from-red-500 to-rose-500",
   },
 ];
 
@@ -765,7 +813,7 @@ interface ModeSelectorProps {
 
 export function ModeSelector({ value, onChange }: ModeSelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const selectedMode = modes.find(m => m.id === value) || modes[0];
+  const selectedMode = modes.find((m) => m.id === value) || modes[0];
   const Icon = selectedMode.icon;
 
   return (
@@ -774,18 +822,27 @@ export function ModeSelector({ value, onChange }: ModeSelectorProps) {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2',
-          'transition-colors hover:border-slate-600'
+          "flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2",
+          "transition-colors hover:border-slate-600",
         )}
       >
-        <div className={cn('rounded-md bg-gradient-to-r p-1.5', selectedMode.gradient)}>
+        <div
+          className={cn(
+            "rounded-md bg-gradient-to-r p-1.5",
+            selectedMode.gradient,
+          )}
+        >
           <Icon className="h-4 w-4 text-white" />
         </div>
-        <span className="text-sm font-medium text-white">{selectedMode.name}</span>
-        <ChevronDown className={cn(
-          'h-4 w-4 text-slate-400 transition-transform',
-          isOpen && 'rotate-180'
-        )} />
+        <span className="text-sm font-medium text-white">
+          {selectedMode.name}
+        </span>
+        <ChevronDown
+          className={cn(
+            "h-4 w-4 text-slate-400 transition-transform",
+            isOpen && "rotate-180",
+          )}
+        />
       </button>
 
       {/* Dropdown */}
@@ -793,11 +850,11 @@ export function ModeSelector({ value, onChange }: ModeSelectorProps) {
         {isOpen && (
           <>
             {/* Backdrop */}
-            <div 
-              className="fixed inset-0 z-40" 
-              onClick={() => setIsOpen(false)} 
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setIsOpen(false)}
             />
-            
+
             {/* Menu */}
             <motion.div
               initial={{ opacity: 0, y: -10 }}
@@ -807,13 +864,15 @@ export function ModeSelector({ value, onChange }: ModeSelectorProps) {
               className="absolute left-0 top-full z-50 mt-2 w-80 rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-2xl"
             >
               <div className="mb-2 px-2 py-1">
-                <h3 className="text-sm font-semibold text-white">Arena Modus wählen</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Arena Modus wählen
+                </h3>
               </div>
-              
+
               {modes.map((mode) => {
                 const ModeIcon = mode.icon;
                 const isSelected = mode.id === value;
-                
+
                 return (
                   <button
                     key={mode.id}
@@ -822,21 +881,23 @@ export function ModeSelector({ value, onChange }: ModeSelectorProps) {
                       setIsOpen(false);
                     }}
                     className={cn(
-                      'flex w-full items-start gap-3 rounded-lg p-3 transition-colors',
-                      isSelected 
-                        ? 'bg-slate-800' 
-                        : 'hover:bg-slate-800/50'
+                      "flex w-full items-start gap-3 rounded-lg p-3 transition-colors",
+                      isSelected ? "bg-slate-800" : "hover:bg-slate-800/50",
                     )}
                   >
-                    <div className={cn(
-                      'rounded-lg bg-gradient-to-r p-2',
-                      mode.gradient
-                    )}>
+                    <div
+                      className={cn(
+                        "rounded-lg bg-gradient-to-r p-2",
+                        mode.gradient,
+                      )}
+                    >
                       <ModeIcon className="h-5 w-5 text-white" />
                     </div>
                     <div className="flex-1 text-left">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-white">{mode.name}</span>
+                        <span className="font-medium text-white">
+                          {mode.name}
+                        </span>
                         {isSelected && (
                           <Check className="h-4 w-4 text-cyan-400" />
                         )}
@@ -862,9 +923,9 @@ export function ModeSelector({ value, onChange }: ModeSelectorProps) {
 ```tsx
 // components/layout/Sidebar.tsx
 
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
   MessageSquare,
@@ -877,18 +938,18 @@ import {
   ChevronLeft,
   ChevronRight,
   Zap,
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from '../ui/Button';
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "../ui/Button";
 
 const navigation = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Chats', href: '/chats', icon: MessageSquare },
-  { name: 'Teams', href: '/teams', icon: Users },
-  { name: 'Knowledge Base', href: '/knowledge', icon: BookOpen },
-  { name: 'Prompts', href: '/prompts', icon: FileText },
-  { name: 'Handbuch', href: '/handbook', icon: HelpCircle },
-  { name: 'Einstellungen', href: '/settings', icon: Settings },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Chats", href: "/chats", icon: MessageSquare },
+  { name: "Teams", href: "/teams", icon: Users },
+  { name: "Knowledge Base", href: "/knowledge", icon: BookOpen },
+  { name: "Prompts", href: "/prompts", icon: FileText },
+  { name: "Handbuch", href: "/handbook", icon: HelpCircle },
+  { name: "Einstellungen", href: "/settings", icon: Settings },
 ];
 
 interface SidebarProps {
@@ -915,7 +976,7 @@ export function Sidebar({ recentChats = [] }: SidebarProps) {
             {!collapsed && (
               <motion.span
                 initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
+                animate={{ opacity: 1, width: "auto" }}
                 exit={{ opacity: 0, width: 0 }}
                 className="font-semibold text-white whitespace-nowrap"
               >
@@ -940,10 +1001,10 @@ export function Sidebar({ recentChats = [] }: SidebarProps) {
       <div className="p-3">
         <Button
           variant="primary"
-          className={cn('w-full', collapsed && 'px-0')}
+          className={cn("w-full", collapsed && "px-0")}
           leftIcon={<Plus className="h-4 w-4" />}
         >
-          {!collapsed && 'Neuer Chat'}
+          {!collapsed && "Neuer Chat"}
         </Button>
       </div>
 
@@ -956,13 +1017,15 @@ export function Sidebar({ recentChats = [] }: SidebarProps) {
               key={item.name}
               to={item.href}
               className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 isActive
-                  ? 'bg-slate-800 text-white'
-                  : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  ? "bg-slate-800 text-white"
+                  : "text-slate-400 hover:bg-slate-800/50 hover:text-white",
               )}
             >
-              <item.icon className={cn('h-5 w-5', isActive && 'text-cyan-400')} />
+              <item.icon
+                className={cn("h-5 w-5", isActive && "text-cyan-400")}
+              />
               <AnimatePresence>
                 {!collapsed && (
                   <motion.span
@@ -988,7 +1051,7 @@ export function Sidebar({ recentChats = [] }: SidebarProps) {
         {!collapsed && recentChats.length > 0 && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="border-t border-slate-800 px-3 py-4"
           >
@@ -1046,32 +1109,32 @@ export function Sidebar({ recentChats = [] }: SidebarProps) {
 ```tsx
 // pages/auth/LoginPage.tsx
 
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff, Zap } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { useAuth } from '@/contexts/AuthContext';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Mail, Lock, Eye, EyeOff, Zap } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { useAuth } from "@/contexts/AuthContext";
 
 export function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setError('');
-    
+    setError("");
+
     try {
       await login(email, password);
-      navigate('/dashboard');
+      navigate("/dashboard");
     } catch (err) {
-      setError('Ungültige Anmeldedaten');
+      setError("Ungültige Anmeldedaten");
     } finally {
       setIsLoading(false);
     }
@@ -1113,7 +1176,7 @@ export function LoginPage() {
           />
 
           <Input
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             label="Passwort"
             placeholder="••••••••"
             value={password}
@@ -1125,14 +1188,21 @@ export function LoginPage() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="hover:text-white"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
               </button>
             }
             required
           />
 
           <div className="text-right">
-            <Link to="/forgot-password" className="text-sm text-cyan-400 hover:underline">
+            <Link
+              to="/forgot-password"
+              className="text-sm text-cyan-400 hover:underline"
+            >
               Passwort vergessen?
             </Link>
           </div>
@@ -1153,17 +1223,32 @@ export function LoginPage() {
         <div className="space-y-3">
           <Button variant="secondary" className="w-full">
             <svg className="h-5 w-5" viewBox="0 0 24 24">
-              <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+              <path
+                fill="currentColor"
+                d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"
+              />
             </svg>
             Mit GitHub anmelden
           </Button>
-          
+
           <Button variant="secondary" className="w-full">
             <svg className="h-5 w-5" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
             </svg>
             Mit Google anmelden
           </Button>
@@ -1171,7 +1256,7 @@ export function LoginPage() {
 
         {/* Register Link */}
         <p className="mt-8 text-center text-sm text-slate-400">
-          Noch kein Konto?{' '}
+          Noch kein Konto?{" "}
           <Link to="/register" className="text-cyan-400 hover:underline">
             Registrieren
           </Link>
@@ -1187,30 +1272,72 @@ export function LoginPage() {
 ```tsx
 // pages/DashboardPage.tsx
 
-import { 
-  MessageSquare, 
-  FileText, 
-  BookOpen, 
+import {
+  MessageSquare,
+  FileText,
+  BookOpen,
   DollarSign,
   TrendingUp,
   Plus,
-  ArrowRight
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+  ArrowRight,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 
 const stats = [
-  { name: 'Chats', value: '127', change: '+12%', icon: MessageSquare, color: 'cyan' },
-  { name: 'Nachrichten', value: '1,842', change: '+8%', icon: FileText, color: 'blue' },
-  { name: 'KB Einträge', value: '456', change: '+24', icon: BookOpen, color: 'green' },
-  { name: 'Kosten', value: '$12.50', change: 'diesen Monat', icon: DollarSign, color: 'amber' },
+  {
+    name: "Chats",
+    value: "127",
+    change: "+12%",
+    icon: MessageSquare,
+    color: "cyan",
+  },
+  {
+    name: "Nachrichten",
+    value: "1,842",
+    change: "+8%",
+    icon: FileText,
+    color: "blue",
+  },
+  {
+    name: "KB Einträge",
+    value: "456",
+    change: "+24",
+    icon: BookOpen,
+    color: "green",
+  },
+  {
+    name: "Kosten",
+    value: "$12.50",
+    change: "diesen Monat",
+    icon: DollarSign,
+    color: "amber",
+  },
 ];
 
 const recentChats = [
-  { id: '1', title: 'API Integration', model: 'Claude 3.5 Sonnet', mode: 'Auto-Select', time: 'vor 5 Min' },
-  { id: '2', title: 'Code Review', model: 'GPT-4o', mode: 'Collaborative', time: 'vor 2 Std' },
-  { id: '3', title: 'Dokumentation', model: 'Gemini 1.5 Pro', mode: 'Divide & Conquer', time: 'gestern' },
+  {
+    id: "1",
+    title: "API Integration",
+    model: "Claude 3.5 Sonnet",
+    mode: "Auto-Select",
+    time: "vor 5 Min",
+  },
+  {
+    id: "2",
+    title: "Code Review",
+    model: "GPT-4o",
+    mode: "Collaborative",
+    time: "vor 2 Std",
+  },
+  {
+    id: "3",
+    title: "Dokumentation",
+    model: "Gemini 1.5 Pro",
+    mode: "Divide & Conquer",
+    time: "gestern",
+  },
 ];
 
 export function DashboardPage() {
@@ -1218,7 +1345,9 @@ export function DashboardPage() {
     <div className="p-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white">Willkommen zurück, Max! 👋</h1>
+        <h1 className="text-3xl font-bold text-white">
+          Willkommen zurück, Max! 👋
+        </h1>
         <p className="mt-1 text-slate-400">Hier ist dein Überblick für heute</p>
       </div>
 
@@ -1230,7 +1359,9 @@ export function DashboardPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-slate-400">{stat.name}</p>
-                  <p className="mt-1 text-2xl font-bold text-white">{stat.value}</p>
+                  <p className="mt-1 text-2xl font-bold text-white">
+                    {stat.value}
+                  </p>
                   <p className="mt-1 flex items-center gap-1 text-xs text-green-400">
                     <TrendingUp className="h-3 w-3" />
                     {stat.change}
@@ -1242,7 +1373,9 @@ export function DashboardPage() {
               </div>
             </CardContent>
             {/* Gradient Border Bottom */}
-            <div className={`absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-${stat.color}-500 to-${stat.color}-600`} />
+            <div
+              className={`absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-${stat.color}-500 to-${stat.color}-600`}
+            />
           </Card>
         ))}
       </div>
@@ -1251,12 +1384,14 @@ export function DashboardPage() {
       <Card variant="gradient" className="mb-8">
         <CardContent className="flex items-center justify-between p-6">
           <div>
-            <h2 className="text-xl font-semibold text-white">Bereit für einen neuen Chat?</h2>
-            <p className="mt-1 text-slate-400">Starte eine Konversation mit der AI Arena</p>
+            <h2 className="text-xl font-semibold text-white">
+              Bereit für einen neuen Chat?
+            </h2>
+            <p className="mt-1 text-slate-400">
+              Starte eine Konversation mit der AI Arena
+            </p>
           </div>
-          <Button leftIcon={<Plus className="h-4 w-4" />}>
-            Neuer Chat
-          </Button>
+          <Button leftIcon={<Plus className="h-4 w-4" />}>Neuer Chat</Button>
         </CardContent>
       </Card>
 
@@ -1264,11 +1399,14 @@ export function DashboardPage() {
       <div>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold text-white">Letzte Chats</h2>
-          <Link to="/chats" className="flex items-center gap-1 text-sm text-cyan-400 hover:underline">
+          <Link
+            to="/chats"
+            className="flex items-center gap-1 text-sm text-cyan-400 hover:underline"
+          >
             Alle anzeigen <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        
+
         <div className="space-y-3">
           {recentChats.map((chat) => (
             <Link key={chat.id} to={`/chat/${chat.id}`}>
@@ -1359,29 +1497,58 @@ export function Skeleton({ className }: { className?: string }) {
 /* globals.css */
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(100%); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
-  50% { box-shadow: 0 0 20px 10px rgba(6, 182, 212, 0); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(6, 182, 212, 0);
+  }
 }
 
-.animate-fade-in { animation: fade-in 0.2s ease-out; }
-.animate-slide-up { animation: slide-up 0.3s ease-out; }
-.animate-slide-in-right { animation: slide-in-right 0.3s ease-out; }
-.animate-pulse-glow { animation: pulse-glow 2s infinite; }
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
 ```
 
 ---
@@ -1486,8 +1653,8 @@ type ArenaMode = 'auto-select' | 'collaborative' | ...
 
 ```tsx
 // Standard Component Template
-import { forwardRef } from 'react';
-import { cn } from '@/lib/utils';
+import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 // 1. Types
 interface ComponentProps {
@@ -1498,20 +1665,20 @@ interface ComponentProps {
 export const Component = forwardRef<HTMLDivElement, ComponentProps>(
   ({ className, ...props }, ref) => {
     // 3. Hooks
-    
+
     // 4. Handlers
-    
+
     // 5. Render
     return (
-      <div ref={ref} className={cn('base-classes', className)} {...props}>
+      <div ref={ref} className={cn("base-classes", className)} {...props}>
         {/* content */}
       </div>
     );
-  }
+  },
 );
 
 // 6. Display Name
-Component.displayName = 'Component';
+Component.displayName = "Component";
 ```
 
 ### File Organization
@@ -1598,4 +1765,4 @@ components/ui/
 
 **Viel Erfolg bei der Implementierung! 🚀**
 
-*Bei Fragen zur Design-Spezifikation siehe DESIGN_UX_GUIDE.md*
+_Bei Fragen zur Design-Spezifikation siehe DESIGN_UX_GUIDE.md_

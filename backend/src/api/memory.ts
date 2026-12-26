@@ -1,7 +1,7 @@
-import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import { z } from 'zod';
-import prisma from '../utils/prisma.js';
-import { logger } from '../utils/logger.js';
+import { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
+import { z } from "zod";
+import prisma from "../utils/prisma.js";
+import { logger } from "../utils/logger.js";
 
 // ════════════════════════════════════════════════════════════════════════════
 // SCHEMAS
@@ -25,38 +25,41 @@ const updateSettingsSchema = z.object({
 // ════════════════════════════════════════════════════════════════════════════
 
 export async function memoryRoutes(app: FastifyInstance) {
-  app.addHook('preHandler', app.authenticate);
+  app.addHook("preHandler", app.authenticate);
 
   // ══════════════════════════════════════════════════════════════════════════
   // GET ALL MEMORIES
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.get('/', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.get("/", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
-      const { type, limit = '50' } = request.query as { type?: string; limit?: string };
+      const { type, limit = "50" } = request.query as {
+        type?: string;
+        limit?: string;
+      };
 
       const memories = await prisma.memory.findMany({
         where: {
           userId,
           ...(type ? { type: type as any } : {}),
         },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
         take: parseInt(limit),
       });
 
       return reply.send({ memories });
     } catch (error) {
-      logger.error('Get memories error:', error);
-      return reply.status(500).send({ error: 'Failed to get memories' });
+      logger.error("Get memories error:", error);
+      return reply.status(500).send({ error: "Failed to get memories" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // SEMANTIC RECALL
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.post('/recall', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.post("/recall", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
       const body = recallSchema.parse(request.body);
@@ -68,16 +71,16 @@ export async function memoryRoutes(app: FastifyInstance) {
           userId,
           content: {
             contains: body.query,
-            mode: 'insensitive',
+            mode: "insensitive",
           },
           ...(body.types ? { type: { in: body.types as any[] } } : {}),
         },
-        orderBy: { importance: 'desc' },
+        orderBy: { importance: "desc" },
         take: body.limit,
       });
 
       // Update access count
-      const memoryIds = memories.map(m => m.id);
+      const memoryIds = memories.map((m) => m.id);
       await prisma.memory.updateMany({
         where: { id: { in: memoryIds } },
         data: {
@@ -91,68 +94,71 @@ export async function memoryRoutes(app: FastifyInstance) {
       if (error instanceof z.ZodError) {
         return reply.status(400).send({ error: error.errors });
       }
-      logger.error('Recall error:', error);
-      return reply.status(500).send({ error: 'Failed to recall memories' });
+      logger.error("Recall error:", error);
+      return reply.status(500).send({ error: "Failed to recall memories" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // GET CONTEXT FOR CHAT
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.get('/context/:chatId', async (request: FastifyRequest, reply: FastifyReply) => {
-    try {
-      const { userId } = request.user as { userId: string };
-      const { chatId } = request.params as { chatId: string };
 
-      // Get chat-specific memories
-      const chatMemories = await prisma.memory.findMany({
-        where: {
-          userId,
-          chatId,
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 20,
-      });
+  app.get(
+    "/context/:chatId",
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const { userId } = request.user as { userId: string };
+        const { chatId } = request.params as { chatId: string };
 
-      // Get user preferences
-      const preferences = await prisma.memory.findMany({
-        where: {
-          userId,
-          type: 'SEMANTIC',
-        },
-        orderBy: { importance: 'desc' },
-        take: 10,
-      });
+        // Get chat-specific memories
+        const chatMemories = await prisma.memory.findMany({
+          where: {
+            userId,
+            chatId,
+          },
+          orderBy: { createdAt: "desc" },
+          take: 20,
+        });
 
-      // Get recent memories
-      const recent = await prisma.memory.findMany({
-        where: {
-          userId,
-          type: 'SHORT_TERM',
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 5,
-      });
+        // Get user preferences
+        const preferences = await prisma.memory.findMany({
+          where: {
+            userId,
+            type: "SEMANTIC",
+          },
+          orderBy: { importance: "desc" },
+          take: 10,
+        });
 
-      return reply.send({
-        context: {
-          chatMemories,
-          preferences,
-          recent,
-        },
-      });
-    } catch (error) {
-      logger.error('Get context error:', error);
-      return reply.status(500).send({ error: 'Failed to get context' });
-    }
-  });
+        // Get recent memories
+        const recent = await prisma.memory.findMany({
+          where: {
+            userId,
+            type: "SHORT_TERM",
+          },
+          orderBy: { createdAt: "desc" },
+          take: 5,
+        });
+
+        return reply.send({
+          context: {
+            chatMemories,
+            preferences,
+            recent,
+          },
+        });
+      } catch (error) {
+        logger.error("Get context error:", error);
+        return reply.status(500).send({ error: "Failed to get context" });
+      }
+    },
+  );
 
   // ══════════════════════════════════════════════════════════════════════════
   // GET MEMORY SETTINGS
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.get('/settings', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.get("/settings", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
 
@@ -174,16 +180,16 @@ export async function memoryRoutes(app: FastifyInstance) {
 
       return reply.send({ settings });
     } catch (error) {
-      logger.error('Get settings error:', error);
-      return reply.status(500).send({ error: 'Failed to get settings' });
+      logger.error("Get settings error:", error);
+      return reply.status(500).send({ error: "Failed to get settings" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // UPDATE MEMORY SETTINGS
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.put('/settings', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.put("/settings", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
       const body = updateSettingsSchema.parse(request.body);
@@ -202,22 +208,22 @@ export async function memoryRoutes(app: FastifyInstance) {
       if (error instanceof z.ZodError) {
         return reply.status(400).send({ error: error.errors });
       }
-      logger.error('Update settings error:', error);
-      return reply.status(500).send({ error: 'Failed to update settings' });
+      logger.error("Update settings error:", error);
+      return reply.status(500).send({ error: "Failed to update settings" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // EXPORT MEMORIES
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.post('/export', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.post("/export", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
 
       const memories = await prisma.memory.findMany({
         where: { userId },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
       });
 
       return reply.send({
@@ -228,16 +234,16 @@ export async function memoryRoutes(app: FastifyInstance) {
         },
       });
     } catch (error) {
-      logger.error('Export error:', error);
-      return reply.status(500).send({ error: 'Failed to export memories' });
+      logger.error("Export error:", error);
+      return reply.status(500).send({ error: "Failed to export memories" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // DELETE ALL MEMORIES
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.delete('/all', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.delete("/all", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
 
@@ -245,10 +251,10 @@ export async function memoryRoutes(app: FastifyInstance) {
         where: { userId },
       });
 
-      return reply.send({ message: 'All memories deleted' });
+      return reply.send({ message: "All memories deleted" });
     } catch (error) {
-      logger.error('Delete all error:', error);
-      return reply.status(500).send({ error: 'Failed to delete memories' });
+      logger.error("Delete all error:", error);
+      return reply.status(500).send({ error: "Failed to delete memories" });
     }
   });
 
@@ -256,19 +262,19 @@ export async function memoryRoutes(app: FastifyInstance) {
   // GET MEMORY STATS
   // ══════════════════════════════════════════════════════════════════════════
 
-  app.get('/stats', async (request: FastifyRequest, reply: FastifyReply) => {
+  app.get("/stats", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
 
       const [facts, preferences, context] = await Promise.all([
         prisma.memory.count({
-          where: { userId, type: 'SEMANTIC' },
+          where: { userId, type: "SEMANTIC" },
         }),
         prisma.memory.count({
-          where: { userId, type: 'SHORT_TERM' },
+          where: { userId, type: "SHORT_TERM" },
         }),
         prisma.memory.count({
-          where: { userId, type: 'LONG_TERM' },
+          where: { userId, type: "LONG_TERM" },
         }),
       ]);
 
@@ -280,8 +286,8 @@ export async function memoryRoutes(app: FastifyInstance) {
         },
       });
     } catch (error) {
-      logger.error('Get memory stats error:', error);
-      return reply.status(500).send({ error: 'Failed to get memory stats' });
+      logger.error("Get memory stats error:", error);
+      return reply.status(500).send({ error: "Failed to get memory stats" });
     }
   });
 
@@ -289,7 +295,7 @@ export async function memoryRoutes(app: FastifyInstance) {
   // DELETE SINGLE MEMORY
   // ══════════════════════════════════════════════════════════════════════════
 
-  app.delete('/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+  app.delete("/:id", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
       const { id } = request.params as { id: string };
@@ -298,10 +304,10 @@ export async function memoryRoutes(app: FastifyInstance) {
         where: { id, userId },
       });
 
-      return reply.send({ message: 'Memory deleted' });
+      return reply.send({ message: "Memory deleted" });
     } catch (error) {
-      logger.error('Delete memory error:', error);
-      return reply.status(500).send({ error: 'Failed to delete memory' });
+      logger.error("Delete memory error:", error);
+      return reply.status(500).send({ error: "Failed to delete memory" });
     }
   });
 }

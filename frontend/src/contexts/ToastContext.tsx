@@ -1,12 +1,18 @@
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  ReactNode,
+} from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from "lucide-react";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // TYPES
 // ═══════════════════════════════════════════════════════════════════════════════
 
-type ToastType = 'success' | 'error' | 'warning' | 'info';
+type ToastType = "success" | "error" | "warning" | "info";
 
 interface Toast {
   id: string;
@@ -18,7 +24,7 @@ interface Toast {
 
 interface ToastContextType {
   toasts: Toast[];
-  addToast: (toast: Omit<Toast, 'id'>) => void;
+  addToast: (toast: Omit<Toast, "id">) => void;
   removeToast: (id: string) => void;
   success: (title: string, message?: string) => void;
   error: (title: string, message?: string) => void;
@@ -39,27 +45,27 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 const toastConfig = {
   success: {
     icon: CheckCircle,
-    bgColor: 'bg-green-500/10',
-    borderColor: 'border-green-500/20',
-    iconColor: 'text-green-400',
+    bgColor: "bg-green-500/10",
+    borderColor: "border-green-500/20",
+    iconColor: "text-green-400",
   },
   error: {
     icon: AlertCircle,
-    bgColor: 'bg-red-500/10',
-    borderColor: 'border-red-500/20',
-    iconColor: 'text-red-400',
+    bgColor: "bg-red-500/10",
+    borderColor: "border-red-500/20",
+    iconColor: "text-red-400",
   },
   warning: {
     icon: AlertTriangle,
-    bgColor: 'bg-amber-500/10',
-    borderColor: 'border-amber-500/20',
-    iconColor: 'text-amber-400',
+    bgColor: "bg-amber-500/10",
+    borderColor: "border-amber-500/20",
+    iconColor: "text-amber-400",
   },
   info: {
     icon: Info,
-    bgColor: 'bg-cyan-500/10',
-    borderColor: 'border-cyan-500/20',
-    iconColor: 'text-cyan-400',
+    bgColor: "bg-cyan-500/10",
+    borderColor: "border-cyan-500/20",
+    iconColor: "text-cyan-400",
   },
 };
 
@@ -107,39 +113,54 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
   }, []);
 
-  const addToast = useCallback((toast: Omit<Toast, 'id'>) => {
-    const id = Math.random().toString(36).substring(2, 9);
-    const newToast = { ...toast, id };
-    
-    setToasts((prev) => [...prev, newToast]);
+  const addToast = useCallback(
+    (toast: Omit<Toast, "id">) => {
+      const id = Math.random().toString(36).substring(2, 9);
+      const newToast = { ...toast, id };
 
-    // Auto-remove after duration
-    const duration = toast.duration || 5000;
-    setTimeout(() => removeToast(id), duration);
-  }, [removeToast]);
+      setToasts((prev) => [...prev, newToast]);
 
-  const success = useCallback((title: string, message?: string) => {
-    addToast({ type: 'success', title, message });
-  }, [addToast]);
+      // Auto-remove after duration
+      const duration = toast.duration || 5000;
+      setTimeout(() => removeToast(id), duration);
+    },
+    [removeToast],
+  );
 
-  const error = useCallback((title: string, message?: string) => {
-    addToast({ type: 'error', title, message, duration: 7000 });
-  }, [addToast]);
+  const success = useCallback(
+    (title: string, message?: string) => {
+      addToast({ type: "success", title, message });
+    },
+    [addToast],
+  );
 
-  const warning = useCallback((title: string, message?: string) => {
-    addToast({ type: 'warning', title, message });
-  }, [addToast]);
+  const error = useCallback(
+    (title: string, message?: string) => {
+      addToast({ type: "error", title, message, duration: 7000 });
+    },
+    [addToast],
+  );
 
-  const info = useCallback((title: string, message?: string) => {
-    addToast({ type: 'info', title, message });
-  }, [addToast]);
+  const warning = useCallback(
+    (title: string, message?: string) => {
+      addToast({ type: "warning", title, message });
+    },
+    [addToast],
+  );
+
+  const info = useCallback(
+    (title: string, message?: string) => {
+      addToast({ type: "info", title, message });
+    },
+    [addToast],
+  );
 
   return (
     <ToastContext.Provider
       value={{ toasts, addToast, removeToast, success, error, warning, info }}
     >
       {children}
-      
+
       {/* Toast Container */}
       <div className="fixed top-4 right-4 z-50 flex flex-col gap-2">
         <AnimatePresence mode="popLayout">
@@ -163,7 +184,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 export function useToast() {
   const context = useContext(ToastContext);
   if (context === undefined) {
-    throw new Error('useToast must be used within a ToastProvider');
+    throw new Error("useToast must be used within a ToastProvider");
   }
   return context;
 }

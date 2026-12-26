@@ -57,13 +57,13 @@
 
 ### 1.2 Emotional Design Goals
 
-| Emotion | Wie erreichen |
-|---------|---------------|
-| **Vertrauen** | Klare Struktur, professionelle Ästhetik, konsistentes Verhalten |
-| **Kompetenz** | Der User fühlt sich mächtig durch intuitive Power-Features |
-| **Ruhe** | Großzügiger Whitespace, sanfte Animationen, keine visuellen Schreie |
-| **Neugier** | Subtile Hinweise auf versteckte Features, Entdeckungsfreude |
-| **Zufriedenheit** | Micro-Interactions, Erfolgsfeedback, Progress-Visualisierung |
+| Emotion           | Wie erreichen                                                       |
+| ----------------- | ------------------------------------------------------------------- |
+| **Vertrauen**     | Klare Struktur, professionelle Ästhetik, konsistentes Verhalten     |
+| **Kompetenz**     | Der User fühlt sich mächtig durch intuitive Power-Features          |
+| **Ruhe**          | Großzügiger Whitespace, sanfte Animationen, keine visuellen Schreie |
+| **Neugier**       | Subtile Hinweise auf versteckte Features, Entdeckungsfreude         |
+| **Zufriedenheit** | Micro-Interactions, Erfolgsfeedback, Progress-Visualisierung        |
 
 ### 1.3 Design Mantra
 
@@ -114,12 +114,12 @@
 // PRIMARY COLORS
 // ═══════════════════════════════════════════════════════════════
 
-$cyan-50:  #ecfeff;
+$cyan-50: #ecfeff;
 $cyan-100: #cffafe;
 $cyan-200: #a5f3fc;
 $cyan-300: #67e8f9;
 $cyan-400: #22d3ee;
-$cyan-500: #06b6d4;  // PRIMARY
+$cyan-500: #06b6d4; // PRIMARY
 $cyan-600: #0891b2;
 $cyan-700: #0e7490;
 $cyan-800: #155e75;
@@ -130,12 +130,12 @@ $cyan-950: #083344;
 // SECONDARY COLORS (Blue)
 // ═══════════════════════════════════════════════════════════════
 
-$blue-50:  #eff6ff;
+$blue-50: #eff6ff;
 $blue-100: #dbeafe;
 $blue-200: #bfdbfe;
 $blue-300: #93c5fd;
 $blue-400: #60a5fa;
-$blue-500: #3b82f6;  // SECONDARY
+$blue-500: #3b82f6; // SECONDARY
 $blue-600: #2563eb;
 $blue-700: #1d4ed8;
 $blue-800: #1e40af;
@@ -146,7 +146,7 @@ $blue-950: #172554;
 // NEUTRAL COLORS (Slate)
 // ═══════════════════════════════════════════════════════════════
 
-$slate-50:  #f8fafc;
+$slate-50: #f8fafc;
 $slate-100: #f1f5f9;
 $slate-200: #e2e8f0;
 $slate-300: #cbd5e1;
@@ -166,7 +166,7 @@ $slate-950: #020617;
 $green-500: #22c55e;
 $green-600: #16a34a;
 
-// Warning  
+// Warning
 $amber-500: #f59e0b;
 $amber-600: #d97706;
 
@@ -182,21 +182,25 @@ $blue-600: #2563eb;
 // ARENA MODE COLORS
 // ═══════════════════════════════════════════════════════════════
 
-$mode-auto-select:     linear-gradient(135deg, #f59e0b, #ea580c);
-$mode-collaborative:   linear-gradient(135deg, #3b82f6, #06b6d4);
-$mode-divide-conquer:  linear-gradient(135deg, #a855f7, #ec4899);
-$mode-project:         linear-gradient(135deg, #22c55e, #10b981);
-$mode-tester:          linear-gradient(135deg, #ef4444, #f43f5e);
+$mode-auto-select: linear-gradient(135deg, #f59e0b, #ea580c);
+$mode-collaborative: linear-gradient(135deg, #3b82f6, #06b6d4);
+$mode-divide-conquer: linear-gradient(135deg, #a855f7, #ec4899);
+$mode-project: linear-gradient(135deg, #22c55e, #10b981);
+$mode-tester: linear-gradient(135deg, #ef4444, #f43f5e);
 
 // ═══════════════════════════════════════════════════════════════
 // GRADIENTS
 // ═══════════════════════════════════════════════════════════════
 
-$gradient-primary:     linear-gradient(135deg, #06b6d4, #3b82f6);
-$gradient-secondary:   linear-gradient(135deg, #3b82f6, #8b5cf6);
-$gradient-accent:      linear-gradient(135deg, #f59e0b, #ef4444);
-$gradient-surface:     linear-gradient(180deg, #1e293b, #0f172a);
-$gradient-glow:        radial-gradient(circle, rgba(6,182,212,0.15), transparent 70%);
+$gradient-primary: linear-gradient(135deg, #06b6d4, #3b82f6);
+$gradient-secondary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+$gradient-accent: linear-gradient(135deg, #f59e0b, #ef4444);
+$gradient-surface: linear-gradient(180deg, #1e293b, #0f172a);
+$gradient-glow: radial-gradient(
+  circle,
+  rgba(6, 182, 212, 0.15),
+  transparent 70%
+);
 ```
 
 ### 2.3 Typografie
@@ -207,59 +211,64 @@ $gradient-glow:        radial-gradient(circle, rgba(6,182,212,0.15), transparent
 // ═══════════════════════════════════════════════════════════════
 
 // Primary Font (UI, Body)
-$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-sans:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  sans-serif;
 
 // Monospace (Code)
-$font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+$font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
 
 // Display (Headlines, Logo)
-$font-display: 'Cal Sans', 'Inter', sans-serif;
+$font-display: "Cal Sans", "Inter", sans-serif;
 
 // ═══════════════════════════════════════════════════════════════
 // TYPE SCALE
 // ═══════════════════════════════════════════════════════════════
 
-$text-xs:   0.75rem;   // 12px
-$text-sm:   0.875rem;  // 14px
-$text-base: 1rem;      // 16px
-$text-lg:   1.125rem;  // 18px
-$text-xl:   1.25rem;   // 20px
-$text-2xl:  1.5rem;    // 24px
-$text-3xl:  1.875rem;  // 30px
-$text-4xl:  2.25rem;   // 36px
-$text-5xl:  3rem;      // 48px
-$text-6xl:  3.75rem;   // 60px
+$text-xs: 0.75rem; // 12px
+$text-sm: 0.875rem; // 14px
+$text-base: 1rem; // 16px
+$text-lg: 1.125rem; // 18px
+$text-xl: 1.25rem; // 20px
+$text-2xl: 1.5rem; // 24px
+$text-3xl: 1.875rem; // 30px
+$text-4xl: 2.25rem; // 36px
+$text-5xl: 3rem; // 48px
+$text-6xl: 3.75rem; // 60px
 
 // ═══════════════════════════════════════════════════════════════
 // FONT WEIGHTS
 // ═══════════════════════════════════════════════════════════════
 
-$font-normal:   400;
-$font-medium:   500;
+$font-normal: 400;
+$font-medium: 500;
 $font-semibold: 600;
-$font-bold:     700;
+$font-bold: 700;
 
 // ═══════════════════════════════════════════════════════════════
 // LINE HEIGHTS
 // ═══════════════════════════════════════════════════════════════
 
-$leading-none:    1;
-$leading-tight:   1.25;
-$leading-snug:    1.375;
-$leading-normal:  1.5;
+$leading-none: 1;
+$leading-tight: 1.25;
+$leading-snug: 1.375;
+$leading-normal: 1.5;
 $leading-relaxed: 1.625;
-$leading-loose:   2;
+$leading-loose: 2;
 
 // ═══════════════════════════════════════════════════════════════
 // LETTER SPACING
 // ═══════════════════════════════════════════════════════════════
 
 $tracking-tighter: -0.05em;
-$tracking-tight:   -0.025em;
-$tracking-normal:  0;
-$tracking-wide:    0.025em;
-$tracking-wider:   0.05em;
-$tracking-widest:  0.1em;
+$tracking-tight: -0.025em;
+$tracking-normal: 0;
+$tracking-wide: 0.025em;
+$tracking-wider: 0.05em;
+$tracking-widest: 0.1em;
 ```
 
 ### 2.4 Typography Usage
@@ -337,44 +346,44 @@ $tracking-widest:  0.1em;
 // SPACING SCALE (Based on 4px grid)
 // ═══════════════════════════════════════════════════════════════
 
-$space-0:   0;
-$space-px:  1px;
-$space-0.5: 0.125rem;  // 2px
-$space-1:   0.25rem;   // 4px
-$space-1.5: 0.375rem;  // 6px
-$space-2:   0.5rem;    // 8px
-$space-2.5: 0.625rem;  // 10px
-$space-3:   0.75rem;   // 12px
-$space-3.5: 0.875rem;  // 14px
-$space-4:   1rem;      // 16px
-$space-5:   1.25rem;   // 20px
-$space-6:   1.5rem;    // 24px
-$space-7:   1.75rem;   // 28px
-$space-8:   2rem;      // 32px
-$space-9:   2.25rem;   // 36px
-$space-10:  2.5rem;    // 40px
-$space-11:  2.75rem;   // 44px
-$space-12:  3rem;      // 48px
-$space-14:  3.5rem;    // 56px
-$space-16:  4rem;      // 64px
-$space-20:  5rem;      // 80px
-$space-24:  6rem;      // 96px
-$space-28:  7rem;      // 112px
-$space-32:  8rem;      // 128px
+$space-0: 0;
+$space-px: 1px;
+$space-0.5: 0.125rem; // 2px
+$space-1: 0.25rem; // 4px
+$space-1.5: 0.375rem; // 6px
+$space-2: 0.5rem; // 8px
+$space-2.5: 0.625rem; // 10px
+$space-3: 0.75rem; // 12px
+$space-3.5: 0.875rem; // 14px
+$space-4: 1rem; // 16px
+$space-5: 1.25rem; // 20px
+$space-6: 1.5rem; // 24px
+$space-7: 1.75rem; // 28px
+$space-8: 2rem; // 32px
+$space-9: 2.25rem; // 36px
+$space-10: 2.5rem; // 40px
+$space-11: 2.75rem; // 44px
+$space-12: 3rem; // 48px
+$space-14: 3.5rem; // 56px
+$space-16: 4rem; // 64px
+$space-20: 5rem; // 80px
+$space-24: 6rem; // 96px
+$space-28: 7rem; // 112px
+$space-32: 8rem; // 128px
 
 // ═══════════════════════════════════════════════════════════════
 // SEMANTIC SPACING
 // ═══════════════════════════════════════════════════════════════
 
-$spacing-page-padding:      $space-6;   // 24px
-$spacing-section-gap:       $space-8;   // 32px
-$spacing-card-padding:      $space-4;   // 16px
-$spacing-input-padding-x:   $space-3;   // 12px
-$spacing-input-padding-y:   $space-2;   // 8px
-$spacing-button-padding-x:  $space-4;   // 16px
-$spacing-button-padding-y:  $space-2;   // 8px
-$spacing-list-gap:          $space-2;   // 8px
-$spacing-inline-gap:        $space-2;   // 8px
+$spacing-page-padding: $space-6; // 24px
+$spacing-section-gap: $space-8; // 32px
+$spacing-card-padding: $space-4; // 16px
+$spacing-input-padding-x: $space-3; // 12px
+$spacing-input-padding-y: $space-2; // 8px
+$spacing-button-padding-x: $space-4; // 16px
+$spacing-button-padding-y: $space-2; // 8px
+$spacing-list-gap: $space-2; // 8px
+$spacing-inline-gap: $space-2; // 8px
 ```
 
 ### 3.2 Border Radius
@@ -384,26 +393,26 @@ $spacing-inline-gap:        $space-2;   // 8px
 // BORDER RADIUS SCALE
 // ═══════════════════════════════════════════════════════════════
 
-$radius-none:  0;
-$radius-sm:    0.25rem;   // 4px  - Small elements
-$radius-md:    0.375rem;  // 6px  - Buttons, inputs
-$radius-lg:    0.5rem;    // 8px  - Cards, panels
-$radius-xl:    0.75rem;   // 12px - Large cards
-$radius-2xl:   1rem;      // 16px - Modals
-$radius-3xl:   1.5rem;    // 24px - Hero elements
-$radius-full:  9999px;    // Pills, avatars
+$radius-none: 0;
+$radius-sm: 0.25rem; // 4px  - Small elements
+$radius-md: 0.375rem; // 6px  - Buttons, inputs
+$radius-lg: 0.5rem; // 8px  - Cards, panels
+$radius-xl: 0.75rem; // 12px - Large cards
+$radius-2xl: 1rem; // 16px - Modals
+$radius-3xl: 1.5rem; // 24px - Hero elements
+$radius-full: 9999px; // Pills, avatars
 
 // ═══════════════════════════════════════════════════════════════
 // SEMANTIC RADIUS
 // ═══════════════════════════════════════════════════════════════
 
-$radius-button:    $radius-md;
-$radius-input:     $radius-md;
-$radius-card:      $radius-lg;
-$radius-modal:     $radius-2xl;
-$radius-avatar:    $radius-full;
-$radius-badge:     $radius-full;
-$radius-tooltip:   $radius-md;
+$radius-button: $radius-md;
+$radius-input: $radius-md;
+$radius-card: $radius-lg;
+$radius-modal: $radius-2xl;
+$radius-avatar: $radius-full;
+$radius-badge: $radius-full;
+$radius-tooltip: $radius-md;
 ```
 
 ### 3.3 Shadows
@@ -413,35 +422,38 @@ $radius-tooltip:   $radius-md;
 // SHADOW SCALE
 // ═══════════════════════════════════════════════════════════════
 
-$shadow-sm:    0 1px 2px 0 rgba(0, 0, 0, 0.05);
-$shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.1), 
-               0 2px 4px -2px rgba(0, 0, 0, 0.1);
-$shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.1), 
-               0 4px 6px -4px rgba(0, 0, 0, 0.1);
-$shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.1), 
-               0 8px 10px -6px rgba(0, 0, 0, 0.1);
-$shadow-2xl:   0 25px 50px -12px rgba(0, 0, 0, 0.25);
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md:
+  0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  0 2px 4px -2px rgba(0, 0, 0, 0.1);
+$shadow-lg:
+  0 10px 15px -3px rgba(0, 0, 0, 0.1),
+  0 4px 6px -4px rgba(0, 0, 0, 0.1);
+$shadow-xl:
+  0 20px 25px -5px rgba(0, 0, 0, 0.1),
+  0 8px 10px -6px rgba(0, 0, 0, 0.1);
+$shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 $shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
 
 // ═══════════════════════════════════════════════════════════════
 // GLOW EFFECTS (For dark mode)
 // ═══════════════════════════════════════════════════════════════
 
-$glow-cyan:    0 0 20px rgba(6, 182, 212, 0.3);
-$glow-blue:    0 0 20px rgba(59, 130, 246, 0.3);
-$glow-purple:  0 0 20px rgba(168, 85, 247, 0.3);
-$glow-green:   0 0 20px rgba(34, 197, 94, 0.3);
-$glow-red:     0 0 20px rgba(239, 68, 68, 0.3);
+$glow-cyan: 0 0 20px rgba(6, 182, 212, 0.3);
+$glow-blue: 0 0 20px rgba(59, 130, 246, 0.3);
+$glow-purple: 0 0 20px rgba(168, 85, 247, 0.3);
+$glow-green: 0 0 20px rgba(34, 197, 94, 0.3);
+$glow-red: 0 0 20px rgba(239, 68, 68, 0.3);
 
 // ═══════════════════════════════════════════════════════════════
 // SEMANTIC SHADOWS
 // ═══════════════════════════════════════════════════════════════
 
-$shadow-card:      $shadow-lg;
-$shadow-dropdown:  $shadow-xl;
-$shadow-modal:     $shadow-2xl;
-$shadow-button:    $shadow-md;
-$shadow-input:     $shadow-sm;
+$shadow-card: $shadow-lg;
+$shadow-dropdown: $shadow-xl;
+$shadow-modal: $shadow-2xl;
+$shadow-button: $shadow-md;
+$shadow-input: $shadow-sm;
 ```
 
 ### 3.4 Z-Index Scale
@@ -451,16 +463,16 @@ $shadow-input:     $shadow-sm;
 // Z-INDEX SCALE
 // ═══════════════════════════════════════════════════════════════
 
-$z-behind:    -1;
-$z-base:       0;
-$z-dropdown:   10;
-$z-sticky:     20;
-$z-fixed:      30;
-$z-modal:      40;
-$z-popover:    50;
-$z-tooltip:    60;
-$z-toast:      70;
-$z-max:        9999;
+$z-behind: -1;
+$z-base: 0;
+$z-dropdown: 10;
+$z-sticky: 20;
+$z-fixed: 30;
+$z-modal: 40;
+$z-popover: 50;
+$z-tooltip: 60;
+$z-toast: 70;
+$z-max: 9999;
 ```
 
 ---
@@ -519,8 +531,8 @@ $z-max:        9999;
 ```tsx
 // Button Component Specification
 interface ButtonProps {
-  variant: 'primary' | 'secondary' | 'ghost' | 'destructive';
-  size: 'sm' | 'md' | 'lg' | 'xl' | 'icon';
+  variant: "primary" | "secondary" | "ghost" | "destructive";
+  size: "sm" | "md" | "lg" | "xl" | "icon";
   isLoading?: boolean;
   disabled?: boolean;
   leftIcon?: ReactNode;
@@ -625,7 +637,7 @@ interface ButtonProps {
 
 ### 4.4 Chat Components
 
-```
+````
 ┌─────────────────────────────────────────────────────────────────┐
 │                       CHAT COMPONENTS                            │
 ├─────────────────────────────────────────────────────────────────┤
@@ -686,7 +698,7 @@ interface ButtonProps {
 │  └─────────────────────────────────────────────────────────────┘│
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
-```
+````
 
 ### 4.5 Navigation Components
 
@@ -861,7 +873,7 @@ interface ButtonProps {
 
 ### 5.2 Chat Page
 
-```
+````
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ [Sidebar]│                         CHAT                                     │
 │          │ ┌─────────────────────────────────────────────────────────────┐ │
@@ -900,7 +912,7 @@ interface ButtonProps {
 │          │ │ Enter senden • Shift+Enter neue Zeile           Powered by ⚡│ │
 │          │ └─────────────────────────────────────────────────────────────┘ │
 └──────────┴──────────────────────────────────────────────────────────────────┘
-```
+````
 
 ### 5.3 Knowledge Base Page
 
@@ -1056,34 +1068,34 @@ interface ButtonProps {
 // DURATION SCALE
 // ═══════════════════════════════════════════════════════════════
 
-$duration-75:   75ms;   // Micro interactions
-$duration-100:  100ms;  // Button presses
-$duration-150:  150ms;  // Hover states
-$duration-200:  200ms;  // Tooltips, small transitions
-$duration-300:  300ms;  // Standard transitions
-$duration-500:  500ms;  // Complex animations
-$duration-700:  700ms;  // Page transitions
+$duration-75: 75ms; // Micro interactions
+$duration-100: 100ms; // Button presses
+$duration-150: 150ms; // Hover states
+$duration-200: 200ms; // Tooltips, small transitions
+$duration-300: 300ms; // Standard transitions
+$duration-500: 500ms; // Complex animations
+$duration-700: 700ms; // Page transitions
 $duration-1000: 1000ms; // Loading states
 
 // ═══════════════════════════════════════════════════════════════
 // EASING FUNCTIONS
 // ═══════════════════════════════════════════════════════════════
 
-$ease-linear:      linear;
-$ease-in:          cubic-bezier(0.4, 0, 1, 1);
-$ease-out:         cubic-bezier(0, 0, 0.2, 1);
-$ease-in-out:      cubic-bezier(0.4, 0, 0.2, 1);
-$ease-bounce:      cubic-bezier(0.68, -0.55, 0.265, 1.55);
-$ease-spring:      cubic-bezier(0.175, 0.885, 0.32, 1.275);
+$ease-linear: linear;
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+$ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
 // ═══════════════════════════════════════════════════════════════
 // SEMANTIC TIMINGS
 // ═══════════════════════════════════════════════════════════════
 
-$transition-fast:     $duration-150 $ease-out;
-$transition-normal:   $duration-200 $ease-in-out;
-$transition-slow:     $duration-300 $ease-in-out;
-$transition-page:     $duration-500 $ease-in-out;
+$transition-fast: $duration-150 $ease-out;
+$transition-normal: $duration-200 $ease-in-out;
+$transition-slow: $duration-300 $ease-in-out;
+$transition-page: $duration-500 $ease-in-out;
 ```
 
 ### 7.2 Animation Catalog
@@ -1221,21 +1233,21 @@ $transition-page:     $duration-500 $ease-in-out;
 // BREAKPOINTS
 // ═══════════════════════════════════════════════════════════════
 
-$breakpoint-xs:  320px;   // Small phones
-$breakpoint-sm:  640px;   // Large phones
-$breakpoint-md:  768px;   // Tablets
-$breakpoint-lg:  1024px;  // Small laptops
-$breakpoint-xl:  1280px;  // Desktops
-$breakpoint-2xl: 1536px;  // Large screens
+$breakpoint-xs: 320px; // Small phones
+$breakpoint-sm: 640px; // Large phones
+$breakpoint-md: 768px; // Tablets
+$breakpoint-lg: 1024px; // Small laptops
+$breakpoint-xl: 1280px; // Desktops
+$breakpoint-2xl: 1536px; // Large screens
 
 // ═══════════════════════════════════════════════════════════════
 // CONTAINER WIDTHS
 // ═══════════════════════════════════════════════════════════════
 
-$container-sm:  640px;
-$container-md:  768px;
-$container-lg:  1024px;
-$container-xl:  1280px;
+$container-sm: 640px;
+$container-md: 768px;
+$container-lg: 1024px;
+$container-xl: 1280px;
 $container-2xl: 1400px;
 ```
 
@@ -1301,38 +1313,38 @@ $container-2xl: 1400px;
 
 :root {
   // Dark Mode (Default)
-  --color-bg-primary:      #{$slate-950};
-  --color-bg-secondary:    #{$slate-900};
-  --color-bg-tertiary:     #{$slate-800};
-  
-  --color-text-primary:    #{$slate-50};
-  --color-text-secondary:  #{$slate-300};
-  --color-text-tertiary:   #{$slate-400};
-  --color-text-muted:      #{$slate-500};
-  
-  --color-border-primary:  #{$slate-800};
+  --color-bg-primary: #{$slate-950};
+  --color-bg-secondary: #{$slate-900};
+  --color-bg-tertiary: #{$slate-800};
+
+  --color-text-primary: #{$slate-50};
+  --color-text-secondary: #{$slate-300};
+  --color-text-tertiary: #{$slate-400};
+  --color-text-muted: #{$slate-500};
+
+  --color-border-primary: #{$slate-800};
   --color-border-secondary: #{$slate-700};
-  
-  --color-accent:          #{$cyan-500};
-  --color-accent-hover:    #{$cyan-400};
+
+  --color-accent: #{$cyan-500};
+  --color-accent-hover: #{$cyan-400};
 }
 
 [data-theme="light"] {
   // Light Mode
-  --color-bg-primary:      #{$slate-50};
-  --color-bg-secondary:    #{$white};
-  --color-bg-tertiary:     #{$slate-100};
-  
-  --color-text-primary:    #{$slate-900};
-  --color-text-secondary:  #{$slate-700};
-  --color-text-tertiary:   #{$slate-600};
-  --color-text-muted:      #{$slate-500};
-  
-  --color-border-primary:  #{$slate-200};
+  --color-bg-primary: #{$slate-50};
+  --color-bg-secondary: #{$white};
+  --color-bg-tertiary: #{$slate-100};
+
+  --color-text-primary: #{$slate-900};
+  --color-text-secondary: #{$slate-700};
+  --color-text-tertiary: #{$slate-600};
+  --color-text-muted: #{$slate-500};
+
+  --color-border-primary: #{$slate-200};
   --color-border-secondary: #{$slate-300};
-  
-  --color-accent:          #{$cyan-600};
-  --color-accent-hover:    #{$cyan-700};
+
+  --color-accent: #{$cyan-600};
+  --color-accent-hover: #{$cyan-700};
 }
 ```
 
@@ -1567,4 +1579,4 @@ $container-2xl: 1400px;
 
 ---
 
-*Diese Anleitung wird regelmäßig aktualisiert. Letzte Änderung: Dezember 2024*
+_Diese Anleitung wird regelmäßig aktualisiert. Letzte Änderung: Dezember 2024_

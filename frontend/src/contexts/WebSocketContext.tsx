@@ -1,7 +1,14 @@
 // AI Arena - WebSocket Context
-import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from 'react';
-import { io, Socket } from 'socket.io-client';
-import { useAuth } from './AuthContext';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+  useCallback,
+} from "react";
+import { io, Socket } from "socket.io-client";
+import { useAuth } from "./AuthContext";
 
 interface WebSocketContextType {
   socket: Socket | null;
@@ -13,9 +20,11 @@ interface WebSocketContextType {
   onProgress: (handler: (progress: any) => void) => () => void;
 }
 
-const WebSocketContext = createContext<WebSocketContextType | undefined>(undefined);
+const WebSocketContext = createContext<WebSocketContextType | undefined>(
+  undefined,
+);
 
-const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:3001';
+const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:3001";
 
 export function WebSocketProvider({ children }: { children: ReactNode }) {
   const { user, isAuthenticated } = useAuth();
@@ -33,27 +42,27 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
     }
 
     const newSocket = io(WS_URL, {
-      transports: ['websocket'],
+      transports: ["websocket"],
       auth: {
-        token: localStorage.getItem('accessToken'),
+        token: localStorage.getItem("accessToken"),
       },
     });
 
-    newSocket.on('connect', () => {
-      console.log('WebSocket connected');
+    newSocket.on("connect", () => {
+      console.log("WebSocket connected");
       setIsConnected(true);
-      
+
       // Authenticate
-      newSocket.emit('auth', { userId: user.id });
+      newSocket.emit("auth", { userId: user.id });
     });
 
-    newSocket.on('disconnect', () => {
-      console.log('WebSocket disconnected');
+    newSocket.on("disconnect", () => {
+      console.log("WebSocket disconnected");
       setIsConnected(false);
     });
 
-    newSocket.on('error', (error) => {
-      console.error('WebSocket error:', error);
+    newSocket.on("error", (error) => {
+      console.error("WebSocket error:", error);
     });
 
     setSocket(newSocket);
@@ -63,41 +72,53 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
     };
   }, [isAuthenticated, user?.id]);
 
-  const joinChat = useCallback((chatId: string) => {
-    if (socket && isConnected) {
-      socket.emit('join_chat', { chatId });
-    }
-  }, [socket, isConnected]);
+  const joinChat = useCallback(
+    (chatId: string) => {
+      if (socket && isConnected) {
+        socket.emit("join_chat", { chatId });
+      }
+    },
+    [socket, isConnected],
+  );
 
   const leaveChat = useCallback(() => {
     if (socket && isConnected) {
-      socket.emit('leave_chat');
+      socket.emit("leave_chat");
     }
   }, [socket, isConnected]);
 
-  const sendTyping = useCallback((chatId: string) => {
-    if (socket && isConnected && user) {
-      socket.emit('typing', { chatId, userId: user.id });
-    }
-  }, [socket, isConnected, user]);
+  const sendTyping = useCallback(
+    (chatId: string) => {
+      if (socket && isConnected && user) {
+        socket.emit("typing", { chatId, userId: user.id });
+      }
+    },
+    [socket, isConnected, user],
+  );
 
-  const onMessage = useCallback((handler: (message: any) => void) => {
-    if (!socket) return () => {};
-    
-    socket.on('new_message', handler);
-    return () => {
-      socket.off('new_message', handler);
-    };
-  }, [socket]);
+  const onMessage = useCallback(
+    (handler: (message: any) => void) => {
+      if (!socket) return () => {};
 
-  const onProgress = useCallback((handler: (progress: any) => void) => {
-    if (!socket) return () => {};
-    
-    socket.on('arena_progress', handler);
-    return () => {
-      socket.off('arena_progress', handler);
-    };
-  }, [socket]);
+      socket.on("new_message", handler);
+      return () => {
+        socket.off("new_message", handler);
+      };
+    },
+    [socket],
+  );
+
+  const onProgress = useCallback(
+    (handler: (progress: any) => void) => {
+      if (!socket) return () => {};
+
+      socket.on("arena_progress", handler);
+      return () => {
+        socket.off("arena_progress", handler);
+      };
+    },
+    [socket],
+  );
 
   return (
     <WebSocketContext.Provider
@@ -119,7 +140,7 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
 export function useWebSocket() {
   const context = useContext(WebSocketContext);
   if (!context) {
-    throw new Error('useWebSocket must be used within WebSocketProvider');
+    throw new Error("useWebSocket must be used within WebSocketProvider");
   }
   return context;
 }
