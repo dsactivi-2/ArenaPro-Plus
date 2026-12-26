@@ -24,17 +24,18 @@
 ## 1. PROJEKTÜBERSICHT
 
 ### Was ist AI Arena?
+
 AI Arena ist eine Multi-Modell-Orchestrierungsplattform, die verschiedene KI-Modelle intelligent kombiniert.
 
 ### Die 5 Arena-Modi
 
-| Modus | Icon | Farbe | Beschreibung |
-|-------|------|-------|--------------|
-| **Auto-Select** | Sparkles | amber → orange | Automatische Modellauswahl |
-| **Collaborative** | Users | blue → cyan | Modelle arbeiten zusammen |
-| **Divide & Conquer** | GitBranch | purple → pink | Aufgaben werden verteilt |
-| **Project** | FolderKanban | green → emerald | Projektplanung & Phasen |
-| **Tester** | TestTube2 | red → rose | Automatisierte Tests |
+| Modus                | Icon         | Farbe           | Beschreibung               |
+| -------------------- | ------------ | --------------- | -------------------------- |
+| **Auto-Select**      | Sparkles     | amber → orange  | Automatische Modellauswahl |
+| **Collaborative**    | Users        | blue → cyan     | Modelle arbeiten zusammen  |
+| **Divide & Conquer** | GitBranch    | purple → pink   | Aufgaben werden verteilt   |
+| **Project**          | FolderKanban | green → emerald | Projektplanung & Phasen    |
+| **Tester**           | TestTube2    | red → rose      | Automatisierte Tests       |
 
 ### Design-Philosophie
 
@@ -153,18 +154,16 @@ frontend/src/
 --blue-600: #2563eb;
 
 /* Dark Theme - Slate */
---slate-950: #020617;  /* Haupt-Hintergrund */
---slate-900: #0f172a;  /* Cards, Inputs */
---slate-800: #1e293b;  /* Borders, Hover */
---slate-700: #334155;  /* Subtle Borders */
---slate-400: #94a3b8;  /* Sekundärer Text */
---slate-500: #64748b;  /* Placeholder */
+--slate-950: #020617; /* Haupt-Hintergrund */
+--slate-900: #0f172a; /* Cards, Inputs */
+--slate-800: #1e293b; /* Borders, Hover */
+--slate-700: #334155; /* Subtle Borders */
+--slate-400: #94a3b8; /* Sekundärer Text */
+--slate-500: #64748b; /* Placeholder */
 
 /* Semantische Farben */
---success: #22c55e (green-500)
---warning: #f59e0b (amber-500)
---error: #ef4444 (red-500)
---info: #3b82f6 (blue-500)
+--success: #22c55e (green-500) --warning: #f59e0b (amber-500) --error: #ef4444
+  (red-500) --info: #3b82f6 (blue-500);
 ```
 
 ### 4.2 Arena-Modus-Gradienten
@@ -252,8 +251,8 @@ import { Button } from '@/components/ui/button';
   Click me
 </Button>
 
-<Button 
-  variant="outline" 
+<Button
+  variant="outline"
   leftIcon={<Plus className="h-4 w-4" />}
   isLoading={isSubmitting}
 >
@@ -264,20 +263,27 @@ import { Button } from '@/components/ui/button';
 ### 5.2 Input (`@/components/ui/input`)
 
 ```tsx
-import { Input } from '@/components/ui/input';
+import { Input } from "@/components/ui/input";
 
 <Input
   placeholder="Suche..."
   leftIcon={<Search className="h-4 w-4" />}
   rightIcon={<X className="h-4 w-4" />}
   error="Pflichtfeld"
-/>
+/>;
 ```
 
 ### 5.3 Card (`@/components/ui/card`)
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
 
 // Variants: default, interactive, gradient
 
@@ -288,7 +294,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
   </CardHeader>
   <CardContent>Inhalt</CardContent>
   <CardFooter>Footer</CardFooter>
-</Card>
+</Card>;
 ```
 
 ### 5.4 Badge (`@/components/ui/badge`)
@@ -305,7 +311,15 @@ import { Badge } from '@/components/ui/badge';
 ### 5.5 Dialog (`@/components/ui/dialog`)
 
 ```tsx
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 <Dialog open={isOpen} onOpenChange={setIsOpen}>
   <DialogTrigger asChild>
@@ -318,36 +332,40 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
     </DialogHeader>
     {/* Content */}
     <DialogFooter>
-      <Button variant="outline" onClick={() => setIsOpen(false)}>Abbrechen</Button>
+      <Button variant="outline" onClick={() => setIsOpen(false)}>
+        Abbrechen
+      </Button>
       <Button>Speichern</Button>
     </DialogFooter>
   </DialogContent>
-</Dialog>
+</Dialog>;
 ```
 
 ### 5.6 Weitere Komponenten
 
-| Komponente | Import | Beschreibung |
-|------------|--------|--------------|
-| Avatar | `@/components/ui/avatar` | Avatar mit Fallback, sizes: sm, md, lg, xl |
-| Select | `@/components/ui/select` | Dropdown-Auswahl |
-| Tabs | `@/components/ui/tabs` | Tab-Navigation |
-| DropdownMenu | `@/components/ui/dropdown-menu` | Kontextmenü |
-| Tooltip | `@/components/ui/tooltip` | Hover-Tooltips |
-| Progress | `@/components/ui/progress` | Fortschrittsbalken |
-| ScrollArea | `@/components/ui/scroll-area` | Custom Scrollbar |
-| Separator | `@/components/ui/separator` | Trennlinie |
-| Popover | `@/components/ui/popover` | Popover-Container |
-| Label | `@/components/ui/label` | Form Labels |
-| Toaster | `@/components/ui/toaster` | Toast-Notifications |
+| Komponente   | Import                          | Beschreibung                               |
+| ------------ | ------------------------------- | ------------------------------------------ |
+| Avatar       | `@/components/ui/avatar`        | Avatar mit Fallback, sizes: sm, md, lg, xl |
+| Select       | `@/components/ui/select`        | Dropdown-Auswahl                           |
+| Tabs         | `@/components/ui/tabs`          | Tab-Navigation                             |
+| DropdownMenu | `@/components/ui/dropdown-menu` | Kontextmenü                                |
+| Tooltip      | `@/components/ui/tooltip`       | Hover-Tooltips                             |
+| Progress     | `@/components/ui/progress`      | Fortschrittsbalken                         |
+| ScrollArea   | `@/components/ui/scroll-area`   | Custom Scrollbar                           |
+| Separator    | `@/components/ui/separator`     | Trennlinie                                 |
+| Popover      | `@/components/ui/popover`       | Popover-Container                          |
+| Label        | `@/components/ui/label`         | Form Labels                                |
+| Toaster      | `@/components/ui/toaster`       | Toast-Notifications                        |
 
 ---
 
 ## 6. EXISTIERENDE PAGES
 
 ### 6.1 LoginPage
+
 **Pfad:** `/login`
 **Features:**
+
 - E-Mail/Passwort Login
 - Passwort anzeigen/verbergen
 - "Angemeldet bleiben" Checkbox
@@ -356,16 +374,20 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Hintergrund-Glow-Effekt
 
 ### 6.2 RegisterPage
+
 **Pfad:** `/register`
 **Features:**
+
 - Name, E-Mail, Passwort, Passwort bestätigen
 - Formvalidierung
 - AGB-Checkbox
 - Link zu Login
 
 ### 6.3 DashboardPage
+
 **Pfad:** `/dashboard`
 **Features:**
+
 - Begrüßung mit Username
 - 4 Statistik-Karten (Chats, Nachrichten, KB Einträge, Kosten)
 - "Neuer Chat" CTA mit Gradient
@@ -374,8 +396,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Memory Status Card
 
 ### 6.4 ChatPage
+
 **Pfad:** `/chat` und `/chat/:chatId`
 **Features:**
+
 - Arena-Modus-Auswahl (Select Dropdown)
 - Modell-Auswahl (Badge-Toggle)
 - Nachrichten-Liste mit Animationen
@@ -386,8 +410,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Typing Indicator
 
 ### 6.5 TeamsPage
+
 **Pfad:** `/teams`
 **Features:**
+
 - Team-Karten mit Mitgliedern
 - Rollen-Badges (Owner, Admin, Member)
 - "Neues Team" Dialog
@@ -395,8 +421,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Team-Einstellungen Dropdown
 
 ### 6.6 KnowledgeBasePage
+
 **Pfad:** `/knowledge`
 **Features:**
+
 - Such- und Filter-Funktionen
 - Tag-Filter mit Multi-Select
 - Status-Tabs (Alle, Verifiziert, Beta, Ausstehend)
@@ -404,8 +432,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Inline Tag-Toggle
 
 ### 6.7 PromptsPage
+
 **Pfad:** `/prompts`
 **Features:**
+
 - Prompt-Bibliothek mit Kategorien
 - Favoriten-Filter
 - Kategorie-Tabs
@@ -413,8 +443,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Usage-Counter
 
 ### 6.8 SettingsPage
+
 **Pfad:** `/settings`
 **Features:**
+
 - Profil-Tab (Avatar, Name, E-Mail)
 - Darstellung-Tab (Theme: Light/Dark/System, Sprache)
 - Benachrichtigungen-Tab (Toggle-Switches)
@@ -422,8 +454,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Abrechnung-Tab (Plan, Usage-Balken)
 
 ### 6.9 HandbookPage
+
 **Pfad:** `/handbook`
 **Features:**
+
 - Suchfunktion
 - Featured Guides
 - Sidebar-Navigation
@@ -431,8 +465,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 - Hilfe-Kontakt-Card
 
 ### 6.10 LearningRulesPage (NEU!)
+
 **Pfad:** `/learning` (Admin-Bereich)
 **Features:**
+
 - Statistik-Karten (Ausstehend, Aktiv, Abgelehnt, Events)
 - Tabs: Vorgeschlagen, Aktiv, Analyse
 - Vorgeschlagene Regeln mit Details
@@ -447,53 +483,53 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 ### 7.1 useChat Hook
 
 ```tsx
-import { useChat } from '@/hooks/useChat';
+import { useChat } from "@/hooks/useChat";
 
-const { 
-  chat,           // Single Chat Daten
-  messages,       // Message Array
-  chats,          // Chat Liste
-  isLoading,      // Lade-Status
+const {
+  chat, // Single Chat Daten
+  messages, // Message Array
+  chats, // Chat Liste
+  isLoading, // Lade-Status
   isLoadingChats, // Chat-Liste Lade-Status
-  sendMessage,    // (content: string) => void
-  isSending,      // Sende-Status
-  createChat,     // (params) => Promise<Chat>
-  deleteChat,     // (chatId) => void
-  isTyping,       // Boolean
-  typingModel,    // string | null
-} = useChat({ chatId: 'optional-id' });
+  sendMessage, // (content: string) => void
+  isSending, // Sende-Status
+  createChat, // (params) => Promise<Chat>
+  deleteChat, // (chatId) => void
+  isTyping, // Boolean
+  typingModel, // string | null
+} = useChat({ chatId: "optional-id" });
 ```
 
 ### 7.2 useArena Hook
 
 ```tsx
-import { useArena } from '@/hooks/useArena';
+import { useArena } from "@/hooks/useArena";
 
 const {
-  models,              // Model Array
-  isLoadingModels,     // Boolean
-  arenaModes,          // Mode Configurations
-  getModeConfig,       // (modeId) => Config
-  getModelById,        // (modelId) => Model
-  createChat,          // (params) => Promise<Chat>
-  changeMode,          // (chatId, mode) => void
-  selectModels,        // (chatId, modelIds) => void
+  models, // Model Array
+  isLoadingModels, // Boolean
+  arenaModes, // Mode Configurations
+  getModeConfig, // (modeId) => Config
+  getModelById, // (modelId) => Model
+  createChat, // (params) => Promise<Chat>
+  changeMode, // (chatId, mode) => void
+  selectModels, // (chatId, modelIds) => void
 } = useArena();
 ```
 
 ### 7.3 AuthContext
 
 ```tsx
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from "@/contexts/AuthContext";
 
 const {
-  user,            // User | null
+  user, // User | null
   isAuthenticated, // Boolean
-  isLoading,       // Boolean
-  login,           // (email, password) => Promise<void>
-  register,        // (email, password, name) => Promise<void>
-  logout,          // () => void
-  updateProfile,   // (updates) => Promise<void>
+  isLoading, // Boolean
+  login, // (email, password) => Promise<void>
+  register, // (email, password, name) => Promise<void>
+  logout, // () => void
+  updateProfile, // (updates) => Promise<void>
 } = useAuth();
 
 // User Interface:
@@ -510,7 +546,7 @@ interface User {
 ### 7.4 ThemeContext
 
 ```tsx
-import { useTheme } from '@/contexts/ThemeContext';
+import { useTheme } from "@/contexts/ThemeContext";
 
 const { theme, setTheme } = useTheme();
 // theme: 'light' | 'dark' | 'system'
@@ -519,26 +555,26 @@ const { theme, setTheme } = useTheme();
 ### 7.5 ToastContext
 
 ```tsx
-import { useToast } from '@/contexts/ToastContext';
+import { useToast } from "@/contexts/ToastContext";
 
 const toast = useToast();
 
-toast.success('Titel', 'Beschreibung');
-toast.error('Fehler', 'Details');
-toast.warning('Warnung', 'Details');
-toast.info('Info', 'Details');
+toast.success("Titel", "Beschreibung");
+toast.error("Fehler", "Details");
+toast.warning("Warnung", "Details");
+toast.info("Info", "Details");
 ```
 
 ### 7.6 WebSocketContext
 
 ```tsx
-import { useWebSocket } from '@/contexts/WebSocketContext';
+import { useWebSocket } from "@/contexts/WebSocketContext";
 
 const { isConnected, sendMessage, subscribe } = useWebSocket();
 
 // Event abonnieren
-const unsubscribe = subscribe('message:new', (data) => {
-  console.log('Neue Nachricht:', data);
+const unsubscribe = subscribe("message:new", (data) => {
+  console.log("Neue Nachricht:", data);
 });
 ```
 
@@ -552,39 +588,39 @@ const unsubscribe = subscribe('message:new', (data) => {
 
 ```tsx
 // ✅ RICHTIG
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/contexts/AuthContext';
-import { useChat } from '@/hooks/useChat';
-import { cn } from '@/lib/utils';
-import api from '@/utils/api';
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
+import { useChat } from "@/hooks/useChat";
+import { cn } from "@/lib/utils";
+import api from "@/utils/api";
 ```
 
 #### In `/components/layouts/` - Verwende relative Pfade:
 
 ```tsx
 // ✅ RICHTIG
-import { Button } from '../ui/button';
-import { useAuth } from '../../contexts/AuthContext';
+import { Button } from "../ui/button";
+import { useAuth } from "../../contexts/AuthContext";
 ```
 
 #### In `/components/ui/` - Verwende `@/lib/utils`:
 
 ```tsx
 // ✅ RICHTIG
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 ```
 
 #### Allgemeine Regeln:
 
 ```tsx
 // Icons - Immer von lucide-react
-import { Search, Plus, X } from 'lucide-react';
+import { Search, Plus, X } from "lucide-react";
 
 // Types - Aus @/types
-import type { User, Chat, Message } from '@/types';
+import type { User, Chat, Message } from "@/types";
 
 // Radix UI - Direkt importieren
-import * as DialogPrimitive from '@radix-ui/react-dialog';
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 ```
 
 ---
@@ -597,80 +633,86 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 // ✅ RICHTIG - Beide Import-Arten funktionieren:
 
 // Default Import für die Axios Instance
-import api from '@/utils/api';
+import api from "@/utils/api";
 
 // Named Imports für spezifische API-Module
-import { authApi, chatApi, arenaApi, memoryApi, learningApi } from '@/utils/api';
+import {
+  authApi,
+  chatApi,
+  arenaApi,
+  memoryApi,
+  learningApi,
+} from "@/utils/api";
 ```
 
 ### API-Module Übersicht:
 
 ```tsx
 // Auth API
-authApi.login(email, password)
-authApi.register(email, password, name)
-authApi.logout()
-authApi.me()
+authApi.login(email, password);
+authApi.register(email, password, name);
+authApi.logout();
+authApi.me();
 
 // Chat API
-chatApi.getChats()
-chatApi.getChat(chatId)
-chatApi.createChat({ title, mode, modelIds })
-chatApi.deleteChat(chatId)
-chatApi.sendMessage(chatId, content)
-chatApi.getMessages(chatId)
+chatApi.getChats();
+chatApi.getChat(chatId);
+chatApi.createChat({ title, mode, modelIds });
+chatApi.deleteChat(chatId);
+chatApi.sendMessage(chatId, content);
+chatApi.getMessages(chatId);
 
 // Arena API
-arenaApi.getModels()
-arenaApi.getModes()
-arenaApi.changeMode(chatId, mode)
-arenaApi.selectModels(chatId, modelIds)
-arenaApi.analyzeTask(content)
+arenaApi.getModels();
+arenaApi.getModes();
+arenaApi.changeMode(chatId, mode);
+arenaApi.selectModels(chatId, modelIds);
+arenaApi.analyzeTask(content);
 
 // Memory API
-memoryApi.getMemories({ type, limit })
-memoryApi.recall(query, limit)
-memoryApi.getContext(chatId)
-memoryApi.getSettings()
-memoryApi.updateSettings(settings)
-memoryApi.deleteAll()
-memoryApi.export()
+memoryApi.getMemories({ type, limit });
+memoryApi.recall(query, limit);
+memoryApi.getContext(chatId);
+memoryApi.getSettings();
+memoryApi.updateSettings(settings);
+memoryApi.deleteAll();
+memoryApi.export();
 
 // Knowledge API
-knowledgeApi.getEntries({ status, tags })
-knowledgeApi.createEntry({ content, tags })
-knowledgeApi.verifyEntry(entryId)
-knowledgeApi.search(query)
+knowledgeApi.getEntries({ status, tags });
+knowledgeApi.createEntry({ content, tags });
+knowledgeApi.verifyEntry(entryId);
+knowledgeApi.search(query);
 
 // Learning API (Selbstlernendes System)
-learningApi.getProposedRules()
-learningApi.getActiveRules()
-learningApi.approveRule(ruleId)
-learningApi.rejectRule(ruleId, reason)
-learningApi.deleteRule(ruleId)
-learningApi.getStatistics()
-learningApi.recordEvent({ type, modelId, chatId, content })
-learningApi.recordCorrection({ messageId, originalContent, correctedContent })
-learningApi.recordFeedback({ messageId, isPositive, reason })
+learningApi.getProposedRules();
+learningApi.getActiveRules();
+learningApi.approveRule(ruleId);
+learningApi.rejectRule(ruleId, reason);
+learningApi.deleteRule(ruleId);
+learningApi.getStatistics();
+learningApi.recordEvent({ type, modelId, chatId, content });
+learningApi.recordCorrection({ messageId, originalContent, correctedContent });
+learningApi.recordFeedback({ messageId, isPositive, reason });
 
 // Teams API
-teamsApi.getTeams()
-teamsApi.createTeam({ name, description })
-teamsApi.inviteMember(teamId, email, role)
-teamsApi.removeMember(teamId, userId)
+teamsApi.getTeams();
+teamsApi.createTeam({ name, description });
+teamsApi.inviteMember(teamId, email, role);
+teamsApi.removeMember(teamId, userId);
 
 // Prompts API
-promptsApi.getPrompts({ category, favorites })
-promptsApi.createPrompt({ title, content, category })
-promptsApi.toggleFavorite(promptId)
-promptsApi.suggest(description)
+promptsApi.getPrompts({ category, favorites });
+promptsApi.createPrompt({ title, content, category });
+promptsApi.toggleFavorite(promptId);
+promptsApi.suggest(description);
 ```
 
 ### Beispiel: API in einer Komponente verwenden
 
 ```tsx
-import { useState, useEffect } from 'react';
-import { chatApi } from '@/utils/api';
+import { useState, useEffect } from "react";
+import { chatApi } from "@/utils/api";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
@@ -682,7 +724,7 @@ function ChatList() {
         const response = await chatApi.getChats();
         setChats(response.chats);
       } catch (error) {
-        console.error('Fehler beim Laden:', error);
+        console.error("Fehler beim Laden:", error);
       } finally {
         setIsLoading(false);
       }
@@ -733,23 +775,23 @@ function ChatList() {
 
 ### 10.4 Fehlende UI-Komponenten
 
-| Komponente | Beschreibung |
-|------------|--------------|
-| Switch | Toggle Switch |
-| Slider | Range Slider |
-| Skeleton | Loading Skeletons |
-| Alert | Alert Banners |
-| Toast | Toast Container |
-| Sheet | Slide-over Panel |
-| Command | Command Palette |
+| Komponente | Beschreibung      |
+| ---------- | ----------------- |
+| Switch     | Toggle Switch     |
+| Slider     | Range Slider      |
+| Skeleton   | Loading Skeletons |
+| Alert      | Alert Banners     |
+| Toast      | Toast Container   |
+| Sheet      | Slide-over Panel  |
+| Command    | Command Palette   |
 
 ### 10.5 Fehlende Pages
 
-| Page | Pfad | Beschreibung |
-|------|------|--------------|
-| MemoryPage | `/memory` | Memory-Verwaltung |
-| NotFoundPage | `*` | 404 Seite |
-| OnboardingPage | `/onboarding` | Erste Schritte |
+| Page           | Pfad          | Beschreibung      |
+| -------------- | ------------- | ----------------- |
+| MemoryPage     | `/memory`     | Memory-Verwaltung |
+| NotFoundPage   | `*`           | 404 Seite         |
+| OnboardingPage | `/onboarding` | Erste Schritte    |
 
 ---
 
@@ -758,29 +800,34 @@ function ChatList() {
 ### Vor jedem Commit prüfen:
 
 #### TypeScript
+
 - [ ] Keine `any` Types (außer absolut notwendig)
 - [ ] Props sind typisiert
 - [ ] Keine TypeScript-Fehler
 
 #### Styling
+
 - [ ] Dark Mode funktioniert
 - [ ] Responsive ab 320px
 - [ ] Konsistente Spacing (4px Grid)
 - [ ] Fokus-States sichtbar
 
 #### Komponenten
+
 - [ ] Loading States vorhanden
 - [ ] Error States vorhanden
 - [ ] Empty States vorhanden
 - [ ] Animationen sind smooth (60fps)
 
 #### Accessibility
+
 - [ ] Keyboard-Navigation möglich
 - [ ] ARIA Labels vorhanden
 - [ ] Kontrast ausreichend (4.5:1)
 - [ ] Screen Reader kompatibel
 
 #### Performance
+
 - [ ] Keine unnötigen Re-Renders
 - [ ] Bilder optimiert
 - [ ] Code-Splitting wo sinnvoll
@@ -794,8 +841,8 @@ function ChatList() {
 
 ```tsx
 // /components/ui/new-component.tsx
-import * as React from 'react';
-import { cn } from '@/lib/utils';
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 interface NewComponentProps {
   className?: string;
@@ -805,17 +852,13 @@ interface NewComponentProps {
 const NewComponent = React.forwardRef<HTMLDivElement, NewComponentProps>(
   ({ className, children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={cn('base-classes', className)}
-        {...props}
-      >
+      <div ref={ref} className={cn("base-classes", className)} {...props}>
         {children}
       </div>
     );
-  }
+  },
 );
-NewComponent.displayName = 'NewComponent';
+NewComponent.displayName = "NewComponent";
 
 export { NewComponent };
 ```
@@ -824,10 +867,10 @@ export { NewComponent };
 
 ```tsx
 // /pages/NewPage.tsx
-import { useState } from 'react';
-import { PageIcon } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { PageIcon } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 export function NewPage() {
   return (
@@ -839,7 +882,7 @@ export function NewPage() {
         </h1>
         <p className="mt-1 text-slate-400">Description</p>
       </div>
-      
+
       {/* Content */}
     </div>
   );
@@ -850,7 +893,7 @@ export function NewPage() {
 
 ```tsx
 // /pages/index.ts
-export { NewPage } from './NewPage';
+export { NewPage } from "./NewPage";
 ```
 
 ### Route in App.tsx hinzufügen:

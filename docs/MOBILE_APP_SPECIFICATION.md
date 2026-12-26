@@ -7,6 +7,7 @@
 ## 1. Übersicht
 
 ### App Vision
+
 **"Die Kraft mehrerer KI-Modelle in deiner Tasche"**
 
 - Chat on the go mit allen 5 Arena-Modi
@@ -17,20 +18,21 @@
 
 ### Core Features
 
-| Feature | iOS | Android |
-|---------|-----|---------|
-| Chat mit Arena (alle 5 Modi) | ✅ | ✅ |
-| Team-Chats | ✅ | ✅ |
-| Knowledge Base | ✅ | ✅ |
-| Prompt Library | ✅ | ✅ |
-| File Upload | ✅ | ✅ |
-| Push Notifications | ✅ | ✅ |
-| Offline Mode | ✅ | ✅ |
-| Voice Input | ✅ | ✅ |
-| Widgets | ✅ | ✅ |
-| Biometric Auth | ✅ | ✅ |
+| Feature                      | iOS | Android |
+| ---------------------------- | --- | ------- |
+| Chat mit Arena (alle 5 Modi) | ✅  | ✅      |
+| Team-Chats                   | ✅  | ✅      |
+| Knowledge Base               | ✅  | ✅      |
+| Prompt Library               | ✅  | ✅      |
+| File Upload                  | ✅  | ✅      |
+| Push Notifications           | ✅  | ✅      |
+| Offline Mode                 | ✅  | ✅      |
+| Voice Input                  | ✅  | ✅      |
+| Widgets                      | ✅  | ✅      |
+| Biometric Auth               | ✅  | ✅      |
 
 ### Target Devices
+
 - **iOS:** iPhone 12+, iOS 16.0+, iPad optimiert
 - **Android:** Android 10 (API 29)+, min. 4GB RAM
 
@@ -191,7 +193,7 @@ Features:
 
 ### 3.3 Chat Screen (Core)
 
-```
+````
 ┌─────────────────────────────────────────┐
 │              [Status Bar]               │
 ├─────────────────────────────────────────┤
@@ -242,7 +244,7 @@ Features:
 • Swipe left zum Löschen
 • Streaming Responses
 • Syntax Highlighting
-```
+````
 
 ### 3.4 Arena Mode Selector (Bottom Sheet)
 
@@ -409,16 +411,16 @@ GLOBAL OVERLAYS:
 
 ### Gesture Catalog
 
-| Gesture | Aktion | Feedback |
-|---------|--------|----------|
-| **Tap** | Select, Navigate, Toggle | Light haptic |
-| **Double Tap** | Like/Favorite message | Medium haptic + Animation |
-| **Long Press (500ms)** | Context menu | Heavy haptic |
-| **Swipe Left** | Delete/Archive | Red background reveal |
-| **Swipe Right** | Pin/Mark Read | Green background reveal |
-| **Pull Down** | Refresh content | Spinner animation |
-| **Pinch** | Zoom images/code | Scale transformation |
-| **Edge Swipe (iOS)** | Back navigation | Interactive dismissal |
+| Gesture                | Aktion                   | Feedback                  |
+| ---------------------- | ------------------------ | ------------------------- |
+| **Tap**                | Select, Navigate, Toggle | Light haptic              |
+| **Double Tap**         | Like/Favorite message    | Medium haptic + Animation |
+| **Long Press (500ms)** | Context menu             | Heavy haptic              |
+| **Swipe Left**         | Delete/Archive           | Red background reveal     |
+| **Swipe Right**        | Pin/Mark Read            | Green background reveal   |
+| **Pull Down**          | Refresh content          | Spinner animation         |
+| **Pinch**              | Zoom images/code         | Scale transformation      |
+| **Edge Swipe (iOS)**   | Back navigation          | Interactive dismissal     |
 
 ### Haptic Feedback Mapping
 
@@ -426,35 +428,35 @@ GLOBAL OVERLAYS:
 const haptics = {
   // Light - UI Feedback
   light: {
-    use: ['Button tap', 'Toggle switch', 'Selection change', 'Tab switch'],
-    iOS: 'UIImpactFeedbackGenerator.light',
-    Android: 'KEYBOARD_TAP',
+    use: ["Button tap", "Toggle switch", "Selection change", "Tab switch"],
+    iOS: "UIImpactFeedbackGenerator.light",
+    Android: "KEYBOARD_TAP",
   },
-  
+
   // Medium - Bedeutsame Aktionen
   medium: {
-    use: ['Send message', 'Mode change', 'Complete action'],
-    iOS: 'UIImpactFeedbackGenerator.medium',
-    Android: 'CONTEXT_CLICK',
+    use: ["Send message", "Mode change", "Complete action"],
+    iOS: "UIImpactFeedbackGenerator.medium",
+    Android: "CONTEXT_CLICK",
   },
-  
+
   // Heavy - Wichtige Benachrichtigungen
   heavy: {
-    use: ['Delete confirmation', 'Error', 'Important alert'],
-    iOS: 'UIImpactFeedbackGenerator.heavy',
-    Android: 'LONG_PRESS',
+    use: ["Delete confirmation", "Error", "Important alert"],
+    iOS: "UIImpactFeedbackGenerator.heavy",
+    Android: "LONG_PRESS",
   },
-  
+
   // Success
   success: {
-    use: ['Message sent', 'Task complete', 'Save success'],
-    iOS: 'UINotificationFeedbackGenerator.success',
+    use: ["Message sent", "Task complete", "Save success"],
+    iOS: "UINotificationFeedbackGenerator.success",
   },
-  
-  // Error  
+
+  // Error
   error: {
-    use: ['Validation error', 'Network error', 'Failed action'],
-    iOS: 'UINotificationFeedbackGenerator.error',
+    use: ["Validation error", "Network error", "Failed action"],
+    iOS: "UINotificationFeedbackGenerator.error",
   },
 };
 ```
@@ -525,13 +527,13 @@ Auto-dismiss: Wenn wieder online
 
 ### Notification Types
 
-| Typ | Titel | Body | Deep Link |
-|-----|-------|------|-----------|
-| NEW_MESSAGE | "{{model}} hat geantwortet" | "{{preview}}..." | `/chat/{{id}}` |
-| TEAM_MESSAGE | "Neue Nachricht in {{team}}" | "{{user}}: {{preview}}" | `/teams/{{id}}/chat` |
-| KB_VERIFIED | "Wissen verifiziert ✅" | "\"{{title}}\" ist jetzt in KB Right" | `/knowledge/{{id}}` |
-| ARENA_COMPLETE | "Arena Aufgabe abgeschlossen" | "Dein Projekt ist bereit" | `/chat/{{id}}` |
-| WEEKLY_SUMMARY | "Deine Woche mit AI Arena" | "{{chats}} Chats, {{tokens}} Tokens" | `/dashboard` |
+| Typ            | Titel                         | Body                                  | Deep Link            |
+| -------------- | ----------------------------- | ------------------------------------- | -------------------- |
+| NEW_MESSAGE    | "{{model}} hat geantwortet"   | "{{preview}}..."                      | `/chat/{{id}}`       |
+| TEAM_MESSAGE   | "Neue Nachricht in {{team}}"  | "{{user}}: {{preview}}"               | `/teams/{{id}}/chat` |
+| KB_VERIFIED    | "Wissen verifiziert ✅"       | "\"{{title}}\" ist jetzt in KB Right" | `/knowledge/{{id}}`  |
+| ARENA_COMPLETE | "Arena Aufgabe abgeschlossen" | "Dein Projekt ist bereit"             | `/chat/{{id}}`       |
+| WEEKLY_SUMMARY | "Deine Woche mit AI Arena"    | "{{chats}} Chats, {{tokens}} Tokens"  | `/dashboard`         |
 
 ### Notification Settings Screen
 
@@ -763,36 +765,36 @@ Bundle Size:
 export const colors = {
   // Primary
   cyan: {
-    50: '#ecfeff',
-    100: '#cffafe',
-    200: '#a5f3fc',
-    300: '#67e8f9',
-    400: '#22d3ee',
-    500: '#06b6d4',
-    600: '#0891b2',
-    700: '#0e7490',
-    800: '#155e75',
-    900: '#164e63',
+    50: "#ecfeff",
+    100: "#cffafe",
+    200: "#a5f3fc",
+    300: "#67e8f9",
+    400: "#22d3ee",
+    500: "#06b6d4",
+    600: "#0891b2",
+    700: "#0e7490",
+    800: "#155e75",
+    900: "#164e63",
   },
   // Neutral
   slate: {
-    50: '#f8fafc',
-    100: '#f1f5f9',
-    200: '#e2e8f0',
-    300: '#cbd5e1',
-    400: '#94a3b8',
-    500: '#64748b',
-    600: '#475569',
-    700: '#334155',
-    800: '#1e293b',
-    900: '#0f172a',
-    950: '#020617',
+    50: "#f8fafc",
+    100: "#f1f5f9",
+    200: "#e2e8f0",
+    300: "#cbd5e1",
+    400: "#94a3b8",
+    500: "#64748b",
+    600: "#475569",
+    700: "#334155",
+    800: "#1e293b",
+    900: "#0f172a",
+    950: "#020617",
   },
   // Semantic
-  success: '#22c55e',
-  warning: '#f59e0b',
-  error: '#ef4444',
-  white: '#ffffff',
+  success: "#22c55e",
+  warning: "#f59e0b",
+  error: "#ef4444",
+  white: "#ffffff",
 };
 
 // theme/spacing.ts
@@ -813,10 +815,10 @@ export const spacing = {
 // theme/typography.ts
 export const typography = {
   fontFamily: {
-    regular: 'Inter-Regular',
-    medium: 'Inter-Medium',
-    semibold: 'Inter-SemiBold',
-    bold: 'Inter-Bold',
+    regular: "Inter-Regular",
+    medium: "Inter-Medium",
+    semibold: "Inter-SemiBold",
+    bold: "Inter-Bold",
   },
   fontSize: {
     xs: 12,
@@ -824,9 +826,9 @@ export const typography = {
     base: 16,
     lg: 18,
     xl: 20,
-    '2xl': 24,
-    '3xl': 30,
-    '4xl': 36,
+    "2xl": 24,
+    "3xl": 30,
+    "4xl": 36,
   },
 };
 ```
@@ -835,22 +837,22 @@ export const typography = {
 
 ```tsx
 // components/chat/ChatInput.tsx
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   TextInput,
   TouchableOpacity,
   StyleSheet,
   Platform,
-} from 'react-native';
+} from "react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
-} from 'react-native-reanimated';
-import { Send, Paperclip, Mic } from 'lucide-react-native';
-import * as Haptics from 'expo-haptics';
-import { colors, spacing } from '../../theme';
+} from "react-native-reanimated";
+import { Send, Paperclip, Mic } from "lucide-react-native";
+import * as Haptics from "expo-haptics";
+import { colors, spacing } from "../../theme";
 
 interface Props {
   onSend: (message: string) => void;
@@ -865,15 +867,15 @@ export const ChatInput: React.FC<Props> = ({
   onVoice,
   isLoading,
 }) => {
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
   const buttonScale = useSharedValue(1);
 
   const handleSend = () => {
     if (message.trim() && !isLoading) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       onSend(message.trim());
-      setMessage('');
-      
+      setMessage("");
+
       buttonScale.value = withSpring(0.9, {}, () => {
         buttonScale.value = withSpring(1);
       });
@@ -927,11 +929,11 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.slate[800],
     backgroundColor: colors.slate[900],
-    paddingBottom: Platform.OS === 'ios' ? 34 : 16,
+    paddingBottom: Platform.OS === "ios" ? 34 : 16,
   },
   inputRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     paddingHorizontal: spacing[3],
     paddingTop: spacing[2],
     gap: spacing[2],
@@ -950,16 +952,16 @@ const styles = StyleSheet.create({
   iconBtn: {
     width: 40,
     height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   sendBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
     backgroundColor: colors.cyan[500],
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   sendBtnDisabled: {
     backgroundColor: colors.slate[600],
@@ -1060,4 +1062,4 @@ Release:
 
 ---
 
-*Letzte Aktualisierung: Dezember 2024*
+_Letzte Aktualisierung: Dezember 2024_

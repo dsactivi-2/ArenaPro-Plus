@@ -12,13 +12,13 @@ AI Arena ist eine fortschrittliche Plattform, die verschiedene KI-Modelle über 
 
 ### 🎯 5 Arena-Modi
 
-| Modus | Beschreibung |
-|-------|-------------|
-| **Auto-Select** | Arena wählt automatisch das beste Modell für die Aufgabe |
-| **Collaborative** | Mehrere Modelle arbeiten zusammen, Ergebnisse werden synthetisiert |
+| Modus                | Beschreibung                                                            |
+| -------------------- | ----------------------------------------------------------------------- |
+| **Auto-Select**      | Arena wählt automatisch das beste Modell für die Aufgabe                |
+| **Collaborative**    | Mehrere Modelle arbeiten zusammen, Ergebnisse werden synthetisiert      |
 | **Divide & Conquer** | Aufgabe wird aufgeteilt, spezialisierte Modelle bearbeiten Teilaufgaben |
-| **Project Mode** | Kollaborative Planung → Spezialisierte Ausführung → Review |
-| **Tester Mode** | Automatisierte Tests mit Cross-Verification |
+| **Project Mode**     | Kollaborative Planung → Spezialisierte Ausführung → Review              |
+| **Tester Mode**      | Automatisierte Tests mit Cross-Verification                             |
 
 ### 📚 Dual Knowledge Base
 
@@ -80,10 +80,10 @@ docker compose up -d
 
 ### URLs
 
-| Service | URL |
-|---------|-----|
-| Frontend | http://localhost:3000 |
-| Backend API | http://localhost:3001 |
+| Service       | URL                   |
+| ------------- | --------------------- |
+| Frontend      | http://localhost:3000 |
+| Backend API   | http://localhost:3001 |
 | MinIO Console | http://localhost:9001 |
 
 ---
@@ -196,17 +196,17 @@ npx prisma studio
 
 ## 📊 Unterstützte Modelle
 
-| Modell | Provider | Stärken |
-|--------|----------|---------|
-| Claude 3.5 Sonnet | Anthropic | Reasoning, Code, Writing |
-| Claude 3 Opus | Anthropic | Best Quality, Complex Tasks |
-| GPT-4o | OpenAI | Multimodal, Fast |
-| GPT-4 Turbo | OpenAI | Reasoning, Code |
-| Gemini 1.5 Pro | Google | Long Context, Research |
-| DeepSeek Coder | DeepSeek | Code Specialist |
-| Perplexity Sonar | Perplexity | Real-time Research |
-| Mistral Large | Mistral | Reasoning, Code |
-| Llama 3.1 405B | Meta | Open Source, Creative |
+| Modell            | Provider   | Stärken                     |
+| ----------------- | ---------- | --------------------------- |
+| Claude 3.5 Sonnet | Anthropic  | Reasoning, Code, Writing    |
+| Claude 3 Opus     | Anthropic  | Best Quality, Complex Tasks |
+| GPT-4o            | OpenAI     | Multimodal, Fast            |
+| GPT-4 Turbo       | OpenAI     | Reasoning, Code             |
+| Gemini 1.5 Pro    | Google     | Long Context, Research      |
+| DeepSeek Coder    | DeepSeek   | Code Specialist             |
+| Perplexity Sonar  | Perplexity | Real-time Research          |
+| Mistral Large     | Mistral    | Reasoning, Code             |
+| Llama 3.1 405B    | Meta       | Open Source, Creative       |
 
 ---
 

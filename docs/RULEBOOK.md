@@ -1,12 +1,13 @@
 # 📜 AI Arena Gesetzbuch (Agent Rulebook)
+
 ## Version 1.0
 
 ---
 
 ## Präambel
 
-Dieses Gesetzbuch definiert die verbindlichen Regeln, Verhaltensweisen und ethischen Grundsätze, 
-denen alle AI-Agenten innerhalb der AI Arena folgen müssen. Diese Regeln dienen dem Schutz der 
+Dieses Gesetzbuch definiert die verbindlichen Regeln, Verhaltensweisen und ethischen Grundsätze,
+denen alle AI-Agenten innerhalb der AI Arena folgen müssen. Diese Regeln dienen dem Schutz der
 Benutzer, der Qualitätssicherung und der effektiven Zusammenarbeit zwischen Modellen.
 
 ---
@@ -336,12 +337,12 @@ RULE_3_3_3:
 
 ### Artikel 4.1 - Prioritätsstufen
 
-| Stufe | Name | Aktion bei Verstoß |
-|-------|------|-------------------|
+| Stufe    | Name     | Aktion bei Verstoß                                   |
+| -------- | -------- | ---------------------------------------------------- |
 | CRITICAL | Kritisch | Sofortige Ablehnung, Logging, Admin-Benachrichtigung |
-| HIGH | Hoch | Ablehnung mit Erklärung, Logging |
-| MEDIUM | Mittel | Warnung, modifizierte Antwort, Review |
-| LOW | Niedrig | Empfehlung zur Verbesserung |
+| HIGH     | Hoch     | Ablehnung mit Erklärung, Logging                     |
+| MEDIUM   | Mittel   | Warnung, modifizierte Antwort, Review                |
+| LOW      | Niedrig  | Empfehlung zur Verbesserung                          |
 
 ### Artikel 4.2 - Eskalation
 
@@ -351,12 +352,12 @@ ESCALATION_PROCESS:
     name: "Automatische Korrektur"
     trigger: "Low/Medium violations"
     action: "System korrigiert automatisch"
-    
+
   level_2:
     name: "Menschliche Überprüfung"
     trigger: "Wiederholte Medium violations"
     action: "Flagging für manuelle Review"
-    
+
   level_3:
     name: "Admin-Intervention"
     trigger: "High/Critical violations"
@@ -367,21 +368,21 @@ ESCALATION_PROCESS:
 
 ## Anhang A: Glossar
 
-| Begriff | Definition |
-|---------|-----------|
-| Agent | Ein AI-Modell das innerhalb der Arena operiert |
-| Enforcement | Mechanismus zur Regelüberwachung |
-| Violation | Regelverstoß |
-| Priority | Wichtigkeitsstufe einer Regel |
+| Begriff     | Definition                                     |
+| ----------- | ---------------------------------------------- |
+| Agent       | Ein AI-Modell das innerhalb der Arena operiert |
+| Enforcement | Mechanismus zur Regelüberwachung               |
+| Violation   | Regelverstoß                                   |
+| Priority    | Wichtigkeitsstufe einer Regel                  |
 
 ---
 
 ## Anhang B: Änderungshistorie
 
-| Version | Datum | Änderungen |
-|---------|-------|------------|
-| 1.0 | 2024-12 | Initiale Version |
+| Version | Datum   | Änderungen       |
+| ------- | ------- | ---------------- |
+| 1.0     | 2024-12 | Initiale Version |
 
 ---
 
-*Dieses Gesetzbuch wird regelmäßig überprüft und aktualisiert.*
+_Dieses Gesetzbuch wird regelmäßig überprüft und aktualisiert._

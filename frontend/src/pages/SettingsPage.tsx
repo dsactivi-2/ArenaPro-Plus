@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Settings,
   User,
@@ -11,34 +11,40 @@ import {
   Moon,
   Sun,
   Monitor,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Separator } from '@/components/ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useAuth } from '@/contexts/AuthContext';
-import { useTheme } from '@/contexts/ThemeContext';
-import { useToast } from '@/contexts/ToastContext';
+} from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useAuth } from "@/contexts/AuthContext";
+import { useTheme } from "@/contexts/ThemeContext";
+import { useToast } from "@/contexts/ToastContext";
 
 export function SettingsPage() {
   const { user, updateProfile } = useAuth();
   const { theme, setTheme } = useTheme();
   const toast = useToast();
 
-  const [name, setName] = useState(user?.name || '');
-  const [email, setEmail] = useState(user?.email || '');
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSaveProfile = async () => {
     setIsLoading(true);
     try {
       await updateProfile({ name, email });
-      toast.success('Gespeichert', 'Dein Profil wurde aktualisiert.');
+      toast.success("Gespeichert", "Dein Profil wurde aktualisiert.");
     } catch {
-      toast.error('Fehler', 'Profil konnte nicht aktualisiert werden.');
+      toast.error("Fehler", "Profil konnte nicht aktualisiert werden.");
     } finally {
       setIsLoading(false);
     }
@@ -96,7 +102,10 @@ export function SettingsPage() {
                 <Avatar size="xl">
                   <AvatarImage src={user?.avatar} />
                   <AvatarFallback>
-                    {user?.name?.split(' ').map((n) => n[0]).join('') || 'U'}
+                    {user?.name
+                      ?.split(" ")
+                      .map((n) => n[0])
+                      .join("") || "U"}
                   </AvatarFallback>
                 </Avatar>
                 <div>
@@ -148,9 +157,7 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Darstellung</CardTitle>
-              <CardDescription>
-                Passe das Aussehen der App an
-              </CardDescription>
+              <CardDescription>Passe das Aussehen der App an</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Theme Selection */}
@@ -161,27 +168,33 @@ export function SettingsPage() {
                 </p>
                 <div className="grid grid-cols-3 gap-4">
                   {[
-                    { value: 'light', icon: Sun, label: 'Hell' },
-                    { value: 'dark', icon: Moon, label: 'Dunkel' },
-                    { value: 'system', icon: Monitor, label: 'System' },
+                    { value: "light", icon: Sun, label: "Hell" },
+                    { value: "dark", icon: Moon, label: "Dunkel" },
+                    { value: "system", icon: Monitor, label: "System" },
                   ].map((option) => (
                     <button
                       key={option.value}
-                      onClick={() => setTheme(option.value as 'light' | 'dark' | 'system')}
+                      onClick={() =>
+                        setTheme(option.value as "light" | "dark" | "system")
+                      }
                       className={`flex flex-col items-center gap-2 rounded-lg border p-4 transition-colors ${
                         theme === option.value
-                          ? 'border-cyan-500 bg-cyan-500/10'
-                          : 'border-slate-700 hover:border-slate-600'
+                          ? "border-cyan-500 bg-cyan-500/10"
+                          : "border-slate-700 hover:border-slate-600"
                       }`}
                     >
                       <option.icon
                         className={`h-6 w-6 ${
-                          theme === option.value ? 'text-cyan-400' : 'text-slate-400'
+                          theme === option.value
+                            ? "text-cyan-400"
+                            : "text-slate-400"
                         }`}
                       />
                       <span
                         className={
-                          theme === option.value ? 'text-white' : 'text-slate-400'
+                          theme === option.value
+                            ? "text-white"
+                            : "text-slate-400"
                         }
                       >
                         {option.label}
@@ -223,23 +236,23 @@ export function SettingsPage() {
             <CardContent className="space-y-6">
               {[
                 {
-                  title: 'E-Mail Benachrichtigungen',
-                  description: 'Erhalte Updates per E-Mail',
+                  title: "E-Mail Benachrichtigungen",
+                  description: "Erhalte Updates per E-Mail",
                   enabled: true,
                 },
                 {
-                  title: 'Chat-Benachrichtigungen',
-                  description: 'Benachrichtige mich bei neuen Antworten',
+                  title: "Chat-Benachrichtigungen",
+                  description: "Benachrichtige mich bei neuen Antworten",
                   enabled: true,
                 },
                 {
-                  title: 'Team-Updates',
-                  description: 'Benachrichtigungen über Team-Aktivitäten',
+                  title: "Team-Updates",
+                  description: "Benachrichtigungen über Team-Aktivitäten",
                   enabled: false,
                 },
                 {
-                  title: 'Marketing',
-                  description: 'Neuigkeiten und Produktupdates',
+                  title: "Marketing",
+                  description: "Neuigkeiten und Produktupdates",
                   enabled: false,
                 },
               ].map((item) => (
@@ -304,7 +317,10 @@ export function SettingsPage() {
                 <p className="text-sm text-slate-400 mb-4">
                   Verwalte deine API-Schlüssel für externe Integrationen
                 </p>
-                <Button variant="outline" leftIcon={<Key className="h-4 w-4" />}>
+                <Button
+                  variant="outline"
+                  leftIcon={<Key className="h-4 w-4" />}
+                >
                   Neuen API-Schlüssel erstellen
                 </Button>
               </div>
@@ -339,7 +355,7 @@ export function SettingsPage() {
                   <div>
                     <p className="text-sm text-slate-400">Aktueller Plan</p>
                     <p className="text-xl font-semibold text-white capitalize">
-                      {user?.plan || 'Free'}
+                      {user?.plan || "Free"}
                     </p>
                   </div>
                   <Button>Upgraden</Button>
@@ -351,21 +367,23 @@ export function SettingsPage() {
                 <Label className="text-base">Nutzung diesen Monat</Label>
                 <div className="mt-4 space-y-3">
                   {[
-                    { label: 'API Calls', used: 1250, limit: 5000 },
-                    { label: 'Nachrichten', used: 342, limit: 1000 },
-                    { label: 'Speicher', used: 45, limit: 100, unit: 'MB' },
+                    { label: "API Calls", used: 1250, limit: 5000 },
+                    { label: "Nachrichten", used: 342, limit: 1000 },
+                    { label: "Speicher", used: 45, limit: 100, unit: "MB" },
                   ].map((item) => (
                     <div key={item.label}>
                       <div className="flex justify-between text-sm mb-1">
                         <span className="text-slate-400">{item.label}</span>
                         <span className="text-white">
-                          {item.used} / {item.limit} {item.unit || ''}
+                          {item.used} / {item.limit} {item.unit || ""}
                         </span>
                       </div>
                       <div className="h-2 rounded-full bg-slate-800">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500"
-                          style={{ width: `${(item.used / item.limit) * 100}%` }}
+                          style={{
+                            width: `${(item.used / item.limit) * 100}%`,
+                          }}
                         />
                       </div>
                     </div>

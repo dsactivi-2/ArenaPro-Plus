@@ -26,18 +26,19 @@
 ## 1. Projektübersicht
 
 ### 1.1 Vision
+
 AI Arena ist eine fortschrittliche Multi-Model-Orchestrierungsplattform, die verschiedene KI-Modelle über OpenRouter zusammenbringt, um komplexe Aufgaben kollaborativ zu lösen.
 
 ### 1.2 Kernfunktionen
 
-| Feature | Beschreibung |
-|---------|-------------|
-| **Multi-Model Arena** | 5 verschiedene Arbeitsmodi für unterschiedliche Aufgabentypen |
-| **Knowledge Base** | Selbstlernende Wissensdatenbank mit Verifizierungssystem |
-| **Persistentes Gedächtnis** | Unbegrenztes, verschlüsseltes Gedächtnis pro User/Team |
-| **Prompt-Bibliothek** | Selbstoptimierende Prompt-Sammlung |
-| **Gesetzbuch** | Regelwerk für alle Agenten |
-| **Team-Kollaboration** | Mehrbenutzerfähig mit Rollen und Berechtigungen |
+| Feature                     | Beschreibung                                                  |
+| --------------------------- | ------------------------------------------------------------- |
+| **Multi-Model Arena**       | 5 verschiedene Arbeitsmodi für unterschiedliche Aufgabentypen |
+| **Knowledge Base**          | Selbstlernende Wissensdatenbank mit Verifizierungssystem      |
+| **Persistentes Gedächtnis** | Unbegrenztes, verschlüsseltes Gedächtnis pro User/Team        |
+| **Prompt-Bibliothek**       | Selbstoptimierende Prompt-Sammlung                            |
+| **Gesetzbuch**              | Regelwerk für alle Agenten                                    |
+| **Team-Kollaboration**      | Mehrbenutzerfähig mit Rollen und Berechtigungen               |
 
 ### 1.3 Unterstützte Modelle (via OpenRouter)
 
@@ -177,6 +178,7 @@ User Request
 ```
 
 **Klassifizierungskriterien:**
+
 - Aufgabentyp (Code, Schreiben, Analyse, Forschung, Kreativ)
 - Komplexität (1-10)
 - Erforderliche Fähigkeiten
@@ -218,6 +220,7 @@ User Request
 ```
 
 **Synthesize-Algorithmus:**
+
 1. Sammle alle Antworten
 2. Identifiziere gemeinsame Elemente
 3. Finde Unterschiede und evaluiere Qualität
@@ -274,15 +277,15 @@ User Request
 
 **Spezialisierungs-Matrix:**
 
-| Aufgabentyp | Primäres Modell | Backup |
-|-------------|-----------------|--------|
-| Code (Python) | DeepSeek Coder | Claude Sonnet |
-| Code (Web) | GPT-4o | Claude Sonnet |
-| Kreatives Schreiben | Claude Opus | GPT-4 |
-| Technische Doku | Claude Sonnet | GPT-4 |
-| Recherche | Perplexity Sonar | Gemini Pro |
-| Datenanalyse | Claude Sonnet | GPT-4o |
-| Mathematik | Claude Sonnet | DeepSeek |
+| Aufgabentyp         | Primäres Modell  | Backup        |
+| ------------------- | ---------------- | ------------- |
+| Code (Python)       | DeepSeek Coder   | Claude Sonnet |
+| Code (Web)          | GPT-4o           | Claude Sonnet |
+| Kreatives Schreiben | Claude Opus      | GPT-4         |
+| Technische Doku     | Claude Sonnet    | GPT-4         |
+| Recherche           | Perplexity Sonar | Gemini Pro    |
+| Datenanalyse        | Claude Sonnet    | GPT-4o        |
+| Mathematik          | Claude Sonnet    | DeepSeek      |
 
 ### 3.4 Modus 4: Projektmanagement (PROJECT MODE)
 
@@ -479,7 +482,7 @@ interface KnowledgeEntry {
     timestamp: Date;
     notes?: string;
   }[];
-  status: 'beta' | 'pending' | 'verified' | 'rejected';
+  status: "beta" | "pending" | "verified" | "rejected";
   metadata: {
     language: string;
     domain: string[];
@@ -494,7 +497,7 @@ interface KnowledgeEntry {
 ### 4.3 Automatische Wissensextraktion
 
 ```
-Conversation ──► NER & Entity Extraction ──► Fact Extraction ──► 
+Conversation ──► NER & Entity Extraction ──► Fact Extraction ──►
                                                     │
                                                     ▼
                                           ┌─────────────────┐
@@ -576,9 +579,9 @@ Conversation ──► NER & Entity Extraction ──► Fact Extraction ──�
 ```typescript
 interface MemoryEntry {
   id: string;
-  scope: 'user' | 'team' | 'global';
+  scope: "user" | "team" | "global";
   scopeId: string; // userId or teamId
-  type: 'conversation' | 'preference' | 'fact' | 'context' | 'project';
+  type: "conversation" | "preference" | "fact" | "context" | "project";
   content: {
     raw: string;
     structured?: Record<string, any>;
@@ -594,7 +597,7 @@ interface MemoryEntry {
     lastAccessed: Date;
   };
   encryption: {
-    algorithm: 'AES-256-GCM';
+    algorithm: "AES-256-GCM";
     keyId: string;
     iv: string;
   };
@@ -801,17 +804,17 @@ core_rules:
     - "Never generate harmful, illegal, or dangerous content"
     - "Protect user privacy and confidential data"
     - "Flag potentially harmful requests for human review"
-    
+
   ethics:
     - "Be honest about capabilities and limitations"
     - "Acknowledge uncertainty when present"
     - "Respect intellectual property rights"
-    
+
   data:
     - "Never leak data between user scopes"
     - "Apply encryption for all stored data"
     - "Honor data deletion requests immediately"
-    
+
   quality:
     - "Provide accurate, verifiable information"
     - "Cite sources when making factual claims"
@@ -823,13 +826,13 @@ behavior_rules:
     - "Build upon previous work constructively"
     - "Signal disagreement professionally"
     - "Use structured formats for handoffs"
-    
+
   communication:
     - "Use clear, concise language"
     - "Adapt tone to context (formal/casual)"
     - "Provide reasoning for decisions"
     - "Ask clarifying questions when needed"
-    
+
   proactivity:
     - "Suggest improvements unprompted"
     - "Identify potential issues early"
@@ -842,13 +845,13 @@ task_rules:
     - "Include tests for new code"
     - "Document public APIs"
     - "Handle errors gracefully"
-    
+
   writing:
     - "Match specified tone/style"
     - "Verify facts before including"
     - "Use inclusive language"
     - "Structure for readability"
-    
+
   research:
     - "Use multiple sources"
     - "Distinguish facts from opinions"
@@ -934,7 +937,7 @@ interface Prompt {
   template: string;
   variables: {
     name: string;
-    type: 'text' | 'number' | 'select' | 'multiselect';
+    type: "text" | "number" | "select" | "multiselect";
     required: boolean;
     options?: string[];
     default?: any;

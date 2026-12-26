@@ -1,13 +1,13 @@
-import Fastify from 'fastify';
-import cors from '@fastify/cors';
-import jwt from '@fastify/jwt';
-import multipart from '@fastify/multipart';
-import rateLimit from '@fastify/rate-limit';
-import websocket from '@fastify/websocket';
-import { config } from './config/index.js';
-import { logger } from './utils/logger.js';
-import { registerRoutes } from './api/index.js';
-import { setupWebSocket } from './websocket/index.js';
+import Fastify from "fastify";
+import cors from "@fastify/cors";
+import jwt from "@fastify/jwt";
+import multipart from "@fastify/multipart";
+import rateLimit from "@fastify/rate-limit";
+import websocket from "@fastify/websocket";
+import { config } from "./config/index.js";
+import { logger } from "./utils/logger.js";
+import { registerRoutes } from "./api/index.js";
+import { setupWebSocket } from "./websocket/index.js";
 
 // ════════════════════════════════════════════════════════════════════════════
 // FASTIFY SERVER
@@ -39,7 +39,7 @@ async function registerPlugins() {
   // Rate Limiting
   await app.register(rateLimit, {
     max: 100,
-    timeWindow: '1 minute',
+    timeWindow: "1 minute",
   });
 
   // Multipart (File Uploads)
@@ -57,11 +57,11 @@ async function registerPlugins() {
 // AUTHENTICATION DECORATOR
 // ════════════════════════════════════════════════════════════════════════════
 
-app.decorate('authenticate', async (request: any, reply: any) => {
+app.decorate("authenticate", async (request: any, reply: any) => {
   try {
     await request.jwtVerify();
   } catch (err) {
-    reply.status(401).send({ error: 'Unauthorized' });
+    reply.status(401).send({ error: "Unauthorized" });
   }
 });
 
@@ -69,8 +69,8 @@ app.decorate('authenticate', async (request: any, reply: any) => {
 // HEALTH CHECK
 // ════════════════════════════════════════════════════════════════════════════
 
-app.get('/health', async () => {
-  return { status: 'ok', timestamp: new Date().toISOString() };
+app.get("/health", async () => {
+  return { status: "ok", timestamp: new Date().toISOString() };
 });
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -83,9 +83,9 @@ async function start() {
     await registerRoutes(app);
     await setupWebSocket(app);
 
-    await app.listen({ 
-      port: config.port, 
-      host: '0.0.0.0' 
+    await app.listen({
+      port: config.port,
+      host: "0.0.0.0",
     });
 
     logger.info(`🚀 Server running on http://localhost:${config.port}`);

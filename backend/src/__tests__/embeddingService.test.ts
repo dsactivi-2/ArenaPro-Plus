@@ -1,17 +1,17 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock config
-vi.mock('../config/index.js', () => ({
+vi.mock("../config/index.js", () => ({
   config: {
     openai: {
-      apiKey: 'test-api-key',
-      baseUrl: 'https://api.openai.com/v1',
+      apiKey: "test-api-key",
+      baseUrl: "https://api.openai.com/v1",
     },
   },
 }));
 
 // Mock logger
-vi.mock('../utils/logger.js', () => ({
+vi.mock("../utils/logger.js", () => ({
   logger: {
     warn: vi.fn(),
     error: vi.fn(),
@@ -20,7 +20,7 @@ vi.mock('../utils/logger.js', () => ({
 }));
 
 // Mock prisma
-vi.mock('../utils/prisma.js', () => ({
+vi.mock("../utils/prisma.js", () => ({
   default: {
     $queryRaw: vi.fn(),
   },
@@ -30,60 +30,65 @@ vi.mock('../utils/prisma.js', () => ({
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
-describe('embeddingService', () => {
+describe("embeddingService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  describe('generateEmbedding', () => {
-    it('should return embedding vector from OpenAI API', async () => {
+  describe("generateEmbedding", () => {
+    it("should return embedding vector from OpenAI API", async () => {
       const mockEmbedding = Array(1536).fill(0.1);
       mockFetch.mockResolvedValueOnce({
         ok: true,
-        json: () => Promise.resolve({
-          data: [{ embedding: mockEmbedding }],
-        }),
+        json: () =>
+          Promise.resolve({
+            data: [{ embedding: mockEmbedding }],
+          }),
       });
 
-      const { generateEmbedding } = await import('../services/embeddingService.js');
-      const result = await generateEmbedding('test text');
+      const { generateEmbedding } =
+        await import("../services/embeddingService.js");
+      const result = await generateEmbedding("test text");
 
       expect(result).toEqual(mockEmbedding);
       expect(mockFetch).toHaveBeenCalledWith(
-        'https://api.openai.com/v1/embeddings',
+        "https://api.openai.com/v1/embeddings",
         expect.objectContaining({
-          method: 'POST',
+          method: "POST",
           headers: expect.objectContaining({
-            'Authorization': 'Bearer test-api-key',
+            Authorization: "Bearer test-api-key",
           }),
-        })
+        }),
       );
     });
 
-    it('should return zero vector when API fails', async () => {
+    it("should return zero vector when API fails", async () => {
       mockFetch.mockResolvedValueOnce({
         ok: false,
         status: 500,
-        text: () => Promise.resolve('Internal Server Error'),
+        text: () => Promise.resolve("Internal Server Error"),
       });
 
-      const { generateEmbedding } = await import('../services/embeddingService.js');
-      const result = await generateEmbedding('test text');
+      const { generateEmbedding } =
+        await import("../services/embeddingService.js");
+      const result = await generateEmbedding("test text");
 
       expect(result).toHaveLength(1536);
-      expect(result.every(v => v === 0)).toBe(true);
+      expect(result.every((v) => v === 0)).toBe(true);
     });
 
-    it('should truncate input to 8000 characters', async () => {
-      const longText = 'a'.repeat(10000);
+    it("should truncate input to 8000 characters", async () => {
+      const longText = "a".repeat(10000);
       mockFetch.mockResolvedValueOnce({
         ok: true,
-        json: () => Promise.resolve({
-          data: [{ embedding: Array(1536).fill(0.1) }],
-        }),
+        json: () =>
+          Promise.resolve({
+            data: [{ embedding: Array(1536).fill(0.1) }],
+          }),
       });
 
-      const { generateEmbedding } = await import('../services/embeddingService.js');
+      const { generateEmbedding } =
+        await import("../services/embeddingService.js");
       await generateEmbedding(longText);
 
       const callBody = JSON.parse(mockFetch.mock.calls[0][1].body);
@@ -91,29 +96,29 @@ describe('embeddingService', () => {
     });
   });
 
-  describe('generateBatchEmbeddings', () => {
-    it('should return embeddings for multiple texts', async () => {
-      const mockEmbeddings = [
-        Array(1536).fill(0.1),
-        Array(1536).fill(0.2),
-      ];
+  describe("generateBatchEmbeddings", () => {
+    it("should return embeddings for multiple texts", async () => {
+      const mockEmbeddings = [Array(1536).fill(0.1), Array(1536).fill(0.2)];
       mockFetch.mockResolvedValueOnce({
         ok: true,
-        json: () => Promise.resolve({
-          data: mockEmbeddings.map(embedding => ({ embedding })),
-        }),
+        json: () =>
+          Promise.resolve({
+            data: mockEmbeddings.map((embedding) => ({ embedding })),
+          }),
       });
 
-      const { generateBatchEmbeddings } = await import('../services/embeddingService.js');
-      const result = await generateBatchEmbeddings(['text1', 'text2']);
+      const { generateBatchEmbeddings } =
+        await import("../services/embeddingService.js");
+      const result = await generateBatchEmbeddings(["text1", "text2"]);
 
       expect(result).toHaveLength(2);
       expect(result[0]).toEqual(mockEmbeddings[0]);
       expect(result[1]).toEqual(mockEmbeddings[1]);
     });
 
-    it('should return zero vectors for empty input', async () => {
-      const { generateBatchEmbeddings } = await import('../services/embeddingService.js');
+    it("should return zero vectors for empty input", async () => {
+      const { generateBatchEmbeddings } =
+        await import("../services/embeddingService.js");
       const result = await generateBatchEmbeddings([]);
 
       expect(result).toEqual([]);

@@ -1,7 +1,7 @@
 // AI Arena - Main Layout with Sidebar
-import { useState } from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from "react";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
   MessageSquare,
@@ -19,11 +19,11 @@ import {
   Moon,
   Sun,
   Zap,
-} from 'lucide-react';
+} from "lucide-react";
 
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,18 +31,18 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '../ui/dropdown-menu';
-import { ScrollArea } from '../ui/scroll-area';
-import { useAuth } from '../../contexts/AuthContext';
+} from "../ui/dropdown-menu";
+import { ScrollArea } from "../ui/scroll-area";
+import { useAuth } from "../../contexts/AuthContext";
 
 const NAVIGATION = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Chats', href: '/chat', icon: MessageSquare },
-  { name: 'Teams', href: '/teams', icon: Users },
-  { name: 'Knowledge Base', href: '/knowledge', icon: BookOpen },
-  { name: 'Prompts', href: '/prompts', icon: FileText },
-  { name: 'Handbuch', href: '/handbook', icon: HelpCircle },
-  { name: 'Einstellungen', href: '/settings', icon: Settings },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Chats", href: "/chat", icon: MessageSquare },
+  { name: "Teams", href: "/teams", icon: Users },
+  { name: "Knowledge Base", href: "/knowledge", icon: BookOpen },
+  { name: "Prompts", href: "/prompts", icon: FileText },
+  { name: "Handbuch", href: "/handbook", icon: HelpCircle },
+  { name: "Einstellungen", href: "/settings", icon: Settings },
 ];
 
 export function MainLayout() {
@@ -79,7 +79,7 @@ export function MainLayout() {
               </motion.div>
             )}
           </AnimatePresence>
-          
+
           <Button
             variant="ghost"
             size="icon"
@@ -97,9 +97,9 @@ export function MainLayout() {
         {/* New Chat Button */}
         <div className="p-3">
           <Button
-            onClick={() => navigate('/chat')}
+            onClick={() => navigate("/chat")}
             className={`w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 ${
-              sidebarOpen ? '' : 'px-0 justify-center'
+              sidebarOpen ? "" : "px-0 justify-center"
             }`}
           >
             <Plus className="w-5 h-5" />
@@ -117,9 +117,9 @@ export function MainLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all ${
                     isActive
-                      ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                  } ${sidebarOpen ? '' : 'justify-center'}`
+                      ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                      : "text-slate-400 hover:text-white hover:bg-slate-800"
+                  } ${sidebarOpen ? "" : "justify-center"}`
                 }
               >
                 <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -127,7 +127,7 @@ export function MainLayout() {
                   {sidebarOpen && (
                     <motion.span
                       initial={{ opacity: 0, width: 0 }}
-                      animate={{ opacity: 1, width: 'auto' }}
+                      animate={{ opacity: 1, width: "auto" }}
                       exit={{ opacity: 0, width: 0 }}
                       className="whitespace-nowrap overflow-hidden"
                     >
@@ -146,16 +146,18 @@ export function MainLayout() {
                 Letzte Chats
               </h3>
               <div className="space-y-1">
-                {['API Integration', 'Code Review', 'Dokumentation'].map((chat, i) => (
-                  <button
-                    key={i}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-slate-400 
+                {["API Integration", "Code Review", "Dokumentation"].map(
+                  (chat, i) => (
+                    <button
+                      key={i}
+                      className="w-full flex items-center gap-3 px-3 py-2 text-sm text-slate-400 
                              hover:text-white hover:bg-slate-800 rounded-lg transition-all"
-                  >
-                    <MessageSquare className="w-4 h-4 flex-shrink-0" />
-                    <span className="truncate">{chat}</span>
-                  </button>
-                ))}
+                    >
+                      <MessageSquare className="w-4 h-4 flex-shrink-0" />
+                      <span className="truncate">{chat}</span>
+                    </button>
+                  ),
+                )}
               </div>
             </div>
           )}
@@ -167,37 +169,37 @@ export function MainLayout() {
             <DropdownMenuTrigger asChild>
               <button
                 className={`w-full flex items-center gap-3 p-2 rounded-lg hover:bg-slate-800 
-                           transition-all ${sidebarOpen ? '' : 'justify-center'}`}
+                           transition-all ${sidebarOpen ? "" : "justify-center"}`}
               >
                 <Avatar className="h-8 w-8">
                   <AvatarImage src={user?.avatar} />
                   <AvatarFallback className="bg-gradient-to-br from-cyan-500 to-blue-600 text-white">
-                    {user?.name?.charAt(0) || 'U'}
+                    {user?.name?.charAt(0) || "U"}
                   </AvatarFallback>
                 </Avatar>
                 {sidebarOpen && (
                   <div className="flex-1 text-left">
                     <p className="text-sm font-medium text-white truncate">
-                      {user?.name || 'Benutzer'}
+                      {user?.name || "Benutzer"}
                     </p>
                     <p className="text-xs text-slate-500 truncate">
-                      {user?.email || 'email@example.com'}
+                      {user?.email || "email@example.com"}
                     </p>
                   </div>
                 )}
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent 
-              align="end" 
+            <DropdownMenuContent
+              align="end"
               className="w-56 bg-slate-900 border-slate-800"
             >
               <DropdownMenuLabel className="text-slate-400">
                 Mein Account
               </DropdownMenuLabel>
               <DropdownMenuSeparator className="bg-slate-800" />
-              <DropdownMenuItem 
+              <DropdownMenuItem
                 className="text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
-                onClick={() => navigate('/settings')}
+                onClick={() => navigate("/settings")}
               >
                 <Settings className="w-4 h-4 mr-2" />
                 Einstellungen
@@ -207,7 +209,7 @@ export function MainLayout() {
                 Dunkelmodus
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-slate-800" />
-              <DropdownMenuItem 
+              <DropdownMenuItem
                 className="text-red-400 hover:text-red-300 hover:bg-red-500/10 cursor-pointer"
                 onClick={logout}
               >
@@ -239,8 +241,8 @@ export function MainLayout() {
 
           {/* Actions */}
           <div className="flex items-center gap-3">
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="icon"
               className="text-slate-400 hover:text-white hover:bg-slate-800 relative"
             >

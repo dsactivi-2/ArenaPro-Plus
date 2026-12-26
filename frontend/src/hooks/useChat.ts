@@ -1,8 +1,8 @@
-import { useState, useCallback, useEffect } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useWebSocket } from '@/contexts/WebSocketContext';
-import api from '@/utils/api';
-import type { Chat, Message } from '@/types';
+import { useState, useCallback, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useWebSocket } from "@/contexts/WebSocketContext";
+import api from "@/utils/api";
+import type { Chat, Message } from "@/types";
 
 interface UseChatOptions {
   chatId?: string;
@@ -20,7 +20,7 @@ export function useChat({ chatId }: UseChatOptions = {}) {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ['chat', chatId],
+    queryKey: ["chat", chatId],
     queryFn: async () => {
       const response = await api.get(`/chats/${chatId}`);
       return response.data as Chat;
@@ -29,41 +29,44 @@ export function useChat({ chatId }: UseChatOptions = {}) {
   });
 
   // Fetch chat list
-  const {
-    data: chats = [],
-    isLoading: isLoadingChats,
-  } = useQuery({
-    queryKey: ['chats'],
+  const { data: chats = [], isLoading: isLoadingChats } = useQuery({
+    queryKey: ["chats"],
     queryFn: async () => {
-      const response = await api.get('/chats');
+      const response = await api.get("/chats");
       return response.data.chats as Chat[];
     },
   });
 
   // Send message mutation
   const sendMessageMutation = useMutation({
-    mutationFn: async ({ chatId, content }: { chatId: string; content: string }) => {
+    mutationFn: async ({
+      chatId,
+      content,
+    }: {
+      chatId: string;
+      content: string;
+    }) => {
       const response = await api.post(`/chats/${chatId}/messages`, { content });
       return response.data as Message;
     },
     onMutate: async ({ chatId, content }) => {
       // Cancel outgoing refetches
-      await queryClient.cancelQueries({ queryKey: ['chat', chatId] });
+      await queryClient.cancelQueries({ queryKey: ["chat", chatId] });
 
       // Snapshot previous value
-      const previousChat = queryClient.getQueryData<Chat>(['chat', chatId]);
+      const previousChat = queryClient.getQueryData<Chat>(["chat", chatId]);
 
       // Optimistically update
       if (previousChat) {
         const optimisticMessage: Message = {
           id: `temp-${Date.now()}`,
           chatId,
-          role: 'user',
+          role: "user",
           content,
           createdAt: new Date().toISOString(),
         };
 
-        queryClient.setQueryData<Chat>(['chat', chatId], {
+        queryClient.setQueryData<Chat>(["chat", chatId], {
           ...previousChat,
           messages: [...previousChat.messages, optimisticMessage],
         });
@@ -74,23 +77,23 @@ export function useChat({ chatId }: UseChatOptions = {}) {
     onError: (_err, { chatId }, context) => {
       // Rollback on error
       if (context?.previousChat) {
-        queryClient.setQueryData(['chat', chatId], context.previousChat);
+        queryClient.setQueryData(["chat", chatId], context.previousChat);
       }
     },
     onSettled: (_data, _err, { chatId }) => {
       // Refetch after mutation
-      queryClient.invalidateQueries({ queryKey: ['chat', chatId] });
+      queryClient.invalidateQueries({ queryKey: ["chat", chatId] });
     },
   });
 
   // Create chat mutation
   const createChatMutation = useMutation({
     mutationFn: async (params: { title?: string; mode?: string }) => {
-      const response = await api.post('/chats', params);
+      const response = await api.post("/chats", params);
       return response.data as Chat;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['chats'] });
+      queryClient.invalidateQueries({ queryKey: ["chats"] });
     },
   });
 
@@ -101,8 +104,8 @@ export function useChat({ chatId }: UseChatOptions = {}) {
       return chatId;
     },
     onSuccess: (deletedId) => {
-      queryClient.invalidateQueries({ queryKey: ['chats'] });
-      queryClient.removeQueries({ queryKey: ['chat', deletedId] });
+      queryClient.invalidateQueries({ queryKey: ["chats"] });
+      queryClient.removeQueries({ queryKey: ["chat", deletedId] });
     },
   });
 
@@ -110,9 +113,9 @@ export function useChat({ chatId }: UseChatOptions = {}) {
   useEffect(() => {
     if (!chatId) return;
 
-    const unsubNewMessage = subscribe('message:new', (message: Message) => {
+    const unsubNewMessage = subscribe("message:new", (message: Message) => {
       if (message.chatId === chatId) {
-        queryClient.setQueryData<Chat>(['chat', chatId], (old) => {
+        queryClient.setQueryData<Chat>(["chat", chatId], (old) => {
           if (!old) return old;
           // Avoid duplicates
           const exists = old.messages.some((m) => m.id === message.id);
@@ -125,31 +128,40 @@ export function useChat({ chatId }: UseChatOptions = {}) {
       }
     });
 
-    const unsubMessageUpdate = subscribe('message:update', (update: Partial<Message> & { id: string }) => {
-      queryClient.setQueryData<Chat>(['chat', chatId], (old) => {
-        if (!old) return old;
-        return {
-          ...old,
-          messages: old.messages.map((m) =>
-            m.id === update.id ? { ...m, ...update } : m
-          ),
-        };
-      });
-    });
+    const unsubMessageUpdate = subscribe(
+      "message:update",
+      (update: Partial<Message> & { id: string }) => {
+        queryClient.setQueryData<Chat>(["chat", chatId], (old) => {
+          if (!old) return old;
+          return {
+            ...old,
+            messages: old.messages.map((m) =>
+              m.id === update.id ? { ...m, ...update } : m,
+            ),
+          };
+        });
+      },
+    );
 
-    const unsubTypingStart = subscribe('typing:start', ({ chatId: cId, modelId }: { chatId: string; modelId: string }) => {
-      if (cId === chatId) {
-        setIsTyping(true);
-        setTypingModel(modelId);
-      }
-    });
+    const unsubTypingStart = subscribe(
+      "typing:start",
+      ({ chatId: cId, modelId }: { chatId: string; modelId: string }) => {
+        if (cId === chatId) {
+          setIsTyping(true);
+          setTypingModel(modelId);
+        }
+      },
+    );
 
-    const unsubTypingStop = subscribe('typing:stop', ({ chatId: cId }: { chatId: string }) => {
-      if (cId === chatId) {
-        setIsTyping(false);
-        setTypingModel(null);
-      }
-    });
+    const unsubTypingStop = subscribe(
+      "typing:stop",
+      ({ chatId: cId }: { chatId: string }) => {
+        if (cId === chatId) {
+          setIsTyping(false);
+          setTypingModel(null);
+        }
+      },
+    );
 
     return () => {
       unsubNewMessage();
@@ -166,7 +178,7 @@ export function useChat({ chatId }: UseChatOptions = {}) {
       if (!targetChatId) return;
       return sendMessageMutation.mutateAsync({ chatId: targetChatId, content });
     },
-    [chatId, sendMessageMutation]
+    [chatId, sendMessageMutation],
   );
 
   return {

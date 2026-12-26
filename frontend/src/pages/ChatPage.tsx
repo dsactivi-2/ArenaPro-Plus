@@ -1,13 +1,13 @@
 // AI Arena - Chat Page with Arena Functionality
-import { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Send, 
-  Sparkles, 
-  Users, 
-  GitBranch, 
-  FolderKanban, 
+import { useState, useEffect, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Send,
+  Sparkles,
+  Users,
+  GitBranch,
+  FolderKanban,
   TestTube2,
   Loader2,
   Bot,
@@ -19,68 +19,68 @@ import {
   Copy,
   ThumbsUp,
   ThumbsDown,
-  RotateCcw
-} from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+  RotateCcw,
+} from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
-import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
-} from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import { useArena } from '@/hooks/useArena';
-import { useChat } from '@/hooks/useChat';
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { useArena } from "@/hooks/useArena";
+import { useChat } from "@/hooks/useChat";
 
 // Arena Mode Configuration
 const ARENA_MODES = [
   {
-    id: 'AUTO_SELECT',
-    name: 'Auto-Select',
+    id: "AUTO_SELECT",
+    name: "Auto-Select",
     icon: Sparkles,
-    description: 'Arena wählt das beste Modell',
-    color: 'from-amber-500 to-orange-500',
+    description: "Arena wählt das beste Modell",
+    color: "from-amber-500 to-orange-500",
   },
   {
-    id: 'COLLABORATIVE',
-    name: 'Collaborative',
+    id: "COLLABORATIVE",
+    name: "Collaborative",
     icon: Users,
-    description: 'Modelle arbeiten zusammen',
-    color: 'from-blue-500 to-cyan-500',
+    description: "Modelle arbeiten zusammen",
+    color: "from-blue-500 to-cyan-500",
   },
   {
-    id: 'DIVIDE_CONQUER',
-    name: 'Divide & Conquer',
+    id: "DIVIDE_CONQUER",
+    name: "Divide & Conquer",
     icon: GitBranch,
-    description: 'Aufgaben werden aufgeteilt',
-    color: 'from-purple-500 to-pink-500',
+    description: "Aufgaben werden aufgeteilt",
+    color: "from-purple-500 to-pink-500",
   },
   {
-    id: 'PROJECT',
-    name: 'Project Mode',
+    id: "PROJECT",
+    name: "Project Mode",
     icon: FolderKanban,
-    description: 'Kollaborative Projektplanung',
-    color: 'from-green-500 to-emerald-500',
+    description: "Kollaborative Projektplanung",
+    color: "from-green-500 to-emerald-500",
   },
   {
-    id: 'TESTER',
-    name: 'Tester Mode',
+    id: "TESTER",
+    name: "Tester Mode",
     icon: TestTube2,
-    description: 'Automatisierte Tests',
-    color: 'from-red-500 to-rose-500',
+    description: "Automatisierte Tests",
+    color: "from-red-500 to-rose-500",
   },
 ];
 
 interface Message {
   id: string;
-  role: 'user' | 'assistant' | 'system';
+  role: "user" | "assistant" | "system";
   content: string;
   modelId?: string;
   modelName?: string;
@@ -97,16 +97,20 @@ interface Message {
 export function ChatPage() {
   const { chatId } = useParams();
   const navigate = useNavigate();
-  const [input, setInput] = useState('');
-  const [selectedMode, setSelectedMode] = useState('AUTO_SELECT');
+  const [input, setInput] = useState("");
+  const [selectedMode, setSelectedMode] = useState("AUTO_SELECT");
   const [selectedModels, setSelectedModels] = useState<string[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [progressMessage, setProgressMessage] = useState('');
-  const [currentChatId, setCurrentChatId] = useState<string | undefined>(chatId);
+  const [progressMessage, setProgressMessage] = useState("");
+  const [currentChatId, setCurrentChatId] = useState<string | undefined>(
+    chatId,
+  );
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const { messages, sendMessage, createChat, isLoading, isSending } = useChat({ chatId: currentChatId });
+  const { messages, sendMessage, createChat, isLoading, isSending } = useChat({
+    chatId: currentChatId,
+  });
   const { models } = useArena();
 
   // Sync chatId from URL
@@ -116,7 +120,7 @@ export function ChatPage() {
 
   // Auto-scroll to bottom
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
   // Handle send message
@@ -124,57 +128,57 @@ export function ChatPage() {
     if (!input.trim() || isProcessing) return;
 
     const userMessage = input.trim();
-    setInput('');
+    setInput("");
     setIsProcessing(true);
     setProgress(0);
 
     try {
       // Progress updates
       const progressInterval = setInterval(() => {
-        setProgress(prev => Math.min(prev + Math.random() * 15, 90));
+        setProgress((prev) => Math.min(prev + Math.random() * 15, 90));
       }, 500);
 
       let targetChatId = currentChatId;
 
       // Create new chat if needed
       if (!targetChatId) {
-        setProgressMessage('Chat wird erstellt...');
+        setProgressMessage("Chat wird erstellt...");
         const newChat = await createChat({ mode: selectedMode });
         targetChatId = newChat.chat.id;
         setCurrentChatId(targetChatId);
         navigate(`/chat/${targetChatId}`, { replace: true });
       }
 
-      setProgressMessage('Sende an AI...');
+      setProgressMessage("Sende an AI...");
 
       // Send message with explicit chatId
       await sendMessage(userMessage, targetChatId);
 
       clearInterval(progressInterval);
       setProgress(100);
-      setProgressMessage('Fertig!');
+      setProgressMessage("Fertig!");
     } catch (error) {
-      console.error('Send failed:', error);
-      setProgressMessage('Fehler beim Senden');
+      console.error("Send failed:", error);
+      setProgressMessage("Fehler beim Senden");
     } finally {
       setTimeout(() => {
         setIsProcessing(false);
         setProgress(0);
-        setProgressMessage('');
+        setProgressMessage("");
       }, 500);
     }
   };
 
   // Handle key press
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSend();
     }
   };
 
   // Get current mode config
-  const currentMode = ARENA_MODES.find(m => m.id === selectedMode)!;
+  const currentMode = ARENA_MODES.find((m) => m.id === selectedMode)!;
   const ModeIcon = currentMode.icon;
 
   return (
@@ -182,12 +186,14 @@ export function ChatPage() {
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
         <div className="flex items-center gap-4">
-          <div className={`p-2 rounded-lg bg-gradient-to-br ${currentMode.color}`}>
+          <div
+            className={`p-2 rounded-lg bg-gradient-to-br ${currentMode.color}`}
+          >
             <ModeIcon className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="text-lg font-semibold text-white">
-              {chatId ? 'Chat fortsetzen' : 'Neuer Chat'}
+              {chatId ? "Chat fortsetzen" : "Neuer Chat"}
             </h1>
             <p className="text-sm text-slate-400">{currentMode.description}</p>
           </div>
@@ -200,9 +206,9 @@ export function ChatPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-slate-900 border-slate-700">
-              {ARENA_MODES.map(mode => (
-                <SelectItem 
-                  key={mode.id} 
+              {ARENA_MODES.map((mode) => (
+                <SelectItem
+                  key={mode.id}
                   value={mode.id}
                   className="text-white hover:bg-slate-800"
                 >
@@ -215,8 +221,8 @@ export function ChatPage() {
             </SelectContent>
           </Select>
 
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="icon"
             className="border-slate-700 hover:bg-slate-800"
           >
@@ -249,13 +255,17 @@ export function ChatPage() {
               animate={{ opacity: 1, y: 0 }}
               className="flex items-start gap-4"
             >
-              <div className={`p-2 rounded-lg bg-gradient-to-br ${currentMode.color}`}>
+              <div
+                className={`p-2 rounded-lg bg-gradient-to-br ${currentMode.color}`}
+              >
                 <Bot className="w-5 h-5 text-white" />
               </div>
               <div className="flex-1 bg-slate-900 rounded-lg p-4 border border-slate-800">
                 <div className="flex items-center gap-3 mb-3">
                   <Loader2 className="w-4 h-4 animate-spin text-cyan-500" />
-                  <span className="text-sm text-slate-300">{progressMessage || 'Verarbeite...'}</span>
+                  <span className="text-sm text-slate-300">
+                    {progressMessage || "Verarbeite..."}
+                  </span>
                 </div>
                 <Progress value={progress} className="h-1" />
               </div>
@@ -270,22 +280,24 @@ export function ChatPage() {
       <div className="border-t border-slate-800 p-4">
         <div className="max-w-4xl mx-auto">
           {/* Model Selection (for non-auto modes) */}
-          {selectedMode !== 'AUTO_SELECT' && (
+          {selectedMode !== "AUTO_SELECT" && (
             <div className="flex flex-wrap gap-2 mb-3">
-              {models?.slice(0, 6).map(model => (
+              {models?.slice(0, 6).map((model) => (
                 <Badge
                   key={model.id}
-                  variant={selectedModels.includes(model.id) ? 'default' : 'outline'}
+                  variant={
+                    selectedModels.includes(model.id) ? "default" : "outline"
+                  }
                   className={`cursor-pointer transition-all ${
-                    selectedModels.includes(model.id) 
-                      ? 'bg-cyan-600 hover:bg-cyan-700' 
-                      : 'hover:bg-slate-800'
+                    selectedModels.includes(model.id)
+                      ? "bg-cyan-600 hover:bg-cyan-700"
+                      : "hover:bg-slate-800"
                   }`}
                   onClick={() => {
-                    setSelectedModels(prev => 
+                    setSelectedModels((prev) =>
                       prev.includes(model.id)
-                        ? prev.filter(id => id !== model.id)
-                        : [...prev, model.id]
+                        ? prev.filter((id) => id !== model.id)
+                        : [...prev, model.id],
                     );
                   }}
                 >
@@ -309,23 +321,23 @@ export function ChatPage() {
                 disabled={isProcessing}
               />
               <div className="absolute right-2 bottom-2 flex items-center gap-1">
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
+                <Button
+                  variant="ghost"
+                  size="icon"
                   className="h-8 w-8 text-slate-400 hover:text-white"
                 >
                   <Paperclip className="w-4 h-4" />
                 </Button>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
+                <Button
+                  variant="ghost"
+                  size="icon"
                   className="h-8 w-8 text-slate-400 hover:text-white"
                 >
                   <Mic className="w-4 h-4" />
                 </Button>
               </div>
             </div>
-            
+
             <Button
               onClick={handleSend}
               disabled={!input.trim() || isProcessing}
@@ -357,16 +369,20 @@ export function ChatPage() {
 }
 
 // Message Bubble Component
-function MessageBubble({ message }: { message: {
-  id: string;
-  role: string;
-  content: string;
-  modelId?: string;
-  modelName?: string;
-  metadata?: Record<string, any>;
-  createdAt?: string;
-} }) {
-  const isUser = message.role === 'user';
+function MessageBubble({
+  message,
+}: {
+  message: {
+    id: string;
+    role: string;
+    content: string;
+    modelId?: string;
+    modelName?: string;
+    metadata?: Record<string, any>;
+    createdAt?: string;
+  };
+}) {
+  const isUser = message.role === "user";
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = () => {
@@ -376,13 +392,17 @@ function MessageBubble({ message }: { message: {
   };
 
   return (
-    <div className={`flex items-start gap-4 ${isUser ? 'flex-row-reverse' : ''}`}>
+    <div
+      className={`flex items-start gap-4 ${isUser ? "flex-row-reverse" : ""}`}
+    >
       {/* Avatar */}
-      <div className={`p-2 rounded-lg ${
-        isUser 
-          ? 'bg-slate-700' 
-          : 'bg-gradient-to-br from-cyan-500 to-blue-500'
-      }`}>
+      <div
+        className={`p-2 rounded-lg ${
+          isUser
+            ? "bg-slate-700"
+            : "bg-gradient-to-br from-cyan-500 to-blue-500"
+        }`}
+      >
         {isUser ? (
           <User className="w-5 h-5 text-white" />
         ) : (
@@ -391,7 +411,7 @@ function MessageBubble({ message }: { message: {
       </div>
 
       {/* Content */}
-      <div className={`flex-1 max-w-[80%] ${isUser ? 'text-right' : ''}`}>
+      <div className={`flex-1 max-w-[80%] ${isUser ? "text-right" : ""}`}>
         {/* Model Info */}
         {!isUser && message.modelName && (
           <div className="flex items-center gap-2 mb-2">
@@ -412,11 +432,13 @@ function MessageBubble({ message }: { message: {
         )}
 
         {/* Message Content */}
-        <div className={`rounded-lg p-4 ${
-          isUser 
-            ? 'bg-cyan-600 text-white' 
-            : 'bg-slate-900 border border-slate-800 text-slate-200'
-        }`}>
+        <div
+          className={`rounded-lg p-4 ${
+            isUser
+              ? "bg-cyan-600 text-white"
+              : "bg-slate-900 border border-slate-800 text-slate-200"
+          }`}
+        >
           {isUser ? (
             <p className="whitespace-pre-wrap">{message.content}</p>
           ) : (
@@ -424,7 +446,7 @@ function MessageBubble({ message }: { message: {
               <ReactMarkdown
                 components={{
                   code({ node, inline, className, children, ...props }) {
-                    const match = /language-(\w+)/.exec(className || '');
+                    const match = /language-(\w+)/.exec(className || "");
                     return !inline && match ? (
                       <SyntaxHighlighter
                         style={oneDark}
@@ -433,10 +455,13 @@ function MessageBubble({ message }: { message: {
                         className="rounded-lg !my-2"
                         {...props}
                       >
-                        {String(children).replace(/\n$/, '')}
+                        {String(children).replace(/\n$/, "")}
                       </SyntaxHighlighter>
                     ) : (
-                      <code className="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-400" {...props}>
+                      <code
+                        className="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-400"
+                        {...props}
+                      >
                         {children}
                       </code>
                     );
@@ -450,44 +475,47 @@ function MessageBubble({ message }: { message: {
         </div>
 
         {/* Sub-Results (for collaborative modes) */}
-        {message.metadata?.subResults && message.metadata.subResults.length > 0 && (
-          <div className="mt-3 space-y-2">
-            <button className="flex items-center gap-2 text-sm text-slate-400 hover:text-white">
-              <ChevronDown className="w-4 h-4" />
-              <span>Teilergebnisse anzeigen ({message.metadata.subResults.length})</span>
-            </button>
-          </div>
-        )}
+        {message.metadata?.subResults &&
+          message.metadata.subResults.length > 0 && (
+            <div className="mt-3 space-y-2">
+              <button className="flex items-center gap-2 text-sm text-slate-400 hover:text-white">
+                <ChevronDown className="w-4 h-4" />
+                <span>
+                  Teilergebnisse anzeigen ({message.metadata.subResults.length})
+                </span>
+              </button>
+            </div>
+          )}
 
         {/* Actions */}
         {!isUser && (
           <div className="flex items-center gap-2 mt-2">
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               className="h-7 text-slate-400 hover:text-white"
               onClick={copyToClipboard}
             >
               <Copy className="w-3 h-3 mr-1" />
-              {copied ? 'Kopiert!' : 'Kopieren'}
+              {copied ? "Kopiert!" : "Kopieren"}
             </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               className="h-7 text-slate-400 hover:text-green-400"
             >
               <ThumbsUp className="w-3 h-3" />
             </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               className="h-7 text-slate-400 hover:text-red-400"
             >
               <ThumbsDown className="w-3 h-3" />
             </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
+            <Button
+              variant="ghost"
+              size="sm"
               className="h-7 text-slate-400 hover:text-white"
             >
               <RotateCcw className="w-3 h-3 mr-1" />

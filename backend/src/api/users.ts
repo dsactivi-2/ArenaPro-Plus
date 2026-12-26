@@ -1,6 +1,6 @@
-import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import prisma from '../utils/prisma.js';
-import { logger } from '../utils/logger.js';
+import { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
+import prisma from "../utils/prisma.js";
+import { logger } from "../utils/logger.js";
 
 // ════════════════════════════════════════════════════════════════════════════
 // USERS ROUTES
@@ -8,23 +8,23 @@ import { logger } from '../utils/logger.js';
 
 export async function usersRoutes(app: FastifyInstance) {
   // Auth required for all routes
-  app.addHook('preHandler', app.authenticate);
+  app.addHook("preHandler", app.authenticate);
 
   // ══════════════════════════════════════════════════════════════════════════
   // GET ALL USERS (Admin only)
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.get('/', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.get("/", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
-      
+
       // Check if admin
       const currentUser = await prisma.user.findUnique({
         where: { id: userId },
       });
 
-      if (currentUser?.role !== 'ADMIN') {
-        return reply.status(403).send({ error: 'Admin access required' });
+      if (currentUser?.role !== "ADMIN") {
+        return reply.status(403).send({ error: "Admin access required" });
       }
 
       const users = await prisma.user.findMany({
@@ -36,21 +36,21 @@ export async function usersRoutes(app: FastifyInstance) {
           role: true,
           createdAt: true,
         },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
       });
 
       return reply.send({ users });
     } catch (error) {
-      logger.error('Get users error:', error);
-      return reply.status(500).send({ error: 'Failed to get users' });
+      logger.error("Get users error:", error);
+      return reply.status(500).send({ error: "Failed to get users" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // GET USER BY ID
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.get('/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.get("/:id", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
 
@@ -67,21 +67,21 @@ export async function usersRoutes(app: FastifyInstance) {
       });
 
       if (!user) {
-        return reply.status(404).send({ error: 'User not found' });
+        return reply.status(404).send({ error: "User not found" });
       }
 
       return reply.send({ user });
     } catch (error) {
-      logger.error('Get user error:', error);
-      return reply.status(500).send({ error: 'Failed to get user' });
+      logger.error("Get user error:", error);
+      return reply.status(500).send({ error: "Failed to get user" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // SEARCH USERS
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.get('/search', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.get("/search", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { q } = request.query as { q?: string };
 
@@ -92,8 +92,8 @@ export async function usersRoutes(app: FastifyInstance) {
       const users = await prisma.user.findMany({
         where: {
           OR: [
-            { name: { contains: q, mode: 'insensitive' } },
-            { email: { contains: q, mode: 'insensitive' } },
+            { name: { contains: q, mode: "insensitive" } },
+            { email: { contains: q, mode: "insensitive" } },
           ],
         },
         select: {
@@ -107,16 +107,16 @@ export async function usersRoutes(app: FastifyInstance) {
 
       return reply.send({ users });
     } catch (error) {
-      logger.error('Search users error:', error);
-      return reply.status(500).send({ error: 'Failed to search users' });
+      logger.error("Search users error:", error);
+      return reply.status(500).send({ error: "Failed to search users" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // UPDATE USER SETTINGS
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.put('/settings', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.put("/settings", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
       const settings = request.body as Record<string, any>;
@@ -134,16 +134,16 @@ export async function usersRoutes(app: FastifyInstance) {
 
       return reply.send({ settings: user.settings });
     } catch (error) {
-      logger.error('Update settings error:', error);
-      return reply.status(500).send({ error: 'Failed to update settings' });
+      logger.error("Update settings error:", error);
+      return reply.status(500).send({ error: "Failed to update settings" });
     }
   });
 
   // ══════════════════════════════════════════════════════════════════════════
   // DELETE USER (Self or Admin)
   // ══════════════════════════════════════════════════════════════════════════
-  
-  app.delete('/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+
+  app.delete("/:id", async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { userId } = request.user as { userId: string };
       const { id } = request.params as { id: string };
@@ -153,18 +153,18 @@ export async function usersRoutes(app: FastifyInstance) {
         where: { id: userId },
       });
 
-      if (userId !== id && currentUser?.role !== 'ADMIN') {
-        return reply.status(403).send({ error: 'Not authorized' });
+      if (userId !== id && currentUser?.role !== "ADMIN") {
+        return reply.status(403).send({ error: "Not authorized" });
       }
 
       await prisma.user.delete({
         where: { id },
       });
 
-      return reply.send({ message: 'User deleted' });
+      return reply.send({ message: "User deleted" });
     } catch (error) {
-      logger.error('Delete user error:', error);
-      return reply.status(500).send({ error: 'Failed to delete user' });
+      logger.error("Delete user error:", error);
+      return reply.status(500).send({ error: "Failed to delete user" });
     }
   });
 }

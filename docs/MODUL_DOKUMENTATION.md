@@ -64,16 +64,17 @@ import { useAuth } from '@/contexts/AuthContext';
 
 function MyComponent() {
   const { user, isAuthenticated, login, logout } = useAuth();
-  
+
   if (!isAuthenticated) {
     return <LoginPrompt />;
   }
-  
+
   return <div>Hallo {user.name}!</div>;
 }
 ```
 
 **Für Design-Agent:**
+
 - Nutze `isLoading` für Skeleton-States
 - Zeige `user.avatar` und `user.name` in Sidebar/Header
 - Prüfe `user.plan` für Feature-Gating (free/pro/enterprise)
@@ -96,7 +97,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 
 function ThemeToggle() {
   const { theme, setTheme, resolvedTheme } = useTheme();
-  
+
   return (
     <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
       {resolvedTheme === 'dark' ? <Sun /> : <Moon />}
@@ -106,6 +107,7 @@ function ThemeToggle() {
 ```
 
 **Für Design-Agent:**
+
 - Standard ist `dark` - alle Designs primär für Dark Mode
 - `system` respektiert OS-Einstellung
 - Theme wird in localStorage gespeichert
@@ -125,31 +127,33 @@ interface ToastContextType {
 }
 
 // Usage:
-import { useToast } from '@/contexts/ToastContext';
+import { useToast } from "@/contexts/ToastContext";
 
 function SaveButton() {
   const toast = useToast();
-  
+
   const handleSave = async () => {
     try {
       await saveData();
-      toast.success('Gespeichert!', 'Deine Änderungen wurden übernommen.');
+      toast.success("Gespeichert!", "Deine Änderungen wurden übernommen.");
     } catch (e) {
-      toast.error('Fehler', 'Speichern fehlgeschlagen.');
+      toast.error("Fehler", "Speichern fehlgeschlagen.");
     }
   };
 }
 ```
 
 **Toast-Typen & Farben:**
-| Typ | Icon | Farbe |
-|-----|------|-------|
-| success | ✓ CheckCircle | Green-400 |
-| error | ✕ AlertCircle | Red-400 |
+
+| Typ     | Icon            | Farbe     |
+| ------- | --------------- | --------- |
+| success | ✓ CheckCircle   | Green-400 |
+| error   | ✕ AlertCircle   | Red-400   |
 | warning | ⚠ AlertTriangle | Amber-400 |
-| info | ℹ Info | Cyan-400 |
+| info    | ℹ Info          | Cyan-400  |
 
 **Für Design-Agent:**
+
 - Toasts erscheinen oben rechts
 - Auto-dismiss nach 5s (error: 7s)
 - Animation: slide-down + fade
@@ -168,32 +172,34 @@ interface WebSocketContextType {
 }
 
 // Usage:
-import { useWebSocket } from '@/contexts/WebSocketContext';
+import { useWebSocket } from "@/contexts/WebSocketContext";
 
 function ChatMessages() {
   const { isConnected, subscribe } = useWebSocket();
-  
+
   useEffect(() => {
-    const unsubscribe = subscribe('message:new', (message) => {
+    const unsubscribe = subscribe("message:new", (message) => {
       // Neue Nachricht empfangen
       addMessage(message);
     });
-    
+
     return unsubscribe;
   }, []);
 }
 ```
 
 **Events die der Design-Agent kennen sollte:**
-| Event | Payload | Verwendung |
-|-------|---------|------------|
-| `message:new` | Message | Neue Chat-Nachricht |
-| `message:update` | Partial<Message> | Streaming-Update |
-| `typing:start` | { chatId, modelId } | Typing-Indicator |
-| `typing:stop` | { chatId, modelId } | Typing beenden |
-| `chat:updated` | Partial<Chat> | Chat-Metadaten |
+
+| Event            | Payload             | Verwendung          |
+| ---------------- | ------------------- | ------------------- |
+| `message:new`    | Message             | Neue Chat-Nachricht |
+| `message:update` | Partial<Message>    | Streaming-Update    |
+| `typing:start`   | { chatId, modelId } | Typing-Indicator    |
+| `typing:stop`    | { chatId, modelId } | Typing beenden      |
+| `chat:updated`   | Partial<Chat>       | Chat-Metadaten      |
 
 **Für Design-Agent:**
+
 - Zeige Connection-Status in UI (grün/rot Dot)
 - Bei `!isConnected` → Offline-Banner anzeigen
 
@@ -231,7 +237,7 @@ formatTime(date)          // → "14:30"
 // STRINGS
 // ═══════════════════════════════════════════════════════════════
 
-truncate(text, 100)       // → "Langer Text wird..." 
+truncate(text, 100)       // → "Langer Text wird..."
 getInitials("Max Muster") // → "MM"
 capitalize("hello")       // → "Hello"
 slugify("Mein Titel")     // → "mein-titel"
@@ -273,21 +279,22 @@ uuid()                    // → "550e8400-e29b-41d4-a716-446655440000"
 **Vorkonfigurierter Axios Client:**
 
 ```typescript
-import api from '@/utils/api';
+import api from "@/utils/api";
 
 // GET Request
-const chats = await api.get('/chats');
+const chats = await api.get("/chats");
 
 // POST Request
-const newChat = await api.post('/chats', { title: 'Neuer Chat' });
+const newChat = await api.post("/chats", { title: "Neuer Chat" });
 
 // Mit Query-Params
-const results = await api.get('/search', { 
-  params: { q: 'react', limit: 10 } 
+const results = await api.get("/search", {
+  params: { q: "react", limit: 10 },
 });
 ```
 
 **Für Design-Agent:**
+
 - Basis-URL wird aus `VITE_API_URL` gelesen
 - JWT-Token wird automatisch angehängt
 - Bei 401 → automatischer Logout
@@ -308,8 +315,8 @@ interface User {
   email: string;
   name: string;
   avatar?: string;
-  role: 'user' | 'admin';
-  plan: 'free' | 'pro' | 'enterprise';
+  role: "user" | "admin";
+  plan: "free" | "pro" | "enterprise";
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -327,7 +334,7 @@ interface Chat {
 
 interface Message {
   id: string;
-  role: 'user' | 'assistant' | 'system';
+  role: "user" | "assistant" | "system";
   content: string;
   modelId?: string;
   modelName?: string;
@@ -339,12 +346,12 @@ interface Message {
 // ARENA MODES
 // ═══════════════════════════════════════════════════════════════
 
-type ArenaMode = 
-  | 'auto-select'      // 🎯 Orange
-  | 'collaborative'    // 🤝 Blue
-  | 'divide-conquer'   // ✂️ Purple
-  | 'project'          // 📋 Green
-  | 'tester';          // 🧪 Red
+type ArenaMode =
+  | "auto-select" // 🎯 Orange
+  | "collaborative" // 🤝 Blue
+  | "divide-conquer" // ✂️ Purple
+  | "project" // 📋 Green
+  | "tester"; // 🧪 Red
 
 // ═══════════════════════════════════════════════════════════════
 // KNOWLEDGE BASE
@@ -355,7 +362,7 @@ interface KnowledgeEntry {
   title: string;
   content: string;
   tags: string[];
-  status: 'pending' | 'beta' | 'verified';
+  status: "pending" | "beta" | "verified";
   createdAt: string;
 }
 
@@ -365,9 +372,9 @@ interface KnowledgeEntry {
 
 interface Memory {
   id: string;
-  type: 'short_term' | 'long_term' | 'semantic' | 'episodic';
+  type: "short_term" | "long_term" | "semantic" | "episodic";
   content: string;
-  importance: number;  // 0-1
+  importance: number; // 0-1
   createdAt: string;
 }
 ```
@@ -497,38 +504,41 @@ boxShadow: {
 ```tsx
 // components/ui/Button.tsx
 
-import { forwardRef } from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { forwardRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   // Base
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 disabled:opacity-50',
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:opacity-90 shadow-lg shadow-cyan-500/25',
-        secondary: 'border border-slate-700 text-slate-300 hover:border-cyan-500 hover:text-white',
-        ghost: 'text-slate-400 hover:bg-slate-800 hover:text-white',
-        destructive: 'bg-red-600 text-white hover:bg-red-700',
+        primary:
+          "bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:opacity-90 shadow-lg shadow-cyan-500/25",
+        secondary:
+          "border border-slate-700 text-slate-300 hover:border-cyan-500 hover:text-white",
+        ghost: "text-slate-400 hover:bg-slate-800 hover:text-white",
+        destructive: "bg-red-600 text-white hover:bg-red-700",
       },
       size: {
-        sm: 'h-8 px-3 text-sm',
-        md: 'h-10 px-4',
-        lg: 'h-12 px-6 text-lg',
-        icon: 'h-10 w-10',
+        sm: "h-8 px-3 text-sm",
+        md: "h-10 px-4",
+        lg: "h-12 px-6 text-lg",
+        icon: "h-10 w-10",
       },
     },
     defaultVariants: {
-      variant: 'primary',
-      size: 'md',
+      variant: "primary",
+      size: "md",
     },
-  }
+  },
 );
 
-interface ButtonProps 
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+interface ButtonProps
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   isLoading?: boolean;
 }
@@ -544,29 +554,30 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
     </button>
-  )
+  ),
 );
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 ```
 
 ---
 
 ## Zusammenfassung für Design-Agent
 
-| Modul | Status | Verwendung |
-|-------|--------|------------|
-| AuthContext | ✅ Fertig | `useAuth()` für Login-Status |
-| ThemeContext | ✅ Fertig | `useTheme()` für Dark/Light |
-| ToastContext | ✅ Fertig | `useToast()` für Notifications |
-| WebSocketContext | ✅ Fertig | `useWebSocket()` für Real-time |
-| Utils (cn, format*) | ✅ Fertig | Import aus `@/lib/utils` |
-| API Client | ✅ Fertig | Import aus `@/utils/api` |
-| Types | ✅ Fertig | Import aus `@/types` |
-| Tailwind Config | ✅ Fertig | Alle Design Tokens verfügbar |
-| CSS Classes | ✅ Fertig | .btn-*, .card-*, .badge-* |
+| Modul               | Status    | Verwendung                     |
+| ------------------- | --------- | ------------------------------ |
+| AuthContext         | ✅ Fertig | `useAuth()` für Login-Status   |
+| ThemeContext        | ✅ Fertig | `useTheme()` für Dark/Light    |
+| ToastContext        | ✅ Fertig | `useToast()` für Notifications |
+| WebSocketContext    | ✅ Fertig | `useWebSocket()` für Real-time |
+| Utils (cn, format*) | ✅ Fertig | Import aus `@/lib/utils`       |
+| API Client          | ✅ Fertig | Import aus `@/utils/api`       |
+| Types               | ✅ Fertig | Import aus `@/types`           |
+| Tailwind Config     | ✅ Fertig | Alle Design Tokens verfügbar   |
+| CSS Classes         | ✅ Fertig | .btn-_, .card-_, .badge-*      |
 
 **Nächste Schritte:**
+
 1. UI Components erstellen (Button, Input, Card, etc.)
 2. Chat Components erstellen
 3. Arena Components erstellen
@@ -574,4 +585,4 @@ Button.displayName = 'Button';
 
 ---
 
-*Letzte Aktualisierung: Dezember 2024*
+_Letzte Aktualisierung: Dezember 2024_

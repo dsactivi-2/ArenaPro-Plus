@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import {
   MessageSquare,
   FileText,
@@ -12,75 +12,80 @@ import {
   Users,
   Brain,
   Loader2,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { useAuth } from '@/contexts/AuthContext';
-import { useChat } from '@/hooks/useChat';
-import { useStats } from '@/hooks/useStats';
-import { formatRelativeTime } from '@/lib/utils';
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/AuthContext";
+import { useChat } from "@/hooks/useChat";
+import { useStats } from "@/hooks/useStats";
+import { formatRelativeTime } from "@/lib/utils";
 
 const quickActions = [
   {
-    title: 'Code Review',
-    description: 'Lass deinen Code analysieren',
+    title: "Code Review",
+    description: "Lass deinen Code analysieren",
     icon: FileText,
-    mode: 'auto-select',
-    gradient: 'from-amber-500 to-orange-600',
+    mode: "auto-select",
+    gradient: "from-amber-500 to-orange-600",
   },
   {
-    title: 'Brainstorming',
-    description: 'Mehrere KIs für Ideen',
+    title: "Brainstorming",
+    description: "Mehrere KIs für Ideen",
     icon: Users,
-    mode: 'collaborative',
-    gradient: 'from-blue-500 to-cyan-500',
+    mode: "collaborative",
+    gradient: "from-blue-500 to-cyan-500",
   },
   {
-    title: 'Recherche',
-    description: 'Aufgaben verteilen',
+    title: "Recherche",
+    description: "Aufgaben verteilen",
     icon: BookOpen,
-    mode: 'divide-conquer',
-    gradient: 'from-purple-500 to-pink-500',
+    mode: "divide-conquer",
+    gradient: "from-purple-500 to-pink-500",
   },
 ];
 
 export function DashboardPage() {
   const { user } = useAuth();
   const { chats, isLoadingChats } = useChat();
-  const { arenaStats, knowledgeStats, memoryStats, isLoading: isLoadingStats } = useStats();
+  const {
+    arenaStats,
+    knowledgeStats,
+    memoryStats,
+    isLoading: isLoadingStats,
+  } = useStats();
 
   const recentChats = chats?.slice(0, 5) || [];
 
   // Build stats array from real data
   const stats = [
     {
-      name: 'Chats',
+      name: "Chats",
       value: arenaStats.totalChats.toLocaleString(),
-      change: 'gesamt',
+      change: "gesamt",
       icon: MessageSquare,
-      color: 'cyan',
+      color: "cyan",
     },
     {
-      name: 'Nachrichten',
+      name: "Nachrichten",
       value: arenaStats.totalMessages.toLocaleString(),
       change: `${(arenaStats.totalTokens / 1000).toFixed(0)}k Tokens`,
       icon: FileText,
-      color: 'blue',
+      color: "blue",
     },
     {
-      name: 'KB Einträge',
+      name: "KB Einträge",
       value: knowledgeStats.total.toLocaleString(),
       change: `${knowledgeStats.verified} verifiziert`,
       icon: BookOpen,
-      color: 'green',
+      color: "green",
     },
     {
-      name: 'Kosten',
+      name: "Kosten",
       value: `$${arenaStats.estimatedCost}`,
-      change: 'geschätzt',
+      change: "geschätzt",
       icon: DollarSign,
-      color: 'amber',
+      color: "amber",
     },
   ];
 
@@ -89,11 +94,9 @@ export function DashboardPage() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">
-          Willkommen zurück, {user?.name?.split(' ')[0] || 'User'}! 👋
+          Willkommen zurück, {user?.name?.split(" ")[0] || "User"}! 👋
         </h1>
-        <p className="mt-1 text-slate-400">
-          Hier ist dein Überblick für heute
-        </p>
+        <p className="mt-1 text-slate-400">Hier ist dein Überblick für heute</p>
       </div>
 
       {/* Stats Grid */}
@@ -144,9 +147,7 @@ export function DashboardPage() {
             </div>
           </div>
           <Link to="/chat/new">
-            <Button leftIcon={<Plus className="h-4 w-4" />}>
-              Neuer Chat
-            </Button>
+            <Button leftIcon={<Plus className="h-4 w-4" />}>Neuer Chat</Button>
           </Link>
         </CardContent>
       </Card>
@@ -192,15 +193,17 @@ export function DashboardPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-white truncate">
-                            {chat.title || 'Unbenannter Chat'}
+                            {chat.title || "Unbenannter Chat"}
                           </p>
                           <div className="flex items-center gap-2 mt-1">
                             <Badge variant="primary" className="text-xs">
-                              {chat.mode || 'auto-select'}
+                              {chat.mode || "auto-select"}
                             </Badge>
                             <span className="flex items-center gap-1 text-xs text-slate-500">
                               <Clock className="h-3 w-3" />
-                              {formatRelativeTime(chat.updatedAt || chat.createdAt)}
+                              {formatRelativeTime(
+                                chat.updatedAt || chat.createdAt,
+                              )}
                             </span>
                           </div>
                         </div>
@@ -273,15 +276,21 @@ export function DashboardPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-slate-400">Gespeicherte Fakten</span>
-                    <span className="text-white font-medium">{memoryStats.facts}</span>
+                    <span className="text-white font-medium">
+                      {memoryStats.facts}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-slate-400">Präferenzen</span>
-                    <span className="text-white font-medium">{memoryStats.preferences}</span>
+                    <span className="text-white font-medium">
+                      {memoryStats.preferences}
+                    </span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-slate-400">Kontext-Einträge</span>
-                    <span className="text-white font-medium">{memoryStats.context}</span>
+                    <span className="text-white font-medium">
+                      {memoryStats.context}
+                    </span>
                   </div>
                 </div>
               )}
